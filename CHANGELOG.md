@@ -1,5 +1,19 @@
 # Änderungsprotokoll / Changelog
 
+## 6.34.0 — 2026-11-27
+
+### de
+- Neu: Jede Förderung kann jetzt eine oder mehrere Förderebenen haben: EU, Bund, Land, Landkreis oder Stiftung. Die Auswahl steht beim Bearbeiten einer Förderung zur Verfügung und lässt sich mehrfach wählen. Bestehende Förderungen bleiben unverändert und zeigen keine Förderebene an.
+- Neu: Die Förderebene erscheint als kleines rundes Logo in den Förder-Kacheln der Projektprüfung (neben dem Pfeil), in der Ansicht einer Förderung, in der Kurzansicht und im Druck. Bei mehr als drei Ebenen zeigt "+N" die weiteren an.
+- Neu: In der Tabelle "Förder-Kurzinfos" lässt sich nach einer oder mehreren Förderebenen filtern.
+- Neu: Als Logos zeigt die Plattform die Flaggen von EU, Bund und Ländern bzw. ein einfaches Symbol für Landkreis und Stiftung. Administratoren können ein Logo bei Bedarf im Strapi-Adminbereich ersetzen.
+
+### en
+- New: Every funding can now have one or more funding levels: EU, federal government (Bund), state (Land), district (Landkreis) or foundation (Stiftung). The selection is available when editing a funding and allows several choices. Existing fundings stay unchanged and show no funding level.
+- New: The funding level appears as a small round logo on the funding tiles of the project check (next to the arrow), in the funding view, in the quick view and in print. With more than three levels, "+N" stands for the remaining ones.
+- New: The "Funding quick info" table can be filtered by one or more funding levels.
+- New: As logos, the platform shows the flags of the EU, the federal government and the states, or a simple symbol for district and foundation. Administrators can replace a logo in the Strapi admin panel if needed.
+
 ## 6.33.0 — 2026-11-21
 
 ### de

@@ -11,6 +11,7 @@ import municipality from "./municipality";
 import funding from "./funding";
 import ai from "./ai";
 import federalState from "./federalState";
+import fundingSource from "./fundingSource";
 import landkreis from "./landkreis";
 import location from "./location";
 import notifications from "./notifications";
@@ -38,6 +39,7 @@ export default function(/* { ssrContext } */) {
       funding,
       ai,
       federalState,
+      fundingSource,
       landkreis,
       location,
       notifications

@@ -282,6 +282,11 @@
                       class="text-caption">
                       {{ $t('applicationEligible') }}
                     </span>
+                    <div v-if="funding.fundingSources && funding.fundingSources.length"
+                      class="row items-center no-wrap q-gutter-x-sm" style="margin-left: auto;">
+                      <span class="text-caption text-blue-grey-8 ppeditorial">{{ $t('fundingSource.fieldLabel') }}</span>
+                      <funding-source-logos :sources="funding.fundingSources" :size="24" />
+                    </div>
                   </div>
                 </q-card-section>
 
@@ -839,6 +844,7 @@ import ArchiveDialog from "components/data/ArchiveDialog.vue";
 import CommentDialog from "components/funding/view/CommentDialog.vue";
 import VueHtml2pdf from "vue-html2pdf";
 import FundingPrintTemplate from "./FundingPrintTemplate.vue";
+import FundingSourceLogos from "src/components/funding/FundingSourceLogos.vue";
 import htmlSanitizer from "src/mixins/htmlSanitizer.js";
 
 export default {
@@ -868,6 +874,7 @@ export default {
     CommentDialog,
     VueHtml2pdf,
     FundingPrintTemplate,
+    FundingSourceLogos,
   },
   watch: {
     $route(to, from) {
