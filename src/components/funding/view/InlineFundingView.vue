@@ -9,6 +9,7 @@
             <strong style="color: #0050ff; background-color: 'inheret'">
               {{ funding.title }}
             </strong>
+            <funding-source-logos :sources="funding.fundingSources" class="q-mt-xs" />
           </div>
           <!-- Funding info -->
           <div class="col-12 col-md-8" style="margin-top: -25px">
@@ -180,8 +181,10 @@
   
   <script>
   import { dateFormatter } from "src/boot/dateFormatter";
+  import FundingSourceLogos from "src/components/funding/FundingSourceLogos.vue";
     export default {
       name: "InlineFundingView",
+      components: { FundingSourceLogos },
       props: {
         fundingId: {
           type: Number,

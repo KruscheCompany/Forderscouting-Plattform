@@ -5,6 +5,7 @@
       <h1 class="document-title">
         {{ funding.title || 'Richtlinie für die Gewährung von Zuwendungen' }}
       </h1>
+      <funding-source-logos :sources="funding.fundingSources" :size="28" class="q-mt-sm" />
     </div>
 
     <!-- Main Content -->
@@ -145,9 +146,11 @@
 <script>
 import { dateFormatter } from "src/boot/dateFormatter";
 import htmlSanitizer from "src/mixins/htmlSanitizer.js";
+import FundingSourceLogos from "src/components/funding/FundingSourceLogos.vue";
 
 export default {
   name: "FundingPrintTemplate",
+  components: { FundingSourceLogos },
   mixins: [htmlSanitizer],
   props: {
     funding: {

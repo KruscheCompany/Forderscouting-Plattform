@@ -118,6 +118,7 @@
                   <q-icon name="mdi-drag-vertical" size="20px" class="funding-drag-handle q-mr-xs"
                     :style="{ color: !selectedCards.includes(index) ? getFundingCardStyle(funding.score).color : 'white' }"
                     :title="$t('projectComponents.fundingCheck.dragToReorder')" @click.stop />
+                  <funding-source-logos :sources="sourcesFor(funding.external_id)" class="q-mr-xs" />
                   <q-btn flat dense round size="lg" icon="mdi-arrow-top-right-thin-circle-outline"
                     :style="{ color: !selectedCards.includes(index) ? getFundingCardStyle(funding.score).color : 'white' }"
                     @click.stop="openFundingLink(funding.external_id)" class="funding-link-btn"
@@ -217,6 +218,7 @@ import { mapGetters } from 'vuex';
 import draggable from 'vuedraggable';
 import StartingConditionWarningDialog from 'src/components/dialogs/StartingConditionWarningDialog.vue';
 import FundingComparisonSection from 'src/components/projects/create/FundingComparisonSection.vue';
+import FundingSourceLogos from 'src/components/funding/FundingSourceLogos.vue';
 import { validateFundingCheckUser, needsUserDetailsRefresh } from 'src/components/projects/create/fundingCheckUserData';
 import { pickFundingMatches } from 'src/components/projects/create/fundingMatchSource';
 
@@ -225,6 +227,7 @@ export default {
   components: {
     StartingConditionWarningDialog,
     FundingComparisonSection,
+    FundingSourceLogos,
     draggable
   },
   props: {
@@ -507,6 +510,12 @@ export default {
     fundingExists(externalId) {
       if (!externalId) return false;
       return this.scopedFundings.some(f => f.id === parseInt(externalId));
+    },
+
+    sourcesFor(externalId) {
+      if (!externalId) return [];
+      const funding = this.scopedFundings.find(f => f.id === parseInt(externalId));
+      return funding && funding.fundingSources ? funding.fundingSources : [];
     },
 
     // The API already scopes /api/fundings to what this user may see, so a match is
