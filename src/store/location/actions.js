@@ -1,5 +1,6 @@
 import { api } from "boot/axios";
 import { i18n } from "boot/i18n";
+import { errorMessage } from "src/utils/errorMessage";
 
 // The single cache of Ort/location rows - the admin Locations page, its
 // create/edit dialog and every location picker all read it. The municipality
@@ -12,7 +13,7 @@ export async function getLocations(context) {
     console.error("error :>> ", error);
     context.dispatch(
       "notifications/pushToast",
-      { kind: "negative", title: i18n.t(error.response.data.error.message) },
+      { kind: "negative", title: i18n.t(errorMessage(error)) },
       { root: true }
     );
   }
@@ -30,7 +31,7 @@ export async function getLocationsUnder(context, { municipalityId }) {
     console.error("error :>> ", error);
     context.dispatch(
       "notifications/pushToast",
-      { kind: "negative", title: i18n.t(error.response.data.error.message) },
+      { kind: "negative", title: i18n.t(errorMessage(error)) },
       { root: true }
     );
     return [];

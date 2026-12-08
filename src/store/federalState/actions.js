@@ -1,5 +1,6 @@
 import { api } from "boot/axios";
 import { i18n } from "boot/i18n";
+import { errorMessage } from "src/utils/errorMessage";
 
 export async function getFederalStates(context) {
   try {
@@ -22,7 +23,7 @@ export async function getFederalStates(context) {
     console.error("error :>> ", error);
     context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
   }
@@ -44,7 +45,7 @@ export async function createFederalState(context, payload) {
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
@@ -68,7 +69,7 @@ export async function editFederalState(context, payload) {
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
@@ -90,7 +91,7 @@ export async function deleteFederalState(context, payload) {
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;

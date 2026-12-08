@@ -6,6 +6,7 @@
 - Behoben: Das Annehmen von Zugriffsanfragen auf Projektideen und Förder-Kurzinfos funktioniert wieder. Die anfragende Person erhält danach zuverlässig Lese- oder Bearbeitungsrechte.
 - Behoben: Verwaltungskoordinator*innen können Anfragen zu ihren eigenen Projektideen annehmen.
 - Behoben: Nach dem Duplizieren einer Projektidee zeigt die Ansicht jetzt das Duplikat. Bisher war noch die ursprüngliche Projektidee zu sehen, und Aktionen wie "Archivieren" betrafen versehentlich das Original.
+- Behoben: Die Anmeldung bleibt in seltenen Fällen nicht mehr beim Laden hängen, und bei Verbindungsproblemen erscheint eine verständliche Fehlermeldung statt keiner Rückmeldung.
 - Geändert: In der Benutzerverwaltung werden die Rollen "Landkreis-Koordinator*in" und "Landkreis-Benutzer*in" richtig angezeigt und lassen sich beim Bearbeiten auswählen.
 - Geändert: Die Merkliste zeigt nur noch Projektideen und Förder-Kurzinfos, die Sie auch sonst sehen dürfen.
 
@@ -13,6 +14,7 @@
 - Fixed: Accepting access requests to project ideas and funding briefs works again. The requesting person now reliably gets read or edit rights.
 - Fixed: Administration coordinators can accept requests for their own project ideas.
 - Fixed: After duplicating a project idea, the view now shows the duplicate. Before, it still showed the original project idea, and actions such as "Archive" affected the original by mistake.
+- Fixed: In rare cases, signing in no longer gets stuck while loading, and connection problems now show a clear error message instead of no feedback at all.
 - Changed: User management shows the roles "District coordinator" and "District user" correctly, and they can be selected when editing a user.
 - Changed: The watchlist only shows project ideas and funding briefs that you are allowed to see anyway.
 

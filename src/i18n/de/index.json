@@ -1948,5 +1948,6 @@
     "select": "Förderebene auswählen",
     "filterTooltip": "Nach Förderebene filtern",
     "clear": "Auswahl zurücksetzen"
-  }
+  },
+  "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es erneut."
 }

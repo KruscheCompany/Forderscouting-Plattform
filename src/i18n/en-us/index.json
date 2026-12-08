@@ -1948,5 +1948,6 @@
     "select": "Select funding sources",
     "filterTooltip": "Filter by funding source",
     "clear": "Clear selection"
-  }
+  },
+  "unexpectedError": "An unexpected error occurred. Please try again."
 }

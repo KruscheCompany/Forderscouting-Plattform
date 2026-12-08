@@ -1,5 +1,6 @@
 import { api } from "boot/axios";
 import { i18n } from "boot/i18n";
+import { errorMessage } from "src/utils/errorMessage";
 
 export async function getLandkreise(context) {
   try {
@@ -28,7 +29,7 @@ export async function getLandkreise(context) {
     console.error("error :>> ", error);
     context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
   }
@@ -50,7 +51,7 @@ export async function createLandkreis(context, payload) {
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
@@ -74,7 +75,7 @@ export async function editLandkreis(context, payload) {
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
@@ -96,7 +97,7 @@ export async function deleteLandkreis(context, payload) {
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
