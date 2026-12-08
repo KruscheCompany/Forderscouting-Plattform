@@ -645,7 +645,11 @@
     "roleLeaderDesc": "Koordiniert Projekte innerhalb der Verwaltung, priorisiert Vorhaben und lädt Ehrenamtliche ein.",
     "roleUserDesc": "Legt Projektideen an, bearbeitet sie und reicht Förderanträge in der eigenen Verwaltung ein.",
     "roleGuestDesc": "Kann Projekte und Fördermittel einsehen, ohne Änderungen vorzunehmen.",
-    "clearScope": "Zuordnung zurücksetzen"
+    "clearScope": "Zuordnung zurücksetzen",
+    "roleDistrictLeader": "Landkreis-Koordinator*in",
+    "roleDistrictUser": "Landkreis-Benutzer*in",
+    "roleDistrictLeaderDesc": "Koordiniert Projekte im Landkreis, priorisiert Vorhaben und sieht die Projekte der Verwaltungen im Landkreis.",
+    "roleDistrictUserDesc": "Legt Projektideen auf Landkreisebene an und bearbeitet sie."
   },
   "Sent": "gesendet",
   "NotSent": "nicht gesendet",

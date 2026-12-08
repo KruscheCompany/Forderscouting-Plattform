@@ -1,5 +1,19 @@
 # Änderungsprotokoll / Changelog
 
+## 6.35.1 — 2026-12-08
+
+### de
+- Behoben: Das Annehmen von Zugriffsanfragen auf Projektideen und Förder-Kurzinfos funktioniert wieder. Die anfragende Person erhält danach zuverlässig Lese- oder Bearbeitungsrechte.
+- Behoben: Verwaltungskoordinator*innen können Anfragen zu ihren eigenen Projektideen annehmen.
+- Geändert: In der Benutzerverwaltung werden die Rollen "Landkreis-Koordinator*in" und "Landkreis-Benutzer*in" richtig angezeigt und lassen sich beim Bearbeiten auswählen.
+- Geändert: Die Merkliste zeigt nur noch Projektideen und Förder-Kurzinfos, die Sie auch sonst sehen dürfen.
+
+### en
+- Fixed: Accepting access requests to project ideas and funding briefs works again. The requesting person now reliably gets read or edit rights.
+- Fixed: Administration coordinators can accept requests for their own project ideas.
+- Changed: User management shows the roles "District coordinator" and "District user" correctly, and they can be selected when editing a user.
+- Changed: The watchlist only shows project ideas and funding briefs that you are allowed to see anyway.
+
 ## 6.34.0 — 2026-11-27
 
 ### de

@@ -645,7 +645,11 @@
     "roleLeaderDesc": "Coordinates projects within the administration, prioritises initiatives and invites volunteers.",
     "roleUserDesc": "Creates project ideas, edits them and submits funding applications within their own administration.",
     "roleGuestDesc": "Can view projects and funding without making changes.",
-    "clearScope": "Reset scope"
+    "clearScope": "Reset scope",
+    "roleDistrictLeader": "District coordinator",
+    "roleDistrictUser": "District user",
+    "roleDistrictLeaderDesc": "Coordinates projects in the district, prioritises initiatives and sees the projects of the administrations in the district.",
+    "roleDistrictUserDesc": "Creates and edits project ideas at district level."
   },
   "Sent": "Sent",
   "NotSent": "Not Sent",
