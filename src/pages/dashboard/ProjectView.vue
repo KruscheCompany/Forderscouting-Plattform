@@ -1,5 +1,6 @@
 <template>
-  <q-page class="q-mt-lg bg-blue-1" :class="$q.screen.gt.sm ? 'q-mx-xl' : 'q-mx-sm'">
+  <q-page :key="project ? project.id : 'loading'" class="q-mt-lg bg-blue-1"
+    :class="$q.screen.gt.sm ? 'q-mx-xl' : 'q-mx-sm'">
     <q-toolbar class="bg-blue text-white shadow-2 radius-top-20">
       <q-tabs v-model="tab" shrink stretch active-color="yellow" content-class="custom-borders" inline-label>
         <q-tab v-for="(tab, index) in tabs" :key="tab.name" :name="tab.name" :label="$t(tab.title)"
@@ -264,10 +265,10 @@ export default {
       const stepName = landingStepName(this.steps);
       if (stepName) this.step = stepName;
     },
-    async getData() {
+    async getData(route = this.$route) {
       this.$q.loading.show();
       await this.$store.dispatch("project/getSpecificProject", {
-        id: Number(this.$route.params.id || this.$route.params.projectId)
+        id: Number(route.params.id || route.params.projectId)
       });
       this.$q.loading.hide();
 
@@ -283,6 +284,12 @@ export default {
     tab() {
       this.setLandingStep();
     }
+  },
+  // The router reuses this page when only the id changes (e.g. after
+  // duplicating), so mounted() does not run again for the new project.
+  beforeRouteUpdate(to, from, next) {
+    next();
+    if (to.params.projectId !== from.params.projectId || to.params.id !== from.params.id) this.getData(to);
   },
   mounted() {
     this.getData();
