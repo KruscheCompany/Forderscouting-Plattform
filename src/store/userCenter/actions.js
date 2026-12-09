@@ -1,5 +1,6 @@
 import { api } from "boot/axios";
 import { i18n } from "boot/i18n";
+import { errorMessage } from "src/utils/errorMessage";
 import Cookies from "js-cookie";
 
 const COOKIE_OPTS = {
@@ -50,7 +51,7 @@ export async function login(context, payload) {
       //   { root: true }
       // );
       return (
-        i18n.t(error.response.data.error.message) ||
+        i18n.t(errorMessage(error)) ||
         "Login failed, please try again in a while"
       );
     }
@@ -61,9 +62,13 @@ export async function getUserDetails(context) {
   try {
     const res = await api.get("/api/user-details");
     const userDetails = res.data;
-    delete userDetails.notifications.id;
-    delete userDetails.notifications.app.id;
-    delete userDetails.notifications.email.id;
+    // Users created by hand or by script can lack the notifications component.
+    const { notifications } = userDetails;
+    if (notifications) {
+      delete notifications.id;
+      if (notifications.app) delete notifications.app.id;
+      if (notifications.email) delete notifications.email.id;
+    }
     context.commit("setUserDetails", userDetails);
 
     const userConsent = userDetails.consent;
@@ -91,7 +96,7 @@ export async function getUserDetails(context) {
     console.log("error :>> ", error.response);
     context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
   }
@@ -105,7 +110,7 @@ export async function getUserInfo(context) {
     console.log("error :>> ", error.response);
     context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
   }
@@ -119,7 +124,7 @@ export async function getUsers(context) {
     console.log("error :>> ", error.response);
     context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
   }
@@ -142,7 +147,7 @@ export async function inviteUser(context, payload) {
       console.log("error :>> ", error.response);
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
@@ -167,7 +172,7 @@ export async function resetPassword(context, payload) {
       console.log("error :>> ", error.response);
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
@@ -194,7 +199,7 @@ export async function updatePersonalData(context, payload) {
       console.log("error :>> ", error.response);
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
@@ -219,7 +224,7 @@ export async function updateUser(context, payload) {
       console.log("error :>> ", error.response);
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
@@ -255,7 +260,7 @@ export async function transferData(context, payload) {
       console.log("error :>> ", error.response);
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
@@ -278,7 +283,7 @@ export async function manageRequest(context, payload) {
       console.log("error :>> ", error.response);
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
     }
@@ -293,7 +298,7 @@ export async function deleteGuestRequest(context, payload) {
       console.log("error :>> ", error.response);
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
     }
@@ -312,7 +317,7 @@ export async function markNotificationAsRead(context, payload) {
       console.log("error :>> ", error.response);
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
     }
@@ -327,7 +332,7 @@ export async function getDataOverview(context) {
     console.log("error :>> ", error.response);
     context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
   }
@@ -341,7 +346,7 @@ export async function getWatchlists(context) {
     console.log("error :>> ", error.response);
     context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
   }
@@ -379,7 +384,7 @@ export async function forgotPassword(context) {
     console.log("error :>> ", error.response);
     context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
     return false;
@@ -403,7 +408,7 @@ export async function uploadProfile(context, payload) {
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
@@ -421,7 +426,7 @@ export async function deleteProfile(context, payload) {
       console.log("error.response", error.response);
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
     }
@@ -441,7 +446,7 @@ export async function deleteUser(context, payload) {
       console.log("error.response", error.response);
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;

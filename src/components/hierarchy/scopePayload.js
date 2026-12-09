@@ -110,7 +110,14 @@ export function pathLabel(groups) {
     .join(" › ");
 }
 
-const ROLE_BY_TYPE = { authenticated: "user", guest: "guest", leader: "leader" };
+const ROLE_BY_TYPE = {
+  admin: "admin",
+  authenticated: "user",
+  guest: "guest",
+  leader: "leader",
+  landkreis_leader: "landkreis_leader",
+  landkreis_user: "landkreis_user"
+};
 
 // The whole edit-dialog form for a stored user, built from scratch so nothing
 // from a previously opened user (e.g. a guest's location) can carry over.
@@ -120,7 +127,8 @@ export function userToForm(user) {
   return {
     username: user.username,
     email: user.email,
-    role: ROLE_BY_TYPE[user.role.type] || "admin",
+    // An unknown role stays unselected: saving it unchanged must never grant admin.
+    role: ROLE_BY_TYPE[user.role && user.role.type] || "",
     scope: userDetailToScope(detail),
     assignedLocation: location ? { id: location.id, title: location.title } : null,
     categories: detail.categories || []

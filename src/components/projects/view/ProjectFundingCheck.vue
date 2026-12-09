@@ -30,6 +30,7 @@
                     </div>
                   </div>
                 </div>
+                <funding-source-logos :sources="sourcesFor(funding.external_id)" class="q-mr-xs" />
                 <q-btn flat dense round size="lg" icon="mdi-arrow-top-right-thin-circle-outline"
                   :style="{ color: !selectedFundingIndices.includes(index) ? getFundingCardStyle(funding.score).color : 'white' }"
                   @click.stop="openFundingLink(funding.external_id)" class="funding-link-btn"
@@ -80,9 +81,11 @@
 </template>
 
 <script>
+import FundingSourceLogos from "src/components/funding/FundingSourceLogos.vue";
 
 export default {
   name: "ProjectFundingCheck",
+  components: { FundingSourceLogos },
   data() {
     return {
       expandedFundingCheck: this.currentTab === 'fundingCheck', // Expand by default if currentTab is 'fundingCheck'
@@ -137,6 +140,12 @@ export default {
     fundingExists(externalId) {
       if (!externalId) return false;
       return this.scopedFundings.some(f => f.id === parseInt(externalId));
+    },
+
+    sourcesFor(externalId) {
+      if (!externalId) return [];
+      const funding = this.scopedFundings.find(f => f.id === parseInt(externalId));
+      return funding && funding.fundingSources ? funding.fundingSources : [];
     },
     getFundingCardStyle(score) {
       const pct = score * 100;

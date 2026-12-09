@@ -1,5 +1,6 @@
 import { api } from "boot/axios";
 import { i18n } from "boot/i18n";
+import { errorMessage } from "src/utils/errorMessage";
 
 export async function getFundings(context) {
   try {
@@ -8,7 +9,7 @@ export async function getFundings(context) {
   } catch (error) {
     context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
   }
@@ -21,7 +22,7 @@ export async function getAllFundings(context) {
   } catch (error) {
     context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
   }
@@ -34,7 +35,7 @@ export async function getFundingsWithArchived(context) {
   } catch (error) {
     context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
   }
@@ -77,7 +78,7 @@ export async function createNewFunding(context, payload) {
       console.log("error.response", error.response);
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
@@ -109,7 +110,7 @@ export async function uploadFiles(context, payload) {
       console.log("files error.response", error.response);
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       // return false;
@@ -142,7 +143,7 @@ export async function uploadMedia(context, payload) {
           console.log("media error.response", error.response);
           context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
         }
@@ -165,7 +166,7 @@ export async function deleteFilesAndMedia(context, payload) {
         console.log("files error.response", error.response);
         context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
         // return false;
@@ -274,7 +275,7 @@ export async function editFunding(context, payload) {
       console.error("error", error);
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
@@ -294,7 +295,7 @@ export async function getSpecificFunding(context, payload) {
       console.log("error", error);
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
     }
@@ -332,7 +333,7 @@ export async function requestAccess(context, payload) {
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
@@ -359,7 +360,7 @@ export async function archiveFunding(context, payload) {
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
@@ -384,7 +385,7 @@ export async function addToWatchlist(context, payload) {
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
@@ -410,7 +411,7 @@ export async function addComment(context, payload) {
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
@@ -433,7 +434,7 @@ export async function removeFromWatchlist(context, payload) {
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
@@ -457,7 +458,7 @@ export async function deleteFunding(context, payload) {
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;

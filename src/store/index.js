@@ -1,6 +1,7 @@
 import Vue from "vue";
 import Vuex from "vuex";
 import createPersistedState from "vuex-persistedstate";
+import { reducePersistedState, safeSetState } from "./persistence";
 import errorDialog from "./errorDialog";
 import userCenter from "./userCenter";
 import project from "./project";
@@ -11,6 +12,7 @@ import municipality from "./municipality";
 import funding from "./funding";
 import ai from "./ai";
 import federalState from "./federalState";
+import fundingSource from "./fundingSource";
 import landkreis from "./landkreis";
 import location from "./location";
 import notifications from "./notifications";
@@ -38,6 +40,7 @@ export default function(/* { ssrContext } */) {
       funding,
       ai,
       federalState,
+      fundingSource,
       landkreis,
       location,
       notifications
@@ -45,8 +48,9 @@ export default function(/* { ssrContext } */) {
     plugins: [
       createPersistedState({
         key: "amt-viot",
-        // TODO change this to session storage
-        storage: window.sessionStorage
+        storage: window.sessionStorage,
+        reducer: state => reducePersistedState(state),
+        setState: safeSetState
       })
     ],
     // enable strict mode (adds overhead!)

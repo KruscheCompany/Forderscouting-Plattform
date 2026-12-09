@@ -67,7 +67,6 @@
     "message": "The platform will be briefly unavailable on {date} for scheduled maintenance. {message}",
     "close": "Close"
   },
-  "System Announcements": "System Announcements",
   "systemRibbon": {
     "label": "System notice",
     "linkDefaultLabel": "View details",
@@ -95,13 +94,6 @@
     "administrationPath": "Administrative path",
     "contactUser": "Do you want your contact details to be visible to users?",
     "saveChanges": "Save Changes"
-  },
-  "hierarchyScope": {
-    "path": "Path",
-    "state": "Federal State",
-    "selectState": "Select Federal State",
-    "town": "Town / City",
-    "atLeastOneRequired": "Select at least one level"
   },
   "generalData": {
     "generalData": "General Data",
@@ -261,12 +253,12 @@
     "projectDescription": "Project Description",
     "duplications": "Duplications",
     "noTagsSet": "No Tags Set",
-    "noCategoriesSet": "No categories set",
     "noEditorsInvited": "No editors Invited",
     "noLinksSet": "No links set",
     "type": "Type",
     "visibility": "Visibility",
-    "generalInformation": "Allgemeine Infos"
+    "generalInformation": "Allgemeine Infos",
+    "noCategoriesSet": "No categories set"
   },
   "category&Keyword": {
     "category": "Category",
@@ -317,7 +309,6 @@
     "locationEntryNote": "Note: this page manages villages & cities, referred to internally in the system as \"Ort\".",
     "locationEntryTitle": "Location",
     "selectFederalStates": "Select Federal States",
-    "selectLandkreise": "Select Landkreise",
     "financeContactEmail": "Finance contact email",
     "financeContactFirstName": "Finance contact first name",
     "financeContactLastName": "Finance contact last name",
@@ -326,7 +317,8 @@
     "personnelContactLastName": "Personnel contact last name",
     "createState": "Create State",
     "stateName": "State Name",
-    "statesOverview": "States Overview"
+    "statesOverview": "States Overview",
+    "selectLandkreise": "Select Landkreise"
   },
   "federalStates": {
     "overview": "Federal States Overview",
@@ -421,7 +413,11 @@
         "inProgress": "In progress",
         "sentToFunding": "Submitted",
         "grantNotice": "Granted",
-        "rejectionNotice": "Rejected"
+        "rejectionNotice": "Rejected",
+        "inImplementation": "In implementation",
+        "completed": "Completed",
+        "stoppedOrPostponed": "Stopped/postponed",
+        "approvedIncl": "Granted incl. in implementation/completed"
       },
       "regional": {
         "title": "Regional reach",
@@ -525,9 +521,9 @@
     "noResults": "No results",
     "searchPlaceholder": "Search categories",
     "fixedListHint": "Categories are a fixed list.",
+    "aiTag": "AI",
     "hintWithSelection": "Dashed = AI suggestion, tap to accept. Filled = selected, tap to remove.",
-    "hintEmpty": "No category selected yet.",
-    "aiTag": "AI"
+    "hintEmpty": "No category selected yet."
   },
   "tagsSelector": {
     "title": "Select Tag",
@@ -588,10 +584,10 @@
     "plannedStartDate": "Start date",
     "plannedEndDate": "End date",
     "selectFiles": "Select Files",
-    "uploads": "Uploads",
     "visibility": "Dieses Dokument steht allen Benutzern zur Ansicht zur Verfügung.",
     "describeProjectTimeline": "Skizzieren Sie den Zeitplan",
-    "describeProjectDocumentation": "Project documentation"
+    "describeProjectDocumentation": "Project documentation",
+    "uploads": "Uploads"
   },
   "visibility": {
     "onlyMe": "Only for me",
@@ -645,11 +641,15 @@
     "inviteUserHint": "They get an email with a link that is valid for 7 days.",
     "roleHint": "decides what they are allowed to do",
     "scopeHint": "decides which projects are visible",
-    "clearScope": "Reset scope",
     "roleAdminDesc": "Manages the whole platform, invites users and changes roles.",
     "roleLeaderDesc": "Coordinates projects within the administration, prioritises initiatives and invites volunteers.",
     "roleUserDesc": "Creates project ideas, edits them and submits funding applications within their own administration.",
-    "roleGuestDesc": "Can view projects and funding without making changes."
+    "roleGuestDesc": "Can view projects and funding without making changes.",
+    "clearScope": "Reset scope",
+    "roleDistrictLeader": "District coordinator",
+    "roleDistrictUser": "District user",
+    "roleDistrictLeaderDesc": "Coordinates projects in the district, prioritises initiatives and sees the projects of the administrations in the district.",
+    "roleDistrictUserDesc": "Creates and edits project ideas at district level."
   },
   "Sent": "Sent",
   "NotSent": "Not Sent",
@@ -685,8 +685,8 @@
   "Request to edit a document made by | ": "Request to edit a document made by |",
   "Request to view a document made by | ": "Request to view a document made by |",
   "Comment to a funding made by | ": "Comment to a funding made by |",
-  "Funding opportunity expires | ": "Funding opportunity expires |",
   "New funding suggestions for | ": "New funding suggestions for |",
+  "Funding opportunity expires | ": "Funding opportunity expires |",
   "New Comment on Funding": "New Comment on Funding",
   "says": "says",
   "Select Data": "Select Data",
@@ -1131,9 +1131,9 @@
       "aiAssessmentTeaser": "Soon our AI will automatically analyze how well your project matches each funding guideline — with detailed reasoning and actionable recommendations.",
       "showMore": "Show more funding guidelines",
       "matchingLoading": "AI is searching for matching funding guidelines...",
+      "Project funding comparison": "Projektbeschreibung-Fördermittel-Check",
       "dragToReorder": "Drag to reorder",
       "dragHint": "Tip: Drag the cards by the handle to change their order.",
-      "Project funding comparison": "Projektbeschreibung-Fördermittel-Check",
       "newSuggestionTitle": "New AI funding suggestion",
       "match": "match",
       "suggestionRankHint": "would rank #{rank} of {total}",
@@ -1175,18 +1175,14 @@
         "statusRuecksprache": "Follow-up needed",
         "wantsPhoneCall": "Phone call requested",
         "wantsOnsiteMeeting": "On-site meeting requested",
-        "suggestedDates": "Suggested dates",
         "sendSuccess": "Review requested successfully",
         "resendSuccess": "Review request resent",
         "saveSuccess": "Pre-checks saved",
+        "overrideSuccess": "Pre-check recorded by the administration",
         "gateBlocked": "All three reviews must be answered positively before you can continue.",
         "recipientEmail": "Will be sent to",
         "recipientMissing": "No contact email on file. Please add one for the municipality/funding provider first.",
-        "overrideSuccess": "Pre-check recorded by the administration",
-        "override": "Override",
-        "overrideTitle": "Override pre-check",
-        "overrideHint": "You are recording the decision for the {type} on the reviewer's behalf. The reviewer will not be notified.",
-        "overrideSubmit": "Record decision",
+        "suggestedDates": "Suggested dates",
         "reAsk": "Ask again",
         "historyTitle": "History ({count})",
         "attemptLabel": "Request {number}",
@@ -1195,6 +1191,10 @@
         "superseded_override": "decided by the administration",
         "overriddenBy": "Recorded by the administration ({user})",
         "overriddenByUnknown": "Recorded by the administration",
+        "override": "Override",
+        "overrideTitle": "Override pre-check",
+        "overrideHint": "You are recording the decision for the {type} on the reviewer's behalf. The reviewer will not be notified.",
+        "overrideSubmit": "Record decision",
         "statusUnanswered": "Unanswered"
       },
       "description": "Kurzer Aufgabentext (Wie ist das Vorhaben entstanden? In welchem Ausschuss soll darüber entschieden werden? Der Text der Antragsvorlage kann hier eingefügt werden)"
@@ -1283,9 +1283,29 @@
       "selectionLabel": "Upload Projektantragsunterlagen",
       "pendingDecision": "Antragsentscheidung ausstehend",
       "sentToFunding": "Sent To Funding",
-      "sentToFundingBody": "Antrag bei der Förderstelle eingereicht",
+      "sentToFundingBody": "Application submitted to the funding body",
       "grantNotice": "Zuwendungsbescheid",
       "rejectionNotice": "Ablehnungsbescheid",
+      "inImplementation": "In implementation",
+      "completed": "Completed",
+      "stoppedOrPostponed": "Stopped/postponed",
+      "applicationStep": "Application status",
+      "applicationStepHint": "Where does the application stand with the funding body?",
+      "projectStep": "Project status",
+      "projectStepHint": "Where does the project stand now?",
+      "projectStepLockedHint": "Select an application status above to unlock these statuses.",
+      "locked": "Locked",
+      "unlocked": "Unlocked",
+      "grantNoticeDescription": "Grant notice received",
+      "rejectionNoticeDescription": "Rejection notice received",
+      "inImplementationDescription": "Project is being implemented",
+      "completedDescription": "Project is completed",
+      "stoppedOrPostponedDescription": "Project is paused or postponed",
+      "selected": "Selected",
+      "application": "Application",
+      "project": "Project",
+      "notSelected": "Not selected",
+      "reset": "Reset",
       "noSelectionError": "Bitte treffen Sie eine Entscheidung über den Antrag",
       "successMessage": "Bescheid erfolgreich gespeichert",
       "errorMessage": "Fehler beim Speichern des Bescheids"
@@ -1345,15 +1365,15 @@
     "contactOptionsLabel": "How can we reach you?",
     "wantsPhoneCall": "Phone call requested",
     "wantsOnsiteMeeting": "On-site meeting requested",
+    "responseTextLabel": "Your comments",
+    "submit": "Submit",
+    "submitSuccess": "Thank you for your response.",
     "contactOptionRequired": "Please select at least one contact option.",
     "suggestedDatesLabel": "Suggested dates (max. 5, at least 1 required)",
     "preferredDateLabel": "Preferred date",
     "preferredTimeLabel": "Preferred time",
     "preferredDateTimeRequired": "Please select at least one suggested date.",
-    "addDate": "Add date",
-    "responseTextLabel": "Your comments",
-    "submit": "Submit",
-    "submitSuccess": "Thank you for your response."
+    "addDate": "Add date"
   },
   "ProjectDashboard": {
     "activeProjects": "Active Projects",
@@ -1543,11 +1563,15 @@
   "Kategorie erfolgreich geändert": "Category successfully changed",
   "Kategorie erfolgreich gelöscht": "Category successfully deleted",
   "Eine Einladung wurde an den User geschickt": "An invitation was sent to the user",
-  "Passwort erfolgreich zurück gesetzt. Weiterleitung zum Login": "Password successfully reset. Redirecting to login",
+  "Passwort erfolgreich zurück gesetzt": {
+    " Weiterleitung zum Login": "Password successfully reset. Redirecting to login"
+  },
   "Userdaten wurden erfolgreich geändert": "User data was successfully changed",
   "Userdaten wurden transferiert": "User data was transferred",
   "Ein Link für die Zurücksetzung Ihres Passwortes wurde an Ihre Email geschickt": "A link to reset your password was sent to your email",
-  "Benutzer wurde gelöscht.": "User was deleted.",
+  "Benutzer wurde gelöscht": {
+    "": "User was deleted."
+  },
   "Projektidee erfolgreich priorisiert": "Project idea successfully prioritized",
   "Projektidee erfolgreich aus der Priorisierung entfernt": "Project idea successfully removed from prioritization",
   "Vorprüfung erfolgreich angefragt": "Preliminary review successfully requested",
@@ -1578,7 +1602,9 @@
   "Förder-Kurzinfo erfolgreich von der Merkliste entfernt": "Funding summary successfully removed from watchlist",
   "Förder-Kurzinfo erfolgreich gelöscht": "Funding summary successfully deleted",
   "Bitte wählen Sie einen anderen Titel aus": "Please choose a different title",
-  "Fehler beim Speichern.": "Error while saving.",
+  "Fehler beim Speichern": {
+    "": "Error while saving."
+  },
   "Bitte wählen Sie einen Benutzer aus": "Please select a user",
   "Das Dokument wurde erfolgreich übertragen": "The document was successfully transferred",
   "Bitte füllen Sie alle Felder aus": "Please fill in all fields",
@@ -1592,38 +1618,6 @@
   "Failed to save changes": "Failed to save changes",
   "translationsUpdateFailedCount": "{count} translations couldn't be updated.",
   "translationsCreatedCount": "Created {count} missing translations",
-  "Unknown": "Unknown",
-  "An Error Has Happened": "An Error Has Happened",
-  "Select Municipalities": "Select Municipalities",
-  "Select Rural Districts": "Select Rural Districts",
-  "Select All": "Select All",
-  "Clear All": "Clear All",
-  "Der Zugang zu archivierten Dokumenten ist nicht möglich": "Access to archived documents is not possible",
-  "Generating PDF...": "Generating PDF...",
-  "Project successfully updated": "Project successfully updated",
-  "Please fix the highlighted errors before submitting": "Please fix the highlighted errors before submitting",
-  "Error creating project": "Error creating project",
-  "Invalid project data. Please check your inputs.": "Invalid project data. Please check your inputs.",
-  "You are not authorized to create projects.": "You are not authorized to create projects.",
-  "You do not have permission to create projects.": "You do not have permission to create projects.",
-  "Validation failed. Please check your inputs.": "Validation failed. Please check your inputs.",
-  "Server error. Please try again later.": "Server error. Please try again later.",
-  "Network error. Please check your connection.": "Network error. Please check your connection.",
-  "Projekttitel": "Project Title",
-  "documents": "Documents",
-  "searchResult": "Search result",
-  "resetPassword": "Reset Password",
-  "Create Missing Translations": "Create Missing Translations",
-  "notificationsPageLabel": "Notifications",
-  "myDataPageLabel": "My Data",
-  "Translation Management": "Translation Management",
-  "editState": "Edit State",
-  "deleteState": "Delete State",
-  "deleteStateMessage": "Are you sure you want to delete this state? This action cannot be undone.",
-  "goals": "Zieledefinition",
-  "requirements": "Anforderungsdefinition",
-  "Guideline Check (Formalities)": "Förderrichtlinien-Check (Formalitäten)",
-  "States": "Gemeinden & Städte",
   "At least one input field must be provided": "At least one input field must be provided",
   "At least one matching field must be provided": "At least one matching field must be provided",
   "Title is required": "Title is required",
@@ -1639,11 +1633,21 @@
     "": "Please select a municipality to view the prioritization."
   },
   "Datei nicht gefunden": "File not found",
+  "Diese Anfrage wurde bereits durch eine neuere ersetzt": {
+    "": "This request has already been superseded by a newer one."
+  },
   "Diese Projektidee gehört nicht zu Ihrer Gemeinde": {
     "": "This project idea does not belong to your municipality."
   },
   "Diese Projektidee ist bereits priorisiert": {
     "": "This project idea is already prioritized."
+  },
+  "Diese Vorprüfung wurde bereits positiv beantwortet": {
+    "": "This preliminary review has already been answered positively."
+  },
+  "Bitte wählen Sie einen Ort aus": "Please select a location",
+  "Diese Vorprüfung wurde bereits beantwortet": {
+    "": "This preliminary review has already been answered."
   },
   "Dieser Link ist ungültig, abgelaufen oder wurde bereits beantwortet": {
     "": "This link is invalid, expired, or has already been answered."
@@ -1654,6 +1658,10 @@
   "Die gewählten Ebenen passen nicht zusammen": "The selected levels do not belong together.",
   "Bitte weisen Sie dem Benutzer eine Verwaltungsebene zu": "Please assign an administrative level to the user.",
   "Ein*e Koordinator*in muss einer Verwaltung zugeordnet sein": "A coordinator must be assigned to an administration.",
+  "Bitte weisen Sie dem Benutzer eine Verwaltung oder einen Landkreis zu": "Please assign an administration or a district to the user",
+  "Ein*e Gast muss einem Ort zugeordnet sein": "A guest must be assigned to a location",
+  "Der gewählte Ort liegt nicht in Ihrer Verwaltung": "The selected location is not part of your administration",
+  "Ein Projektstatus kann erst gewählt werden, wenn ein Antragsstatus gesetzt ist.": "A project status can only be selected once an application status has been set.",
   "Es kann nur eine*n Koordinator*in pro Verwaltung geben": {
     "": "There can only be one coordinator per administration."
   },
@@ -1671,6 +1679,9 @@
   },
   "Für diese Vorprüfung ist weiterhin keine Kontakt-E-Mail hinterlegt": {
     "": "No contact email is set for this preliminary review yet."
+  },
+  "Für diese Vorprüfung läuft bereits eine Anfrage": {
+    "": "A request for this preliminary review is already in progress."
   },
   "Invalid type": {
     "": "Invalid type."
@@ -1704,6 +1715,9 @@
   },
   "Nur Administrator*innen können einen Systemhinweis zurückziehen": {
     "": "Only administrators can withdraw a system notice."
+  },
+  "Nur Administratoren dürfen Vorprüfungen überschreiben": {
+    "": "Only administrators may override preliminary reviews."
   },
   "Nur die Gemeindeleitung darf Priorisierungen entfernen": {
     "": "Only the municipality lead may remove prioritizations."
@@ -1827,6 +1841,9 @@
   "Sie sind nicht berechtigt, diese Vorprüfungen einzusehen": {
     "": "You are not authorized to view these preliminary reviews."
   },
+  "Sie sind nicht berechtigt, diese Vorprüfungen zurückzusetzen": {
+    "": "You are not authorized to reset these preliminary reviews."
+  },
   "Sie sind nicht berechtigt, dieses Projekt zu löschen": "You are not authorized to delete this project",
   "Sie sind nicht berechtigt, für dieses Projekt eine Vorprüfung anzufragen": {
     "": "You are not authorized to request a preliminary review for this project."
@@ -1859,5 +1876,78 @@
     " Please try again later": {
       "": "An internal error occurred. Please try again later."
     }
-  }
+  },
+  "Unknown": "Unknown",
+  "An Error Has Happened": "An Error Has Happened",
+  "Select Municipalities": "Select Municipalities",
+  "Select Rural Districts": "Select Rural Districts",
+  "Der Zugang zu archivierten Dokumenten ist nicht möglich": "Access to archived documents is not possible",
+  "Generating PDF": {
+    "": {
+      "": {
+        "": "Generating PDF..."
+      }
+    }
+  },
+  "Project successfully updated": "Project successfully updated",
+  "Please fix the highlighted errors before submitting": "Please fix the highlighted errors before submitting",
+  "Error creating project": "Error creating project",
+  "Invalid project data": {
+    " Please check your inputs": {
+      "": "Invalid project data. Please check your inputs."
+    }
+  },
+  "You are not authorized to create projects": {
+    "": "You are not authorized to create projects."
+  },
+  "You do not have permission to create projects": {
+    "": "You do not have permission to create projects."
+  },
+  "Validation failed": {
+    " Please check your inputs": {
+      "": "Validation failed. Please check your inputs."
+    }
+  },
+  "Server error": {
+    " Please try again later": {
+      "": "Server error. Please try again later."
+    }
+  },
+  "Network error": {
+    " Please check your connection": {
+      "": "Network error. Please check your connection."
+    }
+  },
+  "Projekttitel": "Project Title",
+  "documents": "Documents",
+  "searchResult": "Search result",
+  "resetPassword": "Reset Password",
+  "Create Missing Translations": "Create Missing Translations",
+  "notificationsPageLabel": "Notifications",
+  "myDataPageLabel": "My Data",
+  "Translation Management": "Translation Management",
+  "editState": "Edit State",
+  "deleteState": "Delete State",
+  "deleteStateMessage": "Are you sure you want to delete this state? This action cannot be undone.",
+  "goals": "Zieledefinition",
+  "requirements": "Anforderungsdefinition",
+  "Guideline Check (Formalities)": "Förderrichtlinien-Check (Formalitäten)",
+  "States": "Gemeinden & Städte",
+  "Clear All": "Clear All",
+  "Select All": "Select All",
+  "hierarchyScope": {
+    "path": "Path",
+    "state": "Federal State",
+    "selectState": "Select Federal State",
+    "town": "Town / City",
+    "atLeastOneRequired": "Select at least one level"
+  },
+  "System Announcements": "System Announcements",
+  "fundingSource": {
+    "fieldLabel": "Funding source",
+    "select": "Select funding sources",
+    "filterTooltip": "Filter by funding source",
+    "clear": "Clear selection"
+  },
+  "unexpectedError": "An unexpected error occurred. Please try again."
 }

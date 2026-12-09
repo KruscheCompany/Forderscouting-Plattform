@@ -46,6 +46,11 @@ export default function({ store } /* { ssrContext } */) {
     ) {
       console.error("You need to be signed in");
       next({ name: "Login" });
+    } else if (
+      to.matched.some(record => record.meta.requireAdmin) &&
+      !store.getters["userCenter/isAdmin"]
+    ) {
+      next({ path: "/dashboard" });
     } else {
       next();
     }
