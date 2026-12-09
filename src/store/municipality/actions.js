@@ -1,5 +1,6 @@
 import { api } from "boot/axios";
 import { i18n } from "boot/i18n";
+import { errorMessage } from "src/utils/errorMessage";
 
 export async function getMunicipalities(context) {
   try {
@@ -9,7 +10,7 @@ export async function getMunicipalities(context) {
     console.error("error :>> ", error);
     context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
   }
@@ -23,7 +24,7 @@ export async function getSimplifiedMunicipalities(context) {
     console.error("error :>> ", error);
     context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
   }
@@ -44,7 +45,7 @@ export async function getLocationsByMunicipality(context, { municipalityId }) {
     console.error("error :>> ", error);
     context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
   }
@@ -58,7 +59,7 @@ export async function getMunicipalitiesPublic(context) {
     console.error("error :>> ", error);
     context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
   }
@@ -99,7 +100,7 @@ export async function createMunicipality(context, payload) {
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
@@ -126,7 +127,7 @@ export async function createLocationEntry(context, payload) {
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
@@ -167,7 +168,7 @@ export async function editMunicipality(context, payload) {
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
@@ -195,7 +196,7 @@ export async function editLocationEntry(context, payload) {
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
@@ -218,7 +219,7 @@ export async function delteMunicipality(context, payload) {
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;
@@ -241,7 +242,7 @@ export async function deleteLocationEntry(context, payload) {
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
-        { kind: "negative", title: i18n.t(error.response.data.error.message) },
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
       return false;

@@ -1,5 +1,59 @@
 # Änderungsprotokoll / Changelog
 
+## 6.35.2 — 2026-12-09
+
+### de
+- Behoben: Bei Administrator*innen konnte der Fördercheck in der Projektbearbeitung den Browser-Speicher füllen. Danach funktionierten Aktionen nicht mehr und die Seite musste neu geöffnet werden. Große Listen werden nicht mehr im Browser zwischengespeichert, sondern beim Öffnen einer Seite neu geladen.
+- Behoben: Im Fördercheck werden die Details der ausgewählten Förderprogramme beim Bearbeiten eines bestehenden Projekts wieder angezeigt.
+
+### en
+- Fixed: for administrators, the funding check while editing a project could fill up the browser storage. After that, actions stopped working and the page had to be reopened. Large lists are no longer cached in the browser; they are loaded again when a page opens.
+- Fixed: in the funding check, the details of the selected funding programmes are shown again when editing an existing project.
+
+## 6.35.1 — 2026-12-08
+
+### de
+- Behoben: Das Annehmen von Zugriffsanfragen auf Projektideen und Förder-Kurzinfos funktioniert wieder. Die anfragende Person erhält danach zuverlässig Lese- oder Bearbeitungsrechte.
+- Behoben: Verwaltungskoordinator*innen können Anfragen zu ihren eigenen Projektideen annehmen.
+- Behoben: Nach dem Duplizieren einer Projektidee zeigt die Ansicht jetzt das Duplikat. Bisher war noch die ursprüngliche Projektidee zu sehen, und Aktionen wie "Archivieren" betrafen versehentlich das Original.
+- Behoben: Die Anmeldung bleibt in seltenen Fällen nicht mehr beim Laden hängen, und bei Verbindungsproblemen erscheint eine verständliche Fehlermeldung statt keiner Rückmeldung.
+- Geändert: In der Benutzerverwaltung werden die Rollen "Landkreis-Koordinator*in" und "Landkreis-Benutzer*in" richtig angezeigt und lassen sich beim Bearbeiten auswählen.
+- Geändert: Die Merkliste zeigt nur noch Projektideen und Förder-Kurzinfos, die Sie auch sonst sehen dürfen.
+
+### en
+- Fixed: Accepting access requests to project ideas and funding briefs works again. The requesting person now reliably gets read or edit rights.
+- Fixed: Administration coordinators can accept requests for their own project ideas.
+- Fixed: After duplicating a project idea, the view now shows the duplicate. Before, it still showed the original project idea, and actions such as "Archive" affected the original by mistake.
+- Fixed: In rare cases, signing in no longer gets stuck while loading, and connection problems now show a clear error message instead of no feedback at all.
+- Changed: User management shows the roles "District coordinator" and "District user" correctly, and they can be selected when editing a user.
+- Changed: The watchlist only shows project ideas and funding briefs that you are allowed to see anyway.
+
+## 6.34.0 — 2026-11-27
+
+### de
+- Neu: Jede Förderung kann jetzt eine oder mehrere Förderebenen haben: EU, Bund, Land, Landkreis oder Stiftung. Die Auswahl steht beim Bearbeiten einer Förderung zur Verfügung und lässt sich mehrfach wählen. Bestehende Förderungen bleiben unverändert und zeigen keine Förderebene an.
+- Neu: Die Förderebene erscheint als kleines rundes Logo in den Förder-Kacheln der Projektprüfung (neben dem Pfeil), in der Ansicht einer Förderung, in der Kurzansicht und im Druck. Bei mehr als drei Ebenen zeigt "+N" die weiteren an.
+- Neu: In der Tabelle "Förder-Kurzinfos" lässt sich nach einer oder mehreren Förderebenen filtern.
+- Neu: Als Logos zeigt die Plattform die Flaggen von EU, Bund und Ländern bzw. ein einfaches Symbol für Landkreis und Stiftung. Administratoren können ein Logo bei Bedarf im Strapi-Adminbereich ersetzen.
+
+### en
+- New: Every funding can now have one or more funding levels: EU, federal government (Bund), state (Land), district (Landkreis) or foundation (Stiftung). The selection is available when editing a funding and allows several choices. Existing fundings stay unchanged and show no funding level.
+- New: The funding level appears as a small round logo on the funding tiles of the project check (next to the arrow), in the funding view, in the quick view and in print. With more than three levels, "+N" stands for the remaining ones.
+- New: The "Funding quick info" table can be filtered by one or more funding levels.
+- New: As logos, the platform shows the flags of the EU, the federal government and the states, or a simple symbol for district and foundation. Administrators can replace a logo in the Strapi admin panel if needed.
+
+## 6.33.0 — 2026-11-21
+
+### de
+- Neu: In "Unterzeichnung & Antragsstellung" gibt es zusätzlich zum Antragsstatus (in Beantragung, Zuwendungsbescheid, Ablehnungsbescheid) einen eigenen Projektstatus: "In Umsetzung", "Abgeschlossen" oder "Gestoppt/zurückgestellt". Der Projektstatus lässt sich wählen, sobald ein Antragsstatus ausgewählt ist, auch in einem Schritt mit dem Speichern. Der Antragsstatus bleibt dabei erhalten. Der Bereich ist neu gestaltet: zuerst der Antragsstatus, danach der Projektstatus. Bestehende Projekte bleiben unverändert.
+- Neu: Der Projektstatus erscheint überall, wo Status angezeigt werden: in den Tabellen und Filtern des Projekt-Dashboards, in der Übersicht der Projektchecks, in der Merkliste, in der Projektansicht und im Erfolgstrichter der Statistik.
+- Geändert: Projekte mit Zuwendungsbescheid zählen weiterhin als bewilligt (gesicherte Fördermittel, Erfolgsquote), auch wenn sie "In Umsetzung" oder "Abgeschlossen" sind. Ist ein Projekt "Gestoppt/zurückgestellt", wird es wie ein abgelehntes Projekt nicht in die Summen eingerechnet.
+
+### en
+- New: In "Unterzeichnung & Antragsstellung" there is now a separate project status in addition to the application status (in application, grant notice, rejection notice): "In implementation", "Completed" or "Stopped/postponed". The project status can be chosen as soon as an application status is selected, even within a single save. The application status is kept. The section has been redesigned: application status first, then project status. Existing projects stay as they are.
+- New: The project status shows up everywhere statuses are displayed: in the tables and filters of the project dashboard, in the project checks overview, in the watchlist, in the project view and in the statistics success funnel.
+- Changed: Projects with a grant notice still count as granted (secured funding, success rate), even when they are "In implementation" or "Completed". A project that is "Stopped/postponed" is left out of the totals, like a rejected project.
+
 ## 6.32.3 — 2026-11-21
 
 ### de

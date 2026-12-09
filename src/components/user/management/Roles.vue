@@ -250,14 +250,17 @@ export default {
           required: true,
           label: this.$t("userAdministration.role"),
           align: "left",
-          field: row =>
-            !!row.role && row.role.type === "authenticated"
-              ? this.$t("userAdministration.roleUser")
-              : !!row.role && row.role.type === "guest"
-              ? this.$t("userAdministration.roleGuest")
-              : !!row.role && row.role.type === "leader"
-              ? this.$t("userAdministration.roleLeader")
-              : this.$t("userAdministration.roleAdmin"),
+          field: row => {
+            const labelKey = {
+              admin: "roleAdmin",
+              authenticated: "roleUser",
+              guest: "roleGuest",
+              leader: "roleLeader",
+              landkreis_leader: "roleDistrictLeader",
+              landkreis_user: "roleDistrictUser"
+            }[row.role && row.role.type];
+            return labelKey ? this.$t(`userAdministration.${labelKey}`) : "";
+          },
           format: val => `${val}`,
           sortable: true
         }

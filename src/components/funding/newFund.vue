@@ -108,6 +108,18 @@
           <div class="row items-center">
             <div class="col-12 col-md-3">
               <p class="font-16 no-margin">
+                {{ $t("fundingSource.fieldLabel") }}
+              </p>
+            </div>
+            <div class="col-12 col-md-9">
+              <q-select outlined dense v-model="form.fundingSources" multiple use-chips :options="fundingSourcesList"
+                option-label="title" option-value="id" class="no-shadow input-radius-6"
+                :placeholder="$t('fundingSource.select')" options-selected-class="text-primary" />
+            </div>
+          </div>
+          <div class="row items-center">
+            <div class="col-12 col-md-3">
+              <p class="font-16 no-margin">
                 {{ $t("Select Rural Districts") }}
               </p>
             </div>
@@ -572,6 +584,7 @@ export default {
         editors: [],
         federalStates: [],
         landkreise: [],
+        fundingSources: [],
         municipalities: [],
         links: [],
         categories: [],
@@ -711,6 +724,7 @@ export default {
               tags,
               federalStates: this.form.federalStates.map(fs => fs.id),
               landkreise: this.form.landkreise.map(lk => lk.id),
+              fundingSources: (this.form.fundingSources || []).map(source => source.id),
               municipalities: this.form.municipalities.map(m => m.id),
               published: published,
               owner: {
@@ -747,6 +761,7 @@ export default {
               tags,
               federalStates: this.form.federalStates.map(fs => fs.id),
               landkreise: this.form.landkreise.map(lk => lk.id),
+              fundingSources: (this.form.fundingSources || []).map(source => source.id),
               municipalities: this.form.municipalities.map(m => m.id),
               published: published
               // owner: {
@@ -936,6 +951,9 @@ export default {
         JSON.parse(JSON.stringify(this.$store.state.funding.funding))
       );
     },
+    fundingSourcesList() {
+      return this.$store.state.fundingSource.sources || [];
+    },
     federalStatesList() {
       return Array.isArray(this.$store.state.federalState.federalStates)
         ? this.$store.state.federalState.federalStates
@@ -1006,6 +1024,9 @@ export default {
     }
   },
   mounted() {
+    // Always refresh: the list is persisted in sessionStorage and would
+    // otherwise miss sources or logos changed since the tab was opened.
+    this.$store.dispatch("fundingSource/getFundingSources");
     // if (!!this.funding && !!this.$route.params.id) {
     this.setData();
     // }

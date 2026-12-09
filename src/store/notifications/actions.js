@@ -1,5 +1,6 @@
 import { api } from "boot/axios";
 import { i18n } from "boot/i18n";
+import { errorMessage } from "src/utils/errorMessage";
 
 const TOAST_AUTO_DISMISS_MS = 6000;
 const TOAST_EXIT_MS = 300;
@@ -97,7 +98,7 @@ export async function publishRibbon(context, { message, linkLabel, linkUrl }) {
     await api.post("/api/system-ribbons", { data: { message, linkLabel, linkUrl } });
     context.dispatch("pushToast", { kind: "positive", title: i18n.t("systemRibbon.publishedSuccess") });
   } catch (error) {
-    context.dispatch("pushToast", { kind: "negative", title: i18n.t(error.response.data.error.message) });
+    context.dispatch("pushToast", { kind: "negative", title: i18n.t(errorMessage(error)) });
   }
 }
 
@@ -107,6 +108,6 @@ export async function unpublishRibbon(context, id) {
     context.commit("setActiveRibbon", null);
     context.dispatch("pushToast", { kind: "positive", title: i18n.t("systemRibbon.unpublishedSuccess") });
   } catch (error) {
-    context.dispatch("pushToast", { kind: "negative", title: i18n.t(error.response.data.error.message) });
+    context.dispatch("pushToast", { kind: "negative", title: i18n.t(errorMessage(error)) });
   }
 }

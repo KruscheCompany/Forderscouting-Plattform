@@ -255,7 +255,9 @@ export default {
         { label: this.$t("userAdministration.roleAdmin"), value: "admin", desc: this.$t("userAdministration.roleAdminDesc") },
         { label: this.$t("userAdministration.roleLeader"), value: "leader", desc: this.$t("userAdministration.roleLeaderDesc") },
         { label: this.$t("userAdministration.roleUser"), value: "user", desc: this.$t("userAdministration.roleUserDesc") },
-        { label: this.$t("userAdministration.roleGuest"), value: "guest", desc: this.$t("userAdministration.roleGuestDesc") }
+        { label: this.$t("userAdministration.roleGuest"), value: "guest", desc: this.$t("userAdministration.roleGuestDesc") },
+        { label: this.$t("userAdministration.roleDistrictLeader"), value: "landkreis_leader", desc: this.$t("userAdministration.roleDistrictLeaderDesc") },
+        { label: this.$t("userAdministration.roleDistrictUser"), value: "landkreis_user", desc: this.$t("userAdministration.roleDistrictUserDesc") }
       ];
     },
     $_options: {

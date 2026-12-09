@@ -38,6 +38,34 @@
           </q-menu>
           <q-tooltip>{{ $t("eligibilityFilter.filterTooltip") }}</q-tooltip>
         </q-btn>
+        <q-btn round flat dense icon="mdi-flag-variant-outline" :color="sourceFilter.length ? 'primary' : 'grey-7'"
+          aria-label="Filter">
+          <q-menu anchor="bottom right" self="top right" class="radius-10 shadow-2" transition-show="jump-down"
+            transition-hide="jump-up">
+            <q-list style="min-width: 240px" padding>
+              <q-item-label header class="font-12 text-weight-600 text-grey-7 q-pb-sm">
+                {{ $t("fundingSource.filterTooltip") }}
+              </q-item-label>
+              <q-item clickable :disable="!sourceFilter.length" @click="sourceFilter = []">
+                <q-item-section avatar>
+                  <q-icon name="close" size="sm" color="grey-7" />
+                </q-item-section>
+                <q-item-section class="text-weight-500">{{ $t("fundingSource.clear") }}</q-item-section>
+              </q-item>
+              <q-separator />
+              <q-item v-for="source in fundingSourcesList" :key="source.id" clickable @click="toggleSource(source.id)">
+                <q-item-section avatar>
+                  <q-checkbox dense :value="sourceFilter.includes(source.id)" @input="toggleSource(source.id)" />
+                </q-item-section>
+                <q-item-section avatar>
+                  <funding-source-logos :sources="[source]" :size="20" :stop-click="false" />
+                </q-item-section>
+                <q-item-section class="text-weight-500">{{ source.title }}</q-item-section>
+              </q-item>
+            </q-list>
+          </q-menu>
+          <q-tooltip>{{ $t("fundingSource.filterTooltip") }}</q-tooltip>
+        </q-btn>
       </template>
       <template v-slot:top v-else>
         <div class="column">
@@ -70,6 +98,34 @@
             </q-list>
           </q-menu>
           <q-tooltip>{{ $t("eligibilityFilter.filterTooltip") }}</q-tooltip>
+        </q-btn>
+        <q-btn round flat dense icon="mdi-flag-variant-outline" :color="sourceFilter.length ? 'primary' : 'grey-7'"
+          aria-label="Filter">
+          <q-menu anchor="bottom right" self="top right" class="radius-10 shadow-2" transition-show="jump-down"
+            transition-hide="jump-up">
+            <q-list style="min-width: 240px" padding>
+              <q-item-label header class="font-12 text-weight-600 text-grey-7 q-pb-sm">
+                {{ $t("fundingSource.filterTooltip") }}
+              </q-item-label>
+              <q-item clickable :disable="!sourceFilter.length" @click="sourceFilter = []">
+                <q-item-section avatar>
+                  <q-icon name="close" size="sm" color="grey-7" />
+                </q-item-section>
+                <q-item-section class="text-weight-500">{{ $t("fundingSource.clear") }}</q-item-section>
+              </q-item>
+              <q-separator />
+              <q-item v-for="source in fundingSourcesList" :key="source.id" clickable @click="toggleSource(source.id)">
+                <q-item-section avatar>
+                  <q-checkbox dense :value="sourceFilter.includes(source.id)" @input="toggleSource(source.id)" />
+                </q-item-section>
+                <q-item-section avatar>
+                  <funding-source-logos :sources="[source]" :size="20" :stop-click="false" />
+                </q-item-section>
+                <q-item-section class="text-weight-500">{{ source.title }}</q-item-section>
+              </q-item>
+            </q-list>
+          </q-menu>
+          <q-tooltip>{{ $t("fundingSource.filterTooltip") }}</q-tooltip>
         </q-btn>
       </template>
       <template v-slot:header="props">
@@ -158,6 +214,7 @@
 import DeleteDialog from "components/data/DeleteDialog.vue";
 import RequestAccessDialog from "components/data/RequestAccessDialog.vue";
 import { dateFormatter } from "src/boot/dateFormatter";
+import FundingSourceLogos from "components/funding/FundingSourceLogos.vue";
 
 export default {
   name: "fundingInfo",
@@ -168,23 +225,33 @@ export default {
       deleteDialog: false,
       type: null,
       requestDialog: false,
-      eligibilityFilter: "all"
+      eligibilityFilter: "all",
+      sourceFilter: []
     };
   },
   components: {
     DeleteDialog,
-    RequestAccessDialog
+    RequestAccessDialog,
+    FundingSourceLogos
   },
   computed: {
     data() {
-      const fundings = this.$store.state.funding.allFundings;
+      let fundings = this.$store.state.funding.allFundings;
       if (!fundings) return fundings;
       if (this.eligibilityFilter === "eligible") {
-        return fundings.filter(item => item.applicationEligible === true);
+        fundings = fundings.filter(item => item.applicationEligible === true);
       } else if (this.eligibilityFilter === "notEligible") {
-        return fundings.filter(item => item.applicationEligible !== true);
+        fundings = fundings.filter(item => item.applicationEligible !== true);
+      }
+      if (this.sourceFilter.length > 0) {
+        fundings = fundings.filter(item =>
+          (item.fundingSources || []).some(source => this.sourceFilter.includes(source.id))
+        );
       }
       return fundings;
+    },
+    fundingSourcesList() {
+      return this.$store.state.fundingSource.sources || [];
     },
     isGuest() {
       return this.$store.getters["userCenter/isGuest"];
@@ -269,6 +336,11 @@ export default {
   },
   methods: {
     dateFormatter,
+    toggleSource(id) {
+      this.sourceFilter = this.sourceFilter.includes(id)
+        ? this.sourceFilter.filter(sourceId => sourceId !== id)
+        : [...this.sourceFilter, id];
+    },
     getData() {
       this.$store.dispatch("funding/getAllFundings");
     },
@@ -351,6 +423,9 @@ export default {
   },
   mounted() {
     this.getData();
+    // Always refresh: the list is persisted in sessionStorage and would
+    // otherwise miss sources or logos changed since the tab was opened.
+    this.$store.dispatch("fundingSource/getFundingSources");
     if (localStorage.getItem("pagination")) {
       const savedPagination = JSON.parse(localStorage.getItem("pagination"));
 
