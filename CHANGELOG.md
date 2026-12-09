@@ -1,5 +1,15 @@
 # Änderungsprotokoll / Changelog
 
+## 6.35.2 — 2026-12-09
+
+### de
+- Behoben: Bei Administrator*innen konnte der Fördercheck in der Projektbearbeitung den Browser-Speicher füllen. Danach funktionierten Aktionen nicht mehr und die Seite musste neu geöffnet werden. Große Listen werden nicht mehr im Browser zwischengespeichert, sondern beim Öffnen einer Seite neu geladen.
+- Behoben: Im Fördercheck werden die Details der ausgewählten Förderprogramme beim Bearbeiten eines bestehenden Projekts wieder angezeigt.
+
+### en
+- Fixed: for administrators, the funding check while editing a project could fill up the browser storage. After that, actions stopped working and the page had to be reopened. Large lists are no longer cached in the browser; they are loaded again when a page opens.
+- Fixed: in the funding check, the details of the selected funding programmes are shown again when editing an existing project.
+
 ## 6.35.1 — 2026-12-08
 
 ### de
