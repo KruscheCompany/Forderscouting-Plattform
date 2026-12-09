@@ -1,6 +1,7 @@
 import Vue from "vue";
 import Vuex from "vuex";
 import createPersistedState from "vuex-persistedstate";
+import { reducePersistedState, safeSetState } from "./persistence";
 import errorDialog from "./errorDialog";
 import userCenter from "./userCenter";
 import project from "./project";
@@ -45,8 +46,9 @@ export default function(/* { ssrContext } */) {
     plugins: [
       createPersistedState({
         key: "amt-viot",
-        // TODO change this to session storage
-        storage: window.sessionStorage
+        storage: window.sessionStorage,
+        reducer: state => reducePersistedState(state),
+        setState: safeSetState
       })
     ],
     // enable strict mode (adds overhead!)

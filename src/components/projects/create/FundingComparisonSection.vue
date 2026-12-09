@@ -153,7 +153,8 @@ export default {
       fundingDetails: {}, // external_id -> funding, or null if it could not be loaded
     };
   },
-  created() {
+  // beforeCreate, not created: the immediate selectedExternalIds watcher runs before created
+  beforeCreate() {
     this.pendingFetches = new Set();
   },
   computed: {
