@@ -28,7 +28,7 @@
                   : !!userDetails && userDetails.fullName
                   " disable />
             </div>
-            <div class="col-12 col-md-6" v-if="isAdmin || needsMunicipalityPicker">
+            <div class="col-12 col-md-6" v-if="(isAdmin && !isDistrictLevelProject) || needsMunicipalityPicker">
               <q-select outlined dense use-input hide-selected fill-input input-debounce="0"
                 class="no-shadow input-radius-6" v-model="selectedMunicipality"
                 :options="filteredMunicipalityOptions" option-value="id" option-label="title" emit-value map-options
@@ -44,10 +44,12 @@
             </div>
             <div class="col-12 col-md-6" v-else>
               <q-input outlined dense disable class="no-shadow input-radius-6 disabledClass"
-                :placeholder="$t('projectComponents.generalInfo.municipalityPlaceholder')" :value="!!project
-                  ? localForm.municipality.title
-                  : !!userDetails && userDetails.municipality && userDetails.municipality.title
-                  " :rules="[]" />
+                :placeholder="$t('projectComponents.generalInfo.municipalityPlaceholder')" :value="levelTitle"
+                :rules="[]" />
+            </div>
+            <div class="col-12 col-md-6" v-if="needsOwner">
+              <OwnerSelect :municipality-id="selectedMunicipality" :value="ownerUser"
+                @input="setOwnerUser" />
             </div>
           </div>
         </div>
@@ -148,14 +150,18 @@
 <script>
 import UserSelect from "components/user/UserSelect.vue";
 import LocationSelect from "components/hierarchy/LocationSelect.vue";
+import OwnerSelect from "components/projects/create/OwnerSelect.vue";
+import { isDistrictLevelProject, locationParentId } from "components/projects/create/projectLevel";
 import { scroll } from "quasar";
 const { getScrollTarget, setScrollPosition } = scroll;
+const DISTRICT_LEVEL = "landkreis";
 export default {
   name: "ProjectGeneralInfo",
-  emits: ['update:form-data', 'update:selected-municipality'],
+  emits: ['update:form-data', 'update:selected-municipality', 'update:owner-user'],
   components: {
     UserSelect,
     LocationSelect,
+    OwnerSelect,
   },
   props: {
     currentTab: {
@@ -188,7 +194,9 @@ export default {
       },
       isLoading: false,
       dataLoaded: true,
+      // For district roles also DISTRICT_LEVEL: a project of the Landkreis itself.
       selectedMunicipality: null,
+      ownerUser: null,
       municipalityFilter: "",
     };
   },
@@ -196,16 +204,37 @@ export default {
     project() {
       return this.$store.getters["project/getProject"];
     },
+    isDistrictLevelProject() {
+      return isDistrictLevelProject(this.project);
+    },
     needsMunicipalityPicker() {
-      return !this.project && !this.userDetails?.municipality && !!this.userDetails?.landkreis;
+      return !this.project && this.isDistrictRole && !!this.userDetails?.landkreis;
     },
     isAdmin() {
       return this.$store.getters["userCenter/isAdmin"];
     },
+    isDistrictRole() {
+      return this.$store.getters["userCenter/isDistrictRole"];
+    },
+    isDistrictLevel() {
+      return this.selectedMunicipality === DISTRICT_LEVEL;
+    },
+    needsOwner() {
+      return this.needsMunicipalityPicker && !!this.selectedMunicipality && !this.isDistrictLevel;
+    },
     municipalityOptions() {
-      return this.isAdmin
-        ? this.$store.state.municipality.municipalitiesSimplified
-        : this.userDetails?.landkreis?.municipalities || [];
+      if (this.isAdmin) return this.$store.state.municipality.municipalitiesSimplified;
+      const landkreis = this.userDetails?.landkreis;
+      if (!landkreis) return [];
+      const municipalities = [...(landkreis.municipalities || [])].sort((a, b) => a.title.localeCompare(b.title));
+      return [
+        { id: DISTRICT_LEVEL, title: `${landkreis.title} (${this.$t("projectCreate.districtProject")})` },
+        ...municipalities,
+      ];
+    },
+    levelTitle() {
+      if (this.project) return this.project.municipality?.title || this.project.landkreis?.title || "";
+      return this.userDetails?.municipality?.title || "";
     },
     filteredMunicipalityOptions() {
       const needle = this.municipalityFilter.toLowerCase();
@@ -214,12 +243,13 @@ export default {
         : this.municipalityOptions;
     },
     ownMunicipalityId() {
-      if (this.isAdmin) return this.selectedMunicipality;
-      return (
-        (this.project
-          ? this.project.municipality?.id
-          : this.userDetails?.municipality?.id || this.selectedMunicipality) || null
-      );
+      return locationParentId({
+        project: this.project,
+        picked: this.isDistrictLevel ? null : this.selectedMunicipality,
+        userDetails: this.userDetails,
+        isAdmin: this.isAdmin,
+        isDistrictRole: this.isDistrictRole,
+      });
     },
 
     // Stable computed properties for child component props
@@ -254,7 +284,12 @@ export default {
     },
     setSelectedMunicipality(id) {
       this.selectedMunicipality = id;
-      this.$emit("update:selected-municipality", id);
+      this.$emit("update:selected-municipality", id === DISTRICT_LEVEL ? null : id);
+      if (!this.needsOwner) this.setOwnerUser(null);
+    },
+    setOwnerUser(id) {
+      this.ownerUser = id;
+      this.$emit("update:owner-user", id);
     },
     onMunicipalityInput(id) {
       this.setSelectedMunicipality(id);

@@ -1468,7 +1468,15 @@
     "prioritizeSuccess": "Projektidee erfolgreich priorisiert",
     "removePrioritySuccess": "Projektidee erfolgreich aus der Priorisierung entfernt",
     "unarchive": "Aus dem Archiv wiederherstellen",
-    "archive": "Archivieren"
+    "archive": "Archivieren",
+    "landkreisFilter": "Landkreis",
+    "levelFilter": "Landkreis / Verwaltung",
+    "levelGroupLandkreis": "Landkreis",
+    "levelGroupMunicipalities": "Verwaltungen",
+    "districtProjects": "Landkreis-Projekte",
+    "selectLevelPrompt": "Bitte wählen Sie einen Landkreis oder eine Verwaltung",
+    "readOnlyList": "Nur ansehen",
+    "readOnlyListHint": "Diese Prioritätenliste wird von einer anderen Stelle gepflegt. Sie können sie ansehen, aber nicht ändern."
   },
   "aiFundingCheck": "Fördermittelcheck",
   "AI funding check": "Fördermittelcheck",
@@ -1949,5 +1957,10 @@
     "filterTooltip": "Nach Förderebene filtern",
     "clear": "Auswahl zurücksetzen"
   },
-  "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es erneut."
+  "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
+  "projectCreate": {
+    "owner": "Projektverantwortliche*r",
+    "districtProject": "Landkreis-Projekt"
+  },
+  "projectCreateNoMunicipalityUsers": "Diese Verwaltung hat noch keine Benutzer*innen. Ein Projekt kann erst angelegt werden, wenn es dort Benutzer*innen gibt."
 }

@@ -84,8 +84,8 @@ export default {
       this.$emit("update:location", location);
     },
     // Signed-in: the by-municipality endpoint scopes non-admins server-side
-    // automatically (municipalityId is only honored for admins), so this
-    // always returns exactly what the user is allowed to see. Signed-out
+    // (municipalityId can only narrow their scope), so this always returns
+    // exactly what the user is allowed to see. Signed-out
     // (e.g. Register.vue) has no scope to resolve against yet, so it falls
     // back to the unscoped list.
     async fetchLocations() {

@@ -33,7 +33,7 @@
         <q-tr :props="props">
           <q-td v-if="canUnarchive" :style="{ width: actionColumnWidth }" class="text-center">
             <div class="row items-center justify-center no-wrap">
-              <q-btn size="md" color="blue" round dense flat icon="unarchive" :loading="unarchivingId === props.row.id"
+              <q-btn v-if="isAdmin || leadsRow(props.row)" size="md" color="blue" round dense flat icon="unarchive" :loading="unarchivingId === props.row.id"
                 @click.stop="unarchiveRow(props.row)">
                 <q-tooltip>{{ $t('ProjectDashboard.unarchive') }}</q-tooltip>
               </q-btn>
@@ -81,6 +81,7 @@ import projectStatusLabels from "src/mixins/projectStatusLabels";
 import ProjectStatusBadge from "components/projectDashboard/ProjectStatusBadge.vue";
 import applicationFilterOptions from "src/mixins/applicationFilterOptions";
 import financialPlanExpand from "src/mixins/financialPlanExpand";
+import { leadsProject } from "components/projectDashboard/leadsProject";
 import { APPLICATION_TABLE_COLUMN_WIDTHS as COLUMN_WIDTHS } from "src/constants/applicationTableColumns";
 
 export default {
@@ -92,7 +93,7 @@ export default {
   },
   props: {
     search: { type: String, default: "" },
-    selectedMunicipalities: { type: Array, default: null },
+    levelFilters: { type: Object, default: () => ({}) },
     selectedApplicationSteps: { type: Array, default: null },
     selectedStatus: { type: Array, default: null },
     selectedLocations: { type: Array, default: null },
@@ -120,8 +121,14 @@ export default {
     isLeader() {
       return this.$store.getters["userCenter/isLeader"];
     },
+    isDistrictLeader() {
+      return this.$store.getters["userCenter/isDistrictLeader"];
+    },
+    userDetails() {
+      return (this.$store.state.userCenter.user && this.$store.state.userCenter.user.userDetails) || {};
+    },
     canUnarchive() {
-      return this.isAdmin || this.isLeader;
+      return this.isAdmin || this.isLeader || this.isDistrictLeader;
     },
     expandColumnWidth() {
       return COLUMN_WIDTHS.expand;
@@ -181,6 +188,9 @@ export default {
     }
   },
   methods: {
+    leadsRow(row) {
+      return leadsProject(row, this.userDetails, { isLeader: this.isLeader, isDistrictLeader: this.isDistrictLeader });
+    },
     async fetchArchivedProjects() {
       if (this.fetched) {
         return;
@@ -198,9 +208,7 @@ export default {
         filters.search = searchValue.trim();
       }
 
-      if (this.isAdmin && this.selectedMunicipalities && this.selectedMunicipalities.length) {
-        filters.municipality = this.selectedMunicipalities.map(item => item.id || item).join(',');
-      }
+      Object.assign(filters, this.levelFilters);
 
       if (this.selectedLocations && this.selectedLocations.length) {
         filters.location = this.selectedLocations.map(item => item.title || item).join(',');
@@ -228,6 +236,9 @@ export default {
 
       await this.$store.dispatch("project/getArchivedProjects", filters);
     },
+    reload() {
+      if (this.fetched) this.applyFilters();
+    },
     async unarchiveRow(row) {
       this.unarchivingId = row.id;
       const result = await this.$store.dispatch("project/unarchiveProjectIdea", { id: row.id });
@@ -251,7 +262,7 @@ export default {
         }
       }
     },
-    selectedMunicipalities() {
+    levelFilters() {
       if (!this.fetched) return;
       this.applyFilters();
     },

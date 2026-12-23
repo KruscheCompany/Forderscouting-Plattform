@@ -32,8 +32,8 @@
                           <span class="text-grey-7">{{
                             (!!scope.opt &&
                               !!scope.opt.user_detail &&
-                              !!scope.opt.user_detail.municipality &&
-                              scope.opt.user_detail.municipality.title) ||
+                              ((scope.opt.user_detail.municipality && scope.opt.user_detail.municipality.title) ||
+                                (scope.opt.user_detail.landkreis && scope.opt.user_detail.landkreis.title))) ||
                             ""
                           }}</span>
                           <span>

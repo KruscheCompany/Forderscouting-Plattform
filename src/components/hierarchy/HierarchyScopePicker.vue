@@ -41,7 +41,7 @@
         />
       </label>
 
-      <label class="hsp-field">
+      <label v-if="!landkreisOnly" class="hsp-field">
         <span class="hsp-field-label">{{ $t("userAdministration.administration") }}</span>
         <MunicipalitySelect
           :currentMunicipality="municipalityModel"
@@ -67,6 +67,7 @@ import { relationId } from "src/store/hierarchyHelpers";
 import {
   emptyScope,
   selectionToScope,
+  scopeToSelection,
   reconcileSelection,
   filtersForAnchor,
   pathGroups,
@@ -95,6 +96,11 @@ export default {
       type: Boolean,
       default: false,
     },
+    // District roles belong to exactly one Landkreis and never to a municipality.
+    landkreisOnly: {
+      type: Boolean,
+      default: false,
+    },
   },
   data() {
     return {
@@ -115,7 +121,7 @@ export default {
       return {
         federalStateId: idOrNull(this.federalStateModel),
         landkreisId: idOrNull(this.landkreisModel),
-        municipalityId: idOrNull(this.municipalityModel),
+        municipalityId: this.landkreisOnly ? null : idOrNull(this.municipalityModel),
       };
     },
     lookup() {
@@ -148,6 +154,7 @@ export default {
     // has to be chosen. A leader needs the municipality itself.
     landkreisRules() {
       if (!this.required || this.municipalityOnly) return [];
+      if (this.landkreisOnly) return [val => !!val || this.$t("Required")];
       return [
         () => !!(this.landkreisModel || this.municipalityModel) || this.$t("hierarchyScope.atLeastOneRequired"),
       ];
@@ -167,6 +174,10 @@ export default {
     municipalityOnly() {
       if (this.dataLoaded) this.emitScope();
     },
+    landkreisOnly(only) {
+      if (only) this.municipalityModel = null;
+      if (this.dataLoaded) this.emitScope();
+    },
   },
   methods: {
     findFederalState(id) {
@@ -184,14 +195,9 @@ export default {
       this.municipalityModel = municipalityId ? this.findMunicipality(municipalityId) : null;
     },
     hydrateFromScope() {
-      const scope = this.value || emptyScope();
-      if (!scope.anchorId) {
-        this.setSelection({});
-        return;
-      }
-      const municipalityId = scope.anchorLevel === "municipality" ? scope.anchorId : null;
-      const filters = filtersForAnchor(scope, this.currentSelection, this.lookup);
-      this.setSelection({ ...filters, municipalityId });
+      this.setSelection(scopeToSelection(this.value, this.currentSelection, this.lookup, this.landkreisOnly));
+      // The municipality field is hidden here, so its value must not be saved unseen.
+      if (this.landkreisOnly && this.value?.anchorLevel === "municipality") this.emitScope();
     },
     emitScope() {
       const scope = selectionToScope(this.currentSelection, this.municipalityOnly);

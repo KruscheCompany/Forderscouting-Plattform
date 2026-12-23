@@ -27,8 +27,8 @@
                       <span class="text-grey-7">
                         {{
                           (!!user.user_detail &&
-                            !!user.user_detail.municipality &&
-                            user.user_detail.municipality.title) ||
+                            ((user.user_detail.municipality && user.user_detail.municipality.title) ||
+                              (user.user_detail.landkreis && user.user_detail.landkreis.title))) ||
                           ""
                         }}
                       </span>
@@ -82,6 +82,8 @@
 </template>
 
 <script>
+import { transferRecipients } from "components/user/settings/transferRecipients";
+
 export default {
   name: "transferDataDialog",
   props: {
@@ -124,61 +126,12 @@ export default {
         !!this.$store.state.userCenter.user && this.$store.state.userCenter.user
       );
     },
-    isAdmin() {
-      return this.$store.getters["userCenter/isAdmin"];
-    },
     users() {
-      // If user is admin, return all users except self
-      if (this.isAdmin) {
-        const referenceUser = this.fromId?.id ? this.fromId : this.currentUser;
-        const againstUserID = referenceUser?.id ||
-          (referenceUser?.user?.id ? Number(referenceUser.user.id) : null);
-
-        return this.$store.state.userCenter.users.filter(user =>
-          user.id !== againstUserID
-        );
-      }
-
-      // Get reference user (either fromId or currentUser)
-      const referenceUser = this.fromId?.id ? this.fromId : this.currentUser;
-
-      // Extract user ID
-      const againstUserID = referenceUser?.id ||
-        (referenceUser?.user?.id ? Number(referenceUser.user.id) : null);
-
-      // Extract municipality/landkreis scope (either can be unset)
-      const scopeBase = referenceUser?.id ? 'user_detail' : 'userDetails';
-      const againstUserMunicipalityID = this.getNestedProperty(referenceUser, `${scopeBase}.municipality.id`);
-      const againstUserLandkreisID = this.getNestedProperty(referenceUser, `${scopeBase}.landkreis.id`);
-
-      // If no valid municipality or landkreis is found, return empty array
-      if (!againstUserMunicipalityID && !againstUserLandkreisID) return [];
-
-      // Filter users - same municipality, or same landkreis
-      return this.$store.state.userCenter.users.filter(user =>
-        user.id !== againstUserID && (
-          (!!againstUserMunicipalityID && user.user_detail?.municipality?.id === againstUserMunicipalityID) ||
-          (!!againstUserLandkreisID && user.user_detail?.landkreis?.id === againstUserLandkreisID)
-        )
-      );
-    },
-
-    // Helper function to safely access nested properties
-    getNestedProperty(obj, path) {
-      if (!obj) return null;
-
-      const properties = path.split('.');
-      let value = obj;
-
-      for (const prop of properties) {
-        if (value && value[prop] !== undefined) {
-          value = value[prop];
-        } else {
-          return null;
-        }
-      }
-
-      return typeof value === 'string' ? Number(value) : value;
+      // fromId is a row of the user management, otherwise it is the own account.
+      const owner = this.fromId?.id
+        ? this.fromId
+        : { ...this.currentUser?.user, user_detail: this.currentUser?.userDetails };
+      return transferRecipients(this.$store.state.userCenter.users, owner);
     },
     filteredUsers() {
       return this.users.filter(user => {
