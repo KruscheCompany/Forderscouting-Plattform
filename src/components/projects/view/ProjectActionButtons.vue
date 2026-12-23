@@ -143,7 +143,7 @@ export default {
       type: Boolean,
       default: false
     },
-    isLeader: {
+    canArchive: {
       type: Boolean,
       default: false
     },
@@ -258,7 +258,7 @@ export default {
       );
     },
     showArchiveButton() {
-      return this.isAdmin || this.isLeader;
+      return this.isAdmin || this.canArchive;
     }
   }
 };

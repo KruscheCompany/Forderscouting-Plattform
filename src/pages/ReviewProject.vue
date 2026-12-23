@@ -35,9 +35,9 @@
                   <div class="meta-label">{{ $t('reviewPage.fundingProgramLabel') }}</div>
                   <div class="meta-value">{{ fundingProgramTitle }}</div>
                 </div>
-                <div v-if="project.municipality">
+                <div v-if="project.municipality || project.landkreis">
                   <div class="meta-label">{{ $t('reviewPage.submittedByLabel') }}</div>
-                  <div class="meta-value">{{ project.municipality.title }}</div>
+                  <div class="meta-value">{{ (project.municipality && project.municipality.title) || (project.landkreis && project.landkreis.title) || "" }}</div>
                 </div>
                 <div v-if="ticket && ticket.sentAt">
                   <div class="meta-label">{{ $t('reviewPage.submittedOnLabel') }}</div>

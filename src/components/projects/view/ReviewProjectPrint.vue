@@ -8,9 +8,9 @@
           <th>{{ $t('reviewPage.fundingProgramLabel') }}</th>
           <td>{{ fundingProgramTitle }}</td>
         </tr>
-        <tr v-if="project.municipality">
+        <tr v-if="project.municipality || project.landkreis">
           <th>{{ $t('reviewPage.submittedByLabel') }}</th>
-          <td>{{ project.municipality.title }}</td>
+          <td>{{ (project.municipality && project.municipality.title) || (project.landkreis && project.landkreis.title) || "" }}</td>
         </tr>
         <tr v-if="ticket && ticket.sentAt">
           <th>{{ $t('reviewPage.submittedOnLabel') }}</th>

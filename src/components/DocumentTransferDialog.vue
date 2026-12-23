@@ -54,6 +54,8 @@
 </template>
 
 <script>
+import { transferRecipients } from "components/user/settings/transferRecipients";
+
 export default {
   name: "archiveDataDialog",
   props: {
@@ -106,33 +108,13 @@ export default {
       },
     },
     usersOptions() {
-      const users = [];
-      const currentUserDetails = this.$store.state.userCenter.user.userDetails;
-      const currentScope =
-        currentUserDetails?.municipality || currentUserDetails?.landkreis;
-      const filteredUsers = this.users.filter((item) => {
-        const itemScope =
-          item.user_detail?.municipality || item.user_detail?.landkreis;
-        return !!currentScope && !!itemScope && itemScope.title === currentScope.title;
-      });
-      filteredUsers.forEach((user) => {
-        users.push({
-          label: user.user_detail.fullName,
-          value: user.id,
-        });
-      });
-      if (this.isAdmin) {
-        this.users.forEach((user) => {
-          users.push({
-            label: user.user_detail.fullName,
-            value: user.id,
-          });
-        });
-
-        return [...new Set(users)].sort((a, b) => a.label.localeCompare(b.label));
-      } else {
-        return [...new Set(users)].sort((a, b) => a.label.localeCompare(b.label));
-      }
+      const { user, userDetails } = this.$store.state.userCenter.user;
+      const recipients = this.isAdmin
+        ? transferRecipients(this.users, null, { anyAdministration: true })
+        : transferRecipients(this.users, { ...user, user_detail: userDetails });
+      return recipients
+        .map(({ id, username, user_detail: detail }) => ({ label: detail?.fullName || username, value: id }))
+        .sort((a, b) => a.label.localeCompare(b.label));
     },
     users() {
       return this.$store.state.userCenter.users;

@@ -21,7 +21,7 @@
       :no-results-label="$t('No results')" ref="table">
       <template v-slot:header="props">
         <q-tr class="tableHeader" :props="props">
-          <q-th v-if="isLeader || isAdmin" :style="{ width: actionColumnWidth }" />
+          <q-th v-if="showActions" :style="{ width: actionColumnWidth }" />
           <q-th v-for="col in props.cols" :key="col.name" :props="props" :style="col.headerStyle" class="font-14 text-black">
             {{ col.label }}
           </q-th>
@@ -32,11 +32,12 @@
       <template v-slot:body="props">
         <q-tr :props="props">
 
-          <q-td v-if="isLeader || isAdmin" :style="{ width: actionColumnWidth }" class="text-center">
+          <q-td v-if="showActions" :style="{ width: actionColumnWidth }" class="text-center">
             <div class="row items-center justify-center no-wrap">
-              <q-btn v-if="isLeader" size="md" color="blue" round dense flat icon="mdi-star-outline"
+              <q-btn v-if="leadsRow(props.row)" size="md" color="blue" round dense flat icon="mdi-star-outline"
                 :title="$t('ProjectDashboard.prioritize')" @click.stop="prioritizeRow(props.row)" />
-              <q-btn size="md" color="blue" round dense flat icon="inventory" :loading="archivingId === props.row.id"
+              <q-btn v-if="isAdmin || leadsRow(props.row)" size="md" color="blue" round dense flat icon="inventory"
+                :loading="archivingId === props.row.id"
                 :title="$t('ProjectDashboard.archive')" @click.stop="archiveRow(props.row)" />
             </div>
           </q-td>
@@ -69,7 +70,7 @@
           </q-td>
         </q-tr>
         <FinancialPlanRow :visible="isExpanded(props.row)" :financial-plan="getFinancialPlan(props.row)"
-          :colspan="props.cols.length + (isLeader || isAdmin ? 2 : 1)"
+          :colspan="props.cols.length + (showActions ? 2 : 1)"
           :funding-matches="props.row.fundingMatches" :external-id="props.row.external_id" />
       </template>
 
@@ -87,6 +88,7 @@ import projectStatusLabels from "src/mixins/projectStatusLabels";
 import ProjectStatusBadge from "components/projectDashboard/ProjectStatusBadge.vue";
 import applicationFilterOptions from "src/mixins/applicationFilterOptions";
 import financialPlanExpand from "src/mixins/financialPlanExpand";
+import { leadsProject } from "components/projectDashboard/leadsProject";
 import { APPLICATION_TABLE_COLUMN_WIDTHS as COLUMN_WIDTHS } from "src/constants/applicationTableColumns";
 export default {
   mixins: [projectStatusLabels, applicationFilterOptions, financialPlanExpand],
@@ -98,7 +100,9 @@ export default {
   },
   props: {
     search: { type: String, default: "" },
-    selectedMunicipalities: { type: Array, default: null },
+    levelFilters: { type: Object, default: () => ({}) },
+    // Which priority lists are shown above the table; undefined keeps the BE default.
+    prioritizedIn: { type: String, default: undefined },
     selectedApplicationSteps: { type: Array, default: null },
     selectedStatus: { type: Array, default: null },
     selectedLocations: { type: Array, default: null },
@@ -119,6 +123,9 @@ export default {
     };
   },
   methods: {
+    leadsRow(row) {
+      return leadsProject(row, this.userDetails, { isLeader: this.isLeader, isDistrictLeader: this.isDistrictLeader });
+    },
     async getProjects() {
       // Create filters object with selected values
       const filters = {};
@@ -129,10 +136,7 @@ export default {
         filters.search = searchValue.trim();
       }
 
-      // Add municipalities if selected (admin only)
-      if (this.isAdmin && this.selectedMunicipalities && this.selectedMunicipalities.length) {
-        filters.municipality = this.selectedMunicipalities.map(item => item.id || item).join(',');
-      }
+      Object.assign(filters, this.levelFilters);
 
       // Add locations if selected
       if (this.selectedLocations && this.selectedLocations.length) {
@@ -164,13 +168,14 @@ export default {
         filters.applicationStep = this.selectedApplicationSteps.map(item => item.value || item).join(',');
       }
 
-      // Get project application process data with filters
+      if (this.prioritizedIn !== undefined) filters.prioritizedIn = this.prioritizedIn;
       await this.$store.dispatch("project/getApplicationProcess", filters);
     },
     async prioritizeRow(row) {
       await this.$store.dispatch("project/addToPriorityList", { id: row.id });
       this.getProjects();
       this.updateDashboardStats();
+      this.$emit("prioritized");
     },
 
     async archiveRow(row) {
@@ -179,6 +184,7 @@ export default {
       this.archivingId = null;
       this.getProjects();
       this.updateDashboardStats();
+      this.$emit("archived");
     },
 
     async updateDashboardStats() {
@@ -191,10 +197,7 @@ export default {
         filters.search = searchValue.trim();
       }
 
-      // Add municipalities if selected (admin only)
-      if (this.isAdmin && this.selectedMunicipalities && this.selectedMunicipalities.length) {
-        filters.municipality = this.selectedMunicipalities.map(item => item.id || item).join(',');
-      }
+      Object.assign(filters, this.levelFilters);
 
       // Add locations if selected
       if (this.selectedLocations && this.selectedLocations.length) {
@@ -340,6 +343,15 @@ export default {
     isLeader() {
       return this.$store.getters["userCenter/isLeader"];
     },
+    isDistrictLeader() {
+      return this.$store.getters["userCenter/isDistrictLeader"];
+    },
+    userDetails() {
+      return (this.$store.state.userCenter.user && this.$store.state.userCenter.user.userDetails) || {};
+    },
+    showActions() {
+      return this.isAdmin || this.isLeader || this.isDistrictLeader;
+    },
     loggedInUser() {
       return (
         !!this.$store.state.userCenter.user &&
@@ -352,6 +364,7 @@ export default {
   },
   mounted() {
     this.getProjects();
+    this.updateDashboardStats();
 
     // Apply saved pagination settings
     this.$nextTick(() => {
@@ -402,9 +415,12 @@ export default {
         }
       }
     },
-    selectedMunicipalities() {
+    levelFilters() {
       this.getProjects();
       this.updateDashboardStats();
+    },
+    prioritizedIn() {
+      this.getProjects();
     },
     selectedLocations() {
       this.getProjects();

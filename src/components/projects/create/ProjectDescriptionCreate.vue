@@ -3,7 +3,8 @@
     <!-- Project General Information -->
     <ProjectGeneralInfo ref="generalInfoRef" :current-tab="currentTab" :form-data="form"
       @update:form-data="updateGeneralInfo"
-      @update:selected-municipality="selectedMunicipality = $event" />
+      @update:selected-municipality="selectedMunicipality = $event"
+      @update:owner-user="ownerUser = $event" />
 
     <!-- Project Content Details -->
     <ProjectContentDetails ref="contentDetailsRef" class="q-my-md" :current-tab="currentTab" :form-data="form"
@@ -84,6 +85,7 @@ export default {
         files: null,
       },
       selectedMunicipality: null,
+      ownerUser: null,
       resetSteps: [
         { name: 'project', title: 'Project Description', icon: 'description', done: true },
         { name: 'fundingCheck', title: 'Funding Check', icon: 'monetization_on', done: false },
@@ -94,6 +96,9 @@ export default {
     };
   },
   computed: {
+    isDistrictRole() {
+      return this.$store.getters["userCenter/isDistrictRole"];
+    },
     project() {
       return this.$store.getters["project/getProject"];
     },
@@ -107,6 +112,13 @@ export default {
     },
   },
   methods: {
+    targetMunicipalityId() {
+      if (this.selectedMunicipality) return this.selectedMunicipality;
+      if (this.editing) return this.project.municipality?.id || null;
+      // A district role picked the Landkreis itself; ignore any stray municipality on the profile.
+      if (this.isDistrictRole) return null;
+      return this.userDetails.municipality?.id || null;
+    },
     updateGeneralInfo(data) {
       this.form = { ...this.form, ...data, details: { ...this.form.details, ...data.details } };
     },
@@ -313,13 +325,9 @@ export default {
                   postalCode: this.userDetails.postalCode,
                 }),
           },
-          municipality:
-            this.selectedMunicipality ||
-            (this.editing
-              ? this.project.municipality?.id
-              : this.userDetails.municipality && this.userDetails.municipality.id) ||
-            null,
+          municipality: this.targetMunicipalityId(),
           owner: (this.user && this.user.id) || null,
+          ...(!this.editing && this.ownerUser && { ownerUser: this.ownerUser }),
         };
 
         // Submit to store

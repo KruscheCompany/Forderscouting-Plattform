@@ -66,7 +66,8 @@
                 </label>
               </template>
               <template v-else>
-                <HierarchyScopePicker v-model="form.scope" :municipality-only="form.role === 'leader'" />
+                <HierarchyScopePicker v-model="form.scope" :municipality-only="form.role === 'leader'"
+                  :landkreis-only="['landkreis_leader', 'landkreis_user'].includes(form.role)" />
               </template>
             </div>
           </div>

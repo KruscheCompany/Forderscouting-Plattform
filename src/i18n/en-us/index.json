@@ -1409,7 +1409,15 @@
     "applicationProcess": "Arbeitsphase",
     "locations": "Municipalities",
     "unarchive": "Restore from archive",
-    "archive": "Archive"
+    "archive": "Archive",
+    "landkreisFilter": "District",
+    "levelFilter": "District / Administration",
+    "levelGroupLandkreis": "District",
+    "levelGroupMunicipalities": "Administrations",
+    "districtProjects": "District projects",
+    "selectLevelPrompt": "Please choose a district or an administration",
+    "readOnlyList": "View only",
+    "readOnlyListHint": "This priority list is maintained by another office. You can view it but not change it."
   },
   "projectIdea": "Antragswege",
   "Request to duplicate a document made by | ": "Antrag auf Vervielfältigung eines Dokuments, gestellt von |",
@@ -1949,5 +1957,10 @@
     "filterTooltip": "Filter by funding source",
     "clear": "Clear selection"
   },
-  "unexpectedError": "An unexpected error occurred. Please try again."
+  "unexpectedError": "An unexpected error occurred. Please try again.",
+  "projectCreate": {
+    "owner": "Project lead",
+    "districtProject": "District project"
+  },
+  "projectCreateNoMunicipalityUsers": "This administration has no users yet. A project can only be created once it has users."
 }

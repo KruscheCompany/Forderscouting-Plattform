@@ -16,27 +16,27 @@ export async function getProjectIdeas(context) {
   }
 }
 
+// Query string of the project dashboard endpoints (table, archive, stats).
+// prioritizedIn is sent even when empty: "" means no priority list is shown.
+function dashboardQuery(filters = {}) {
+  const params = [];
+  if (filters.search) params.push(`search=${encodeURIComponent(filters.search)}`);
+  if (filters.municipality) params.push(`municipality=${filters.municipality}`);
+  if (filters.districtLevel) params.push(`districtLevel=${filters.districtLevel}`);
+  if (filters.landkreis) params.push(`landkreis=${filters.landkreis}`);
+  if (filters.location) params.push(`location=${filters.location}`);
+  if (filters.status) params.push(`status=${filters.status}`);
+  if (filters.investive) params.push(`investive=${filters.investive}`);
+  if (filters.categories) params.push(`categories=${filters.categories}`);
+  if (filters.tags) params.push(`tags=${filters.tags}`);
+  if (filters.applicationStep) params.push(`applicationStep=${filters.applicationStep}`);
+  if (typeof filters.prioritizedIn === "string") params.push(`prioritizedIn=${encodeURIComponent(filters.prioritizedIn)}`);
+  return params.length ? `?${params.join("&")}` : "";
+}
+
 export async function getApplicationProcess(context, filters = {}) {
   try {
-    // Build query string for filters
-    let queryParams = '';
-
-    if (Object.keys(filters).length > 0) {
-      queryParams = '?';
-      const params = [];
-
-      // Add each filter to the params array if it exists
-      if (filters.search) params.push(`search=${encodeURIComponent(filters.search)}`);
-      if (filters.municipality) params.push(`municipality=${filters.municipality}`);
-      if (filters.location) params.push(`location=${filters.location}`);
-      if (filters.status) params.push(`status=${filters.status}`);
-      if (filters.investive) params.push(`investive=${filters.investive}`);
-      if (filters.categories) params.push(`categories=${filters.categories}`);
-      if (filters.tags) params.push(`tags=${filters.tags}`);
-      if (filters.applicationStep) params.push(`applicationStep=${filters.applicationStep}`);
-
-      queryParams += params.join('&');
-    }
+    const queryParams = dashboardQuery(filters);
 
     const res = await api.get(`/api/application/process${queryParams}`);
     context.commit("setApplicationProcess", res.data || []);
@@ -51,23 +51,7 @@ export async function getApplicationProcess(context, filters = {}) {
 
 export async function getArchivedProjects(context, filters = {}) {
   try {
-    let queryParams = '';
-
-    if (Object.keys(filters).length > 0) {
-      queryParams = '?';
-      const params = [];
-
-      if (filters.search) params.push(`search=${encodeURIComponent(filters.search)}`);
-      if (filters.municipality) params.push(`municipality=${filters.municipality}`);
-      if (filters.location) params.push(`location=${filters.location}`);
-      if (filters.status) params.push(`status=${filters.status}`);
-      if (filters.investive) params.push(`investive=${filters.investive}`);
-      if (filters.categories) params.push(`categories=${filters.categories}`);
-      if (filters.tags) params.push(`tags=${filters.tags}`);
-      if (filters.applicationStep) params.push(`applicationStep=${filters.applicationStep}`);
-
-      queryParams += params.join('&');
-    }
+    const queryParams = dashboardQuery(filters);
 
     const res = await api.get(`/api/project/dashboard/archived${queryParams}`);
     context.commit("setArchivedProjects", res.data || []);
@@ -82,10 +66,15 @@ export async function getArchivedProjects(context, filters = {}) {
 
 export async function getPrioritizedProjects(context, payload = {}) {
   try {
-    const { municipalityId } = payload;
-    const query = municipalityId ? `?municipality=${municipalityId}` : '';
+    const { municipalityId, landkreisId } = payload;
+    const query = municipalityId
+      ? `?municipality=${municipalityId}`
+      : landkreisId
+        ? `?landkreis=${landkreisId}`
+        : "";
     const res = await api.get(`/api/prioritized-projects${query}`);
     context.commit("setPrioritizedProjects", res.data || []);
+    return res.data || [];
   } catch (error) {
     context.dispatch(
         "notifications/pushToast",
@@ -105,7 +94,6 @@ export async function addToPriorityList(context, payload) {
         { kind: "positive", title: i18n.t("Projektidee erfolgreich priorisiert") },
         { root: true }
       );
-      context.dispatch("getPrioritizedProjects");
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
@@ -127,7 +115,6 @@ export async function removeFromPriorityList(context, payload) {
         { kind: "positive", title: i18n.t("Projektidee erfolgreich aus der Priorisierung entfernt") },
         { root: true }
       );
-      context.dispatch("getPrioritizedProjects");
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
@@ -143,14 +130,13 @@ export async function reorderPriorityList(context, payload) {
   const { order } = payload;
   try {
     await api.put("/api/prioritized-projects/reorder", { order });
-    context.dispatch("getPrioritizedProjects");
   } catch (error) {
     context.dispatch(
         "notifications/pushToast",
         { kind: "negative", title: i18n.t(errorMessage(error)) },
         { root: true }
       );
-    context.dispatch("getPrioritizedProjects");
+    return false;
   }
 }
 
@@ -692,7 +678,6 @@ export async function archiveProjectIdea(context, payload) {
       );
       context.commit("archiveProject");
       context.dispatch("getProjectIdeas");
-      context.dispatch("getArchivedProjects");
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
@@ -716,7 +701,6 @@ export async function unarchiveProjectIdea(context, payload) {
         { kind: "positive", title: i18n.t("Projektidee erfolgreich wiederhergestellt") },
         { root: true }
       );
-      context.dispatch("getArchivedProjects");
     } catch (error) {
       context.dispatch(
         "notifications/pushToast",
@@ -776,25 +760,7 @@ export async function deleteProjectIdea(context, payload) {
 
 export async function getProjectDashboardStats(context, filters = {}) {
   try {
-    // Build query string for filters
-    let queryParams = '';
-
-    if (Object.keys(filters).length > 0) {
-      queryParams = '?';
-      const params = [];
-
-      // Add each filter to the params array if it exists
-      if (filters.search) params.push(`search=${encodeURIComponent(filters.search)}`);
-      if (filters.municipality) params.push(`municipality=${filters.municipality}`);
-      if (filters.location) params.push(`location=${filters.location}`);
-      if (filters.status) params.push(`status=${filters.status}`);
-      if (filters.investive) params.push(`investive=${filters.investive}`);
-      if (filters.categories) params.push(`categories=${filters.categories}`);
-      if (filters.tags) params.push(`tags=${filters.tags}`);
-      if (filters.applicationStep) params.push(`applicationStep=${filters.applicationStep}`);
-
-      queryParams += params.join('&');
-    }
+    const queryParams = dashboardQuery(filters);
 
     const res = await api.get(`/api/project/dashboard/stat${queryParams}`);
     context.commit("setProjectDashboardStats", res.data);

@@ -249,3 +249,17 @@ export async function deleteLocationEntry(context, payload) {
     }
   }
 }
+
+export async function getOwnerCandidates(context, municipalityId) {
+  try {
+    const res = await api.get(`/api/municipalities/${municipalityId}/owner-candidates`);
+    return res.data || [];
+  } catch (error) {
+    context.dispatch(
+      "notifications/pushToast",
+      { kind: "negative", title: i18n.t(errorMessage(error)) },
+      { root: true }
+    );
+    return null;
+  }
+}

@@ -23,18 +23,39 @@
       <div class="row q-px-md q-py-md q-col-gutter-x-lg bg-yellow-2"
         style="margin-left: -16px; margin-right: -16px; margin-bottom: -16px; border-radius: 0 0 20px 20px;">
 
-        <div class="col-6 col-md-4" v-if="isAdmin && showMunicipalityFilter">
+        <div class="col-6" :class="topColumnClass" v-if="showLandkreisFilter">
           <p class="text-black q-mb-xs font-16">
-            {{ $t("ProjectDashboard.municipalities") }}
+            {{ $t("ProjectDashboard.landkreisFilter") }}
           </p>
           <q-select clearable class="no-shadow q-mb-lg input-radius-4" color="primary" bg-color="white"
-            :label="$t('Search')" multiple filled :options="municipalityOptions"
-            :value="selectedMunicipalities" @input="$emit('update:selectedMunicipalities', $event)"
+            :label="$t('Search')" filled :options="landkreisOptions"
+            :value="selectedLandkreis" @input="$emit('update:selectedLandkreis', $event)"
             option-value="id" option-label="title">
           </q-select>
         </div>
 
-        <div class="col-6 col-md-4">
+        <div class="col-6" :class="topColumnClass" v-if="showLevelFilter">
+          <p class="text-black q-mb-xs font-16">
+            {{ $t("ProjectDashboard.levelFilter") }}
+          </p>
+          <q-select clearable class="no-shadow q-mb-lg input-radius-4" color="primary" bg-color="white"
+            :label="$t('Search')" multiple filled :options="levelOptions"
+            :value="selectedLevels" @input="$emit('update:selectedLevels', $event || [])"
+            option-value="value" option-label="title" option-disable="header">
+            <template v-slot:option="scope">
+              <q-item-label v-if="scope.opt.header" header class="q-py-sm text-weight-600">
+                {{ scope.opt.title }}
+              </q-item-label>
+              <q-item v-else v-bind="scope.itemProps" v-on="scope.itemEvents">
+                <q-item-section>
+                  <q-item-label>{{ scope.opt.title }}</q-item-label>
+                </q-item-section>
+              </q-item>
+            </template>
+          </q-select>
+        </div>
+
+        <div class="col-6" :class="topColumnClass">
           <p class="text-black q-mb-xs font-16">
             {{ $t("ProjectDashboard.applicationProcess") }}
           </p>
@@ -45,7 +66,7 @@
           </q-select>
         </div>
 
-        <div class="col-6 col-md-4">
+        <div class="col-6" :class="topColumnClass">
           <p class="text-black q-mb-xs font-16">
             {{ $t("ProjectDashboard.status") }}
           </p>
@@ -56,7 +77,7 @@
           </q-select>
         </div>
 
-        <div class="col-6" :class="isAdmin && showMunicipalityFilter ? 'col-md-3' : 'col-md-4'" v-if="showLocationFilter">
+        <div class="col-6" :class="showLevelFilter ? 'col-md-3' : 'col-md-4'" v-if="showLocationFilter">
           <p class="text-black q-mb-xs font-16">
             {{ $t("ProjectDashboard.locations") }}
           </p>
@@ -67,7 +88,7 @@
           </q-select>
         </div>
 
-        <div class="col-6" :class="isAdmin && showMunicipalityFilter ? 'col-md-3' : 'col-md-4'" v-if="showInvestiveFilter">
+        <div class="col-6" :class="showLevelFilter ? 'col-md-3' : 'col-md-4'" v-if="showInvestiveFilter">
           <p class="text-black q-mb-xs font-16">
             {{ $t("ProjectDashboard.investive") }}
           </p>
@@ -78,7 +99,7 @@
           </q-select>
         </div>
 
-        <div class="col-6" :class="isAdmin && showMunicipalityFilter ? 'col-md-3' : 'col-md-4'">
+        <div class="col-6" :class="showLevelFilter ? 'col-md-3' : 'col-md-4'">
           <p class="text-black q-mb-xs font-16">
             {{ $t("ProjectDashboard.categories") }}
           </p>
@@ -89,7 +110,7 @@
           </q-select>
         </div>
 
-        <div class="col-6" :class="isAdmin && showMunicipalityFilter ? 'col-md-3' : 'col-md-4'">
+        <div class="col-6" :class="showLevelFilter ? 'col-md-3' : 'col-md-4'">
           <p class="text-black q-mb-xs font-16">
             {{ $t("Tags") }}
           </p>
@@ -111,24 +132,32 @@ export default {
   props: {
     expanded: { type: Boolean, default: false },
     search: { type: String, default: "" },
-    isAdmin: { type: Boolean, default: false },
-    showMunicipalityFilter: { type: Boolean, default: true },
+    showLandkreisFilter: { type: Boolean, default: false },
+    showLevelFilter: { type: Boolean, default: false },
     showLocationFilter: { type: Boolean, default: true },
     showInvestiveFilter: { type: Boolean, default: true },
-    municipalityOptions: { type: Array, default: () => [] },
+    landkreisOptions: { type: Array, default: () => [] },
+    // { value, title, header? }: header entries are group titles, not choices
+    levelOptions: { type: Array, default: () => [] },
     applicationStepOptions: { type: Array, default: () => [] },
     statusOptions: { type: Array, default: () => [] },
     investiveOptions: { type: Array, default: () => [] },
     categoryOptions: { type: Array, default: () => [] },
     tagKeywordsOptions: { type: Array, default: () => [] },
     locationOptions: { type: Array, default: () => [] },
-    selectedMunicipalities: { type: Array, default: null },
+    selectedLandkreis: { type: Object, default: null },
+    selectedLevels: { type: Array, default: () => [] },
     selectedApplicationSteps: { type: Array, default: null },
     selectedStatus: { type: Array, default: null },
     selectedLocations: { type: Array, default: null },
     selectedInvestive: { type: Array, default: null },
     selectedCategories: { type: Array, default: null },
     tagsKeywords: { type: Array, default: null },
+  },
+  computed: {
+    topColumnClass() {
+      return this.showLandkreisFilter && this.showLevelFilter ? "col-md-3" : "col-md-4";
+    },
   },
 };
 </script>

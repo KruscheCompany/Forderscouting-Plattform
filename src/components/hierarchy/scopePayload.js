@@ -84,6 +84,15 @@ export function filtersForAnchor({ anchorLevel, anchorId }, current, lookup) {
   };
 }
 
+// What the picker shows for a stored scope. A district role has no municipality,
+// so only the Landkreis the municipality lies in is kept.
+export function scopeToSelection(scope, current, lookup, landkreisOnly = false) {
+  const { anchorLevel, anchorId } = scope || {};
+  if (!anchorId) return { federalStateId: null, landkreisId: null, municipalityId: null };
+  const municipalityId = anchorLevel === "municipality" && !landkreisOnly ? anchorId : null;
+  return { ...filtersForAnchor(scope, current, lookup), municipalityId };
+}
+
 // The title groups of the path line, one group per level. A level holds several
 // titles when the chosen municipality or landkreis has several parents.
 export function pathGroups({ federalStateId, landkreisId, municipalityId }, lookup) {
