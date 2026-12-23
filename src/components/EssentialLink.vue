@@ -64,11 +64,18 @@ export default {
           path: "/catkeytags?tab=keywords%2FTags"
         });
       else this.$router.push(link.path);
-      this.nextRoute = link.path;
     }
   },
-  mounted() {
-    this.nextRoute = this.$router.currentRoute.path;
+  watch: {
+    "$route.path": {
+      immediate: true,
+      handler(path) {
+        // Detail pages have no menu entry; the section they were opened from stays highlighted.
+        if (this.dashboardRoutes.some(({ path: linkPath, meta }) => linkPath === path && meta.showInNavigation)) {
+          this.nextRoute = path;
+        }
+      }
+    }
   }
 };
 </script>

@@ -8,10 +8,10 @@
               <p class="font-14 text-weight-bold text-blue q-mb-none">{{ item.title }}: </p>
               <div class="row items-center">
                 <p class="font-14 text-blue q-mb-none">{{ formatCurrency(item.value) }}</p>
-                <p v-if="item.title === 'Fördermittel'" class="font-14 text-blue q-ml-sm q-mb-none text-weight-bold">
+                <p v-if="isFundingTitle(item.title)" class="font-14 text-blue q-ml-sm q-mb-none text-weight-bold">
                   {{ selectedFundingTitle }}
                 </p>
-                <q-btn v-if="item.title === 'Fördermittel' && fundingMatches && fundingMatches.length" flat dense round
+                <q-btn v-if="isFundingTitle(item.title) && fundingMatches && fundingMatches.length" flat dense round
                   size="sm" icon="mdi-arrow-top-right-thin-circle-outline" @click.stop="openFundingLink"
                   class="funding-link-btn" :disabled="!externalId" />
               </div>
@@ -25,6 +25,8 @@
 </template>
 
 <script>
+import { isFundingTitle } from "src/utils/financialPlan";
+
 export default {
   name: "FinancialPlanRow",
   props: {
@@ -41,6 +43,7 @@ export default {
     },
   },
   methods: {
+    isFundingTitle,
     formatCurrency(value) {
       if (!value || value === '') {
         return 0;

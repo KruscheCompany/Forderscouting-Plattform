@@ -1,18 +1,14 @@
+import { APPLICATION_STATUSES, FOLLOW_UP_STATUSES, PROJECT_STATUS_META } from "src/mixins/projectStatusLabels";
+
+const FILTER_STATUSES = [...APPLICATION_STATUSES, ...FOLLOW_UP_STATUSES, "inProgress"];
+
 // Shared filter-option lists for the project-dashboard tables
 // (Table.vue, PriorityTable.vue, ArchivedTable.vue) so the option
 // text/values stay identical across all three.
 export default {
   computed: {
     statusOptions() {
-      return [
-        { value: "sentToFunding", title: this.$t('projectComponents.submissionSigning.sentToFunding') },
-        { value: "grantNotice", title: this.$t('Zuwendungsbescheid') },
-        { value: "rejectionNotice", title: this.$t('Ablehnungsbescheid') },
-        { value: "inImplementation", title: this.$t('projectComponents.submissionSigning.inImplementation') },
-        { value: "completed", title: this.$t('projectComponents.submissionSigning.completed') },
-        { value: "stoppedOrPostponed", title: this.$t('projectComponents.submissionSigning.stoppedOrPostponed') },
-        { value: "inProgress", title: this.$t('In Bearbeitung') },
-      ];
+      return FILTER_STATUSES.map((status) => ({ value: status, title: this.$t(PROJECT_STATUS_META[status].label) }));
     },
     investiveOptions() {
       return [

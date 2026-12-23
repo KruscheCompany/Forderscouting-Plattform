@@ -1,5 +1,28 @@
 # Änderungsprotokoll / Changelog
 
+## 6.37.0 — 2026-12-23
+
+### de
+- Neu: Das Region-Dashboard zeigt die Projekte Ihrer Region auf einen Blick: beantragte und bewilligte Fördermittel, Gesamtinvestition, Eigenmittel und Erfolgsquote. Sie finden es im Menü unter dem Projekt-Dashboard.
+- Neu: Koordinator*innen und Administrator*innen sehen dort auch, wie lange es im Durchschnitt von der Einreichung bis zur Bewilligung dauert.
+- Neu: Ein Diagramm vergleicht beantragte und bewilligte Fördermittel je Kategorie und lässt sich nach Kategorie, Status, Startjahr und Fertigstellungsjahr filtern. Landkreis-Rollen und Administrator*innen filtern zusätzlich nach Verwaltung.
+- Neu: Weitere Diagramme zeigen die Projekte nach Bearbeitungsstatus sowie Fördermittel und Eigenmittel der bewilligten Projekte nach Fertigstellungsjahr.
+- Behoben: Im Projekt-Dashboard und in der Statistik zählen auch die Beträge von Projekten mit, deren Finanzplan auf Englisch angelegt wurde. Im Finanzplan dieser Projekte erscheinen jetzt auch der Name und der Link des gewählten Förderprogramms.
+- Geändert: Der Status eines Projekts heißt jetzt überall gleich und hat überall dieselbe Farbe, auch auf der Seite "Archiv & Statistiken" und im Region-Dashboard.
+- Geändert: Große Beträge stehen oben im Projekt-Dashboard jetzt kurz in Millionen und brechen nicht mehr mitten in der Zahl um. Den genauen Betrag sehen Sie, wenn Sie mit der Maus darauf zeigen.
+- Behoben: Das Menü hebt immer die Seite hervor, auf der Sie sich befinden, auch wenn Sie sie über einen Link oder die Zurück-Taste öffnen.
+
+### en
+- New: the region dashboard shows your region's projects at a glance: funding requested and granted, total investment, own funds and success rate. You find it in the menu below the project dashboard.
+- New: coordinators and administrators also see how long it takes on average from submission to approval.
+- New: a chart compares requested and granted funding per category and can be filtered by category, status, start year and completion year. District roles and administrators can also filter by administration.
+- New: further charts show the projects by status, and the funding and own funds of approved projects by completion year.
+- Fixed: the project dashboard and the statistics now include the amounts of projects whose financial plan was created in English. The financial plan of these projects now also shows the name and link of the selected funding programme.
+- Changed: a project's status now has the same name and the same colour everywhere, including the "Statistics & Archive" page and the region dashboard.
+- Changed: large amounts at the top of the project dashboard are now shown in millions and no longer break in the middle of the number. Point at an amount with the mouse to see the exact figure.
+- Fixed: the status names "In progress", "Grant notice" and "Rejection notice" were shown in German in the English version.
+- Fixed: the menu always highlights the page you are on, even if you open it through a link or the back button.
+
 ## 6.36.0 — 2026-12-13
 
 ### de

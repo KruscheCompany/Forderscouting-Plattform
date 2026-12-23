@@ -19,7 +19,8 @@
         v-for="s in stages"
         :key="s.key"
         class="funnel-bar-segment"
-        :style="{ width: pct(s.value, totalFunnel) + '%', background: s.color }"
+        :class="s.color"
+        :style="{ width: pct(s.value, totalFunnel) + '%' }"
       ></div>
     </div>
 
@@ -31,7 +32,7 @@
         :class="{ 'funnel-card--highlight': s.key === 'grantNotice' }"
       >
         <div class="row items-center q-gutter-xs">
-          <span class="funnel-dot" :style="{ background: s.color }"></span>
+          <span class="funnel-dot" :class="s.color"></span>
           <div class="funnel-card-label">{{ s.label }}</div>
         </div>
         <div class="row items-baseline q-gutter-sm q-mt-xs">
@@ -44,8 +45,13 @@
 </template>
 
 <script>
+import projectStatusLabels, { APPLICATION_STATUSES, FOLLOW_UP_STATUSES } from "src/mixins/projectStatusLabels";
+
+const STAGES = ["inProgress", ...APPLICATION_STATUSES, ...FOLLOW_UP_STATUSES];
+
 export default {
   name: "SuccessFunnel",
+  mixins: [projectStatusLabels],
   props: {
     funnel: {
       type: Object,
@@ -54,50 +60,12 @@ export default {
   },
   computed: {
     stages() {
-      return [
-        {
-          key: "inProgress",
-          label: this.$t("Statistics.marketing.funnel.inProgress"),
-          value: this.funnel.inProgress || 0,
-          color: "#c3cdee",
-        },
-        {
-          key: "sentToFunding",
-          label: this.$t("Statistics.marketing.funnel.sentToFunding"),
-          value: this.funnel.sentToFunding || 0,
-          color: "#6b7fd7",
-        },
-        {
-          key: "grantNotice",
-          label: this.$t("Statistics.marketing.funnel.grantNotice"),
-          value: this.funnel.grantNotice || 0,
-          color: "#1b2a78",
-        },
-        {
-          key: "rejectionNotice",
-          label: this.$t("Statistics.marketing.funnel.rejectionNotice"),
-          value: this.funnel.rejectionNotice || 0,
-          color: "#c9a0a0",
-        },
-        {
-          key: "inImplementation",
-          label: this.$t("Statistics.marketing.funnel.inImplementation"),
-          value: this.funnel.inImplementation || 0,
-          color: "#2f4aa8",
-        },
-        {
-          key: "completed",
-          label: this.$t("Statistics.marketing.funnel.completed"),
-          value: this.funnel.completed || 0,
-          color: "#0f1a52",
-        },
-        {
-          key: "stoppedOrPostponed",
-          label: this.$t("Statistics.marketing.funnel.stoppedOrPostponed"),
-          value: this.funnel.stoppedOrPostponed || 0,
-          color: "#d4b483",
-        },
-      ];
+      return STAGES.map((key) => ({
+        key,
+        label: this.getStatusText(key),
+        value: this.funnel[key] || 0,
+        color: `bg-${this.getStatusColor(key)}`,
+      }));
     },
     totalFunnel() {
       return this.stages.reduce((sum, s) => sum + s.value, 0);
@@ -116,11 +84,11 @@ export default {
       return (
         approvedLabel +
         " ÷ (" +
-        this.$t("Statistics.marketing.funnel.sentToFunding") +
+        this.getStatusText("sentToFunding") +
         " + " +
         approvedLabel +
         " + " +
-        this.$t("Statistics.marketing.funnel.rejectionNotice") +
+        this.getStatusText("rejectionNotice") +
         ") = " +
         this.approved +
         " ÷ " +
@@ -215,6 +183,7 @@ export default {
   width: 11px
   height: 11px
   border-radius: 3px
+  box-shadow: inset 0 0 0 1px rgba(27, 42, 120, .2)
   flex: 0 0 11px
 
 .funnel-card-label

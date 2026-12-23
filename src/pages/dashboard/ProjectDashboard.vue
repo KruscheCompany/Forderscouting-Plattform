@@ -1,12 +1,13 @@
 <template>
   <q-page class="q-mt-lg" :class="$q.screen.gt.sm ? 'q-mx-xl' : 'q-mx-sm'">
-    <div class="row q-col-gutter-md">
-      <div class="col-6 col-md-2" v-for="(stat, index) in statistics" :key="index">
-        <div class="shadow-2 radius-20 q-pa-md stat-card"
-          :class="index === 0 ? 'total-projects' : index === 1 ? 'bg-yellow' : ''">
-          <p class="font-14 text-blue-grey-10 q-mt-xs q-mb-none text-overflow">{{ stat.title }}</p>
-          <p class="stat-value text-weight-bold text-blue q-mb-sm">{{ stat.value }}</p>
-        </div>
+    <div class="stat-grid">
+      <div v-for="(stat, index) in statistics" :key="index" class="shadow-2 radius-20 q-pa-md stat-card"
+        :class="index === 0 ? 'total-projects' : index === 1 ? 'bg-yellow' : ''">
+        <p class="font-14 text-blue-grey-10 q-mt-xs q-mb-none text-overflow">{{ stat.title }}</p>
+        <p class="stat-value text-weight-bold text-blue q-mb-sm">
+          {{ stat.value }}<small v-if="stat.unit">{{ stat.unit }}</small>
+          <q-tooltip v-if="stat.exact">{{ stat.exact }}</q-tooltip>
+        </p>
       </div>
     </div>
     <ApplicationTableFilters :expanded.sync="filtersExpanded" :search.sync="search"
@@ -46,6 +47,8 @@ import priorityTable from "components/projectDashboard/PriorityTable.vue";
 import ApplicationTableFilters from "components/projectDashboard/ApplicationTableFilters.vue";
 import { ownListTarget } from "components/projectDashboard/ownListTarget";
 import { loadSavedFilters, saveFilters } from "components/projectDashboard/savedFilters";
+import { parseAmount } from "src/utils/financialPlan";
+import { amountParts } from "src/utils/regionDashboard";
 import applicationFilterOptions from "src/mixins/applicationFilterOptions";
 export default {
   name: "projectDashboard",
@@ -185,19 +188,19 @@ export default {
         },
         {
           title: this.$t("ProjectDashboard.totalInvestment"),
-          value: this.formatCurrency(this.stats?.financialSums.gesamtinvestition),
+          ...this.amountStat(this.stats?.financialSums.gesamtinvestition),
         },
         {
           title: this.$t("ProjectDashboard.grants"),
-          value: this.formatCurrency(this.stats?.financialSums.foerdermittel),
+          ...this.amountStat(this.stats?.financialSums.foerdermittel),
         },
         {
           title: this.$t("ProjectDashboard.ownFunds"),
-          value: this.formatCurrency(this.stats?.financialSums.Eigenmittel),
+          ...this.amountStat(this.stats?.financialSums.Eigenmittel),
         },
         {
           title: this.$t("ProjectDashboard.thirdPartyFunds"),
-          value: this.formatCurrency(this.stats?.financialSums.Drittmittel),
+          ...this.amountStat(this.stats?.financialSums.Drittmittel),
         },
       ];
     },
@@ -206,6 +209,10 @@ export default {
     }
   },
   methods: {
+    amountStat(sum) {
+      const { number, unit } = amountParts(parseAmount(sum), this.$i18n.locale);
+      return { value: number, unit, exact: this.formatCurrency(sum) };
+    },
     async getCategories() {
       await this.$store.dispatch("category/getSimplifiedCategories");
     },
@@ -321,14 +328,24 @@ export default {
   }
 }
 
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+}
+
 .stat-card {
   min-height: 105px;
 }
 
 .stat-value {
   font-size: 24px;
-  overflow-wrap: break-word;
-  word-break: break-word;
+  white-space: nowrap;
+
+  small {
+    margin-left: 5px;
+    font-size: 60%;
+  }
 
   @media (max-width: 599px) {
     font-size: 18px;
