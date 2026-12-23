@@ -8,7 +8,7 @@
       </q-tabs>
       <q-space />
       <ProjectActionButtons v-if="project" :project="project" :logged-in-user="loggedInUser" :is-admin="isAdmin"
-        :is-leader="isLeader"
+        :can-archive="canArchive"
         :loading-states="loadingStates" @edit-project="handleEditProject" @transfer-document="handleTransferDocument"
         @export-to-pdf="exportToPdf" @add-to-watchlist="() => { }" @duplicate-project="() => { }"
         @archive-project="handleArchiveProject" @delete-project="handleDeleteProject"
@@ -86,6 +86,7 @@ import DeleteDialog from 'components/data/DeleteDialog.vue';
 import ArchiveDialog from 'components/data/ArchiveDialog.vue';
 import RequestAccessDialog from 'components/data/RequestAccessDialog.vue';
 import DocumentTransferDialog from 'components/DocumentTransferDialog.vue';
+import { leadsProject } from 'components/projectDashboard/leadsProject';
 import { landingTabName, landingStepName, stepColor } from 'src/utils/applicationSteps';
 
 export default {
@@ -147,8 +148,11 @@ export default {
     isAdmin() {
       return this.$store.getters["userCenter/isAdmin"];
     },
-    isLeader() {
-      return this.$store.getters["userCenter/isLeader"];
+    canArchive() {
+      return leadsProject(this.project, this.$store.state.userCenter.user?.userDetails, {
+        isLeader: this.$store.getters["userCenter/isLeader"],
+        isDistrictLeader: this.$store.getters["userCenter/isDistrictLeader"],
+      });
     },
     loggedInUser() {
       return (

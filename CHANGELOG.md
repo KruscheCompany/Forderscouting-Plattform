@@ -1,5 +1,35 @@
 # Änderungsprotokoll / Changelog
 
+## 6.36.0 — 2026-12-13
+
+### de
+- Neu: Landkreis-Koordinator*innen und Landkreis-Benutzer*innen sehen im Projekt-Dashboard die Projekte ihres Landkreises und seiner Verwaltungen. Mit dem neuen Filter "Landkreis / Verwaltung" zeigen sie nur die Landkreis-Projekte oder die Projekte einzelner Verwaltungen.
+- Neu: Die priorisierten Projekte folgen dem Filter "Landkreis / Verwaltung": Für jede Auswahl erscheint eine eigene Prioritätenliste. Landkreis-Koordinator*innen ordnen die Liste ihres Landkreises, die Listen der Verwaltungen können sie ansehen.
+- Neu: Landkreis-Rollen legen Projekte für den Landkreis selbst oder für eine seiner Verwaltungen an. Für eine Verwaltung wählen sie eine*n Projektverantwortliche*n aus dieser Verwaltung.
+- Neu: Administrator*innen filtern das Projekt-Dashboard nach Landkreis und laden Benutzer*innen mit einer Landkreis-Rolle ein.
+- Geändert: Der Stern zum Priorisieren im Projekt-Dashboard sowie das Archivieren dort und in der Projektansicht erscheinen nur bei Projekten, die Sie auch priorisieren bzw. archivieren dürfen.
+- Behoben: Projekte eines Landkreises werden in der Prüfansicht, im Druck und in der Statistik mit dem Landkreis angezeigt.
+- Behoben: Die Filter im Projekt-Dashboard bleiben auch nach dem Neuladen der Seite erhalten, und die Kennzahlen darüber passen dazu. Teilen sich mehrere Personen einen Browser, hat jede ihre eigenen Filter.
+- Behoben: Nach dem Archivieren im Projekt-Dashboard berücksichtigt auch das Projektarchiv weiterhin die gesetzten Filter.
+- Behoben: Die eigenen Daten lassen sich in den Einstellungen wieder an andere Benutzer*innen der eigenen Verwaltung oder des eigenen Landkreises übertragen. Bisher öffnete sich die Auswahl nur bei Administrator*innen.
+- Behoben: Die Seite "Archiv & Statistiken" zeigt wieder alle Kennzahlen und die archivierten Einträge.
+- Geändert: Ehrenamtliche können beim Übertragen von Daten oder Projekten nicht mehr als neue Eigentümer*innen ausgewählt werden. Administrator*innen sehen beim Übertragen aller Daten nur noch Personen, an die eine Übertragung möglich ist.
+- Geändert: Eine Verwaltung kann erst gelöscht werden, wenn ihr keine Orte mehr zugeordnet sind, und ein Ort erst, wenn ihm keine Ehrenamtlichen mehr zugeordnet sind.
+
+### en
+- New: district coordinators and district users see the projects of their district and its administrations in the project dashboard. With the new "District / Administration" filter they show only the district's own projects or the projects of single administrations.
+- New: the prioritised projects follow the "District / Administration" filter: each selection gets its own priority list. District coordinators order their district's list and can view the administrations' lists.
+- New: district roles create projects for the district itself or for one of its administrations. For an administration they choose a project lead from that administration.
+- New: administrators filter the project dashboard by district and can invite users with a district role.
+- Changed: the star for prioritising in the project dashboard and the archive button there and in the project view only appear on projects you are allowed to prioritise or archive.
+- Fixed: district projects show the district in the review view, the printout and the statistics.
+- Fixed: the filters in the project dashboard are kept when you reload the page, and the figures above them match. If several people share a browser, each has their own filters.
+- Fixed: after archiving a project in the project dashboard, the project archive still respects the filters you set.
+- Fixed: you can transfer your own data in the settings to other users of your administration or district again. Until now the selection only opened for administrators.
+- Fixed: the "Statistics & Archive" page shows all figures and the archived entries again.
+- Changed: volunteers can no longer be chosen as the new owner when data or projects are transferred. When transferring all data, administrators only see people the data can be transferred to.
+- Changed: an administration can only be deleted once it has no locations left, and a location only once no volunteers are assigned to it.
+
 ## 6.35.2 — 2026-12-09
 
 ### de

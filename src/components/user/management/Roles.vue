@@ -239,8 +239,8 @@ export default {
           align: "left",
           field: row =>
             (row["user_detail"] &&
-              row["user_detail"].municipality &&
-              row["user_detail"].municipality.title) ||
+              ((row["user_detail"].municipality && row["user_detail"].municipality.title) ||
+                (row["user_detail"].landkreis && row["user_detail"].landkreis.title))) ||
             "Administration Unavailable",
           format: val => `${val}`,
           sortable: true

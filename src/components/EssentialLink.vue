@@ -43,19 +43,12 @@ export default {
   },
   computed: {
     dashboardRoutes() {
-      const routes = this.$router.options.routes.find(
+      return this.$router.options.routes.find(
         route => route.path === "/dashboard"
       ).children;
-      if (this.isGuest) {
-        return [...routes.slice(0, 4), ...routes.slice(9)];
-      }
-      return routes;
     },
     isAdmin() {
       return this.$store.getters["userCenter/isAdmin"];
-    },
-    isGuest() {
-      return this.$store.getters["userCenter/isGuest"];
     },
   },
   methods: {

@@ -659,10 +659,11 @@ export default {
           ? users.push({
             user: item.owner.username,
             location:
-              !!item.owner &&
-              !!item.owner.user_detail &&
-              !!item.owner.user_detail.municipality &&
-              item.owner.user_detail.municipality.title,
+              (item.owner &&
+                item.owner.user_detail &&
+                ((item.owner.user_detail.municipality && item.owner.user_detail.municipality.title) ||
+                  (item.owner.user_detail.landkreis && item.owner.user_detail.landkreis.title))) ||
+              "",
           })
           : null
       );

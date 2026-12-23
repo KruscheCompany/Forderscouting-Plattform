@@ -3,6 +3,7 @@ import {
   scopeToUserPayload,
   userDetailToScope,
   selectionToScope,
+  scopeToSelection,
   reconcileSelection,
   filtersForAnchor,
   pathGroups,
@@ -243,5 +244,34 @@ describe("userToForm", () => {
     expect(form.categories).toEqual([]);
     expect(userToForm({ ...user, role: { type: "leader" } }).role).toBe("leader");
     expect(userToForm({ ...user, role: { type: "admin" } }).role).toBe("admin");
+  });
+});
+
+describe("scopeToSelection", () => {
+  const municipalityScope = { anchorLevel: "municipality", anchorId: 100 };
+
+  it("shows a municipality with its parents", () => {
+    expect(scopeToSelection(municipalityScope, {}, lookup)).toEqual({
+      federalStateId: 1,
+      landkreisId: 10,
+      municipalityId: 100
+    });
+  });
+
+  it("keeps only the Landkreis of a municipality for a district role", () => {
+    const selection = scopeToSelection(municipalityScope, {}, lookup, true);
+    expect(selection).toEqual({ federalStateId: 1, landkreisId: 10, municipalityId: null });
+    expect(selectionToScope(selection)).toEqual({ anchorLevel: "landkreis", anchorId: 10 });
+  });
+
+  it("is empty for a district role when the municipality has no Landkreis", () => {
+    const selection = scopeToSelection({ anchorLevel: "municipality", anchorId: 400 }, {}, lookup, true);
+    expect(selectionToScope(selection)).toEqual(emptyScope());
+  });
+
+  it("is empty without an anchor", () => {
+    const empty = { federalStateId: null, landkreisId: null, municipalityId: null };
+    expect(scopeToSelection(emptyScope(), {}, lookup)).toEqual(empty);
+    expect(scopeToSelection(null, {}, lookup)).toEqual(empty);
   });
 });
