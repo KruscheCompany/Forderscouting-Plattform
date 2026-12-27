@@ -4,7 +4,7 @@
       :pagination.sync="pagination" :rows-per-page-label="$t('Records per page')"
       :no-data-label="$t('regionDashboard.noMatches')">
       <template v-slot:body="props">
-        <q-tr :props="props" class="cursor-pointer" @click="open(props.row)">
+        <q-tr :props="props" class="cursor-pointer" @click="openProject(props.row.id)">
           <q-td v-for="col in props.cols" :key="col.name" :props="props">
             <template v-if="col.name === 'title'">
               <q-icon v-if="props.row.priority" name="mdi-star" color="primary" size="18px" class="q-mr-xs">
@@ -26,12 +26,13 @@
 <script>
 import RequestAccessDialog from "components/data/RequestAccessDialog.vue";
 import ProjectStatusBadge from "components/projectDashboard/ProjectStatusBadge.vue";
+import openProject from "src/mixins/openProject";
 import projectListColumns from "src/mixins/projectListColumns";
 
 export default {
   name: "ProjectTable",
   components: { RequestAccessDialog, ProjectStatusBadge },
-  mixins: [projectListColumns],
+  mixins: [openProject, projectListColumns],
   props: {
     projects: { type: Array, required: true },
   },
@@ -39,8 +40,6 @@ export default {
     return {
       // Without a sort column the server's order stays: priorities first, then newest.
       pagination: { sortBy: null, descending: false, page: 1, rowsPerPage: 10 },
-      requestDialog: false,
-      requestProjectId: null,
     };
   },
   watch: {
@@ -51,16 +50,6 @@ export default {
   methods: {
     badgeProject({ status }) {
       return { status: status === "inProgress" ? null : status };
-    },
-    async open({ id }) {
-      const { accessGranted, financialPlan } = await this.$store.dispatch("project/validateApplicationAccess", id);
-      if (!accessGranted) {
-        this.requestProjectId = id;
-        this.requestDialog = true;
-        return;
-      }
-      if (financialPlan) this.$store.commit("project/setFinancialPlan", financialPlan);
-      this.$router.push({ path: `/application/process/view/${id}` });
     },
   },
 };

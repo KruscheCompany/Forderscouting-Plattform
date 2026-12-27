@@ -207,13 +207,14 @@ export async function updatePersonalData(context, payload) {
   }
 }
 
-export async function setHiddenDashboardBlocks(context, blocks) {
-  const { id, hiddenDashboardBlocks: previous } = context.state.user.userDetails;
-  context.commit("updatePersonalData", { hiddenDashboardBlocks: blocks });
+// Saves one display setting on the user's own profile. Shown at once, taken back if saving fails.
+export async function saveDisplaySetting(context, { key, value }) {
+  const { id, [key]: previous } = context.state.user.userDetails;
+  context.commit("updatePersonalData", { [key]: value });
   try {
-    await api.put(`/api/user-details/${id}`, { data: { hiddenDashboardBlocks: blocks } });
+    await api.put(`/api/user-details/${id}`, { data: { [key]: value } });
   } catch (error) {
-    context.commit("updatePersonalData", { hiddenDashboardBlocks: previous });
+    context.commit("updatePersonalData", { [key]: previous });
     context.dispatch(
       "notifications/pushToast",
       { kind: "negative", title: i18n.t(errorMessage(error)) },

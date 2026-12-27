@@ -219,6 +219,6 @@ describe("presentation view", () => {
   });
 
   test("leaves out hidden blocks and ignores unknown ones", () => {
-    expect(visibleBlocks(["projects", "gone"])).toEqual(["figures", "categories", "statuses", "years"]);
+    expect(visibleBlocks(["projects", "gone"])).toEqual(["figures", "categories", "statuses", "years", "map"]);
   });
 });

@@ -318,7 +318,13 @@
     "createState": "Create State",
     "stateName": "State Name",
     "statesOverview": "States Overview",
-    "selectLandkreise": "Select Landkreise"
+    "selectLandkreise": "Select Landkreise",
+    "postalCode": "Postal code",
+    "position": "Position on the map",
+    "positionSet": "Set",
+    "positionPickerHint": "Click the centre of the village or drag the marker.",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
   },
   "federalStates": {
     "overview": "Federal States Overview",
@@ -1082,7 +1088,13 @@
     "activeMindAttribution": "The privacy policy was created with the help of activeMind AG, experts for",
     "externalDataProtectionOfficer": "external data protection officers",
     "activeMindLink": "https://www.activemind.de/datenschutz/datenschutzbeauftragter/",
-    "versionInfo": "(Version #2020-09-30)."
+    "versionInfo": "(Version #2020-09-30).",
+    "mapTitle": "Map service basemap.de",
+    "mapDescription": "The region dashboard and the administration of locations show maps of the official German service basemap.de. When a map is displayed, your browser loads the map images directly from the servers of the Federal Agency for Cartography and Geodesy (BKG). This transmits your IP address, date and time, details of your browser and operating system, and the map section shown. We do not transmit any content of your projects.",
+    "mapLegalBasis": "Processing is carried out in accordance with Art. 6 (1) (e) GDPR for the performance of our public tasks. The map provides a geographical overview of the region's projects.",
+    "mapRecipients": "The recipient is the Bundesamt für Kartographie und Geodäsie, Richard-Strauss-Allee 11, 60598 Frankfurt am Main, Germany. It processes the data under its own responsibility. Further information:",
+    "mapStorageDuration": "According to the BKG, it stores access data in log files for up to three months. We do not store any data about this ourselves.",
+    "mapProvision": "Provision of the data is neither legally nor contractually required. The map cannot be displayed without transmitting the IP address."
   },
   "limitedAccessNote": "Access to the platform is therefore currently limited. To apply for a user account, please click on the corresponding field in the login window at a later time.",
   "howCanPlatformSupportProject": "How can the funding scouting platform support me in project work?",
@@ -1432,7 +1444,34 @@
       "categories": "Funding by category",
       "statuses": "Projects by status",
       "years": "Projects by completion year",
-      "projects": "Project list"
+      "projects": "Project list",
+      "map": "Map"
+    },
+    "map": {
+      "title": "Projects on the map",
+      "hint": "A marker shows the centre of the village, not the exact site. Click it to open the project.",
+      "empty": "None of these projects has a location with a position.",
+      "withoutPosition": "Without a position, not on the map: {count}",
+      "tilesFailed": "The map background is currently unavailable. The projects are still shown.",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "settings": {
+        "title": "View",
+        "background": "Background",
+        "backgroundOptions": {
+          "grey": "Grey",
+          "color": "Colour"
+        },
+        "colorBy": "Marker colour",
+        "colorByOptions": {
+          "category": "By category",
+          "status": "By status"
+        },
+        "borders": "Administrative borders",
+        "reset": "Restore defaults"
+      },
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen"
     }
   },
   "ProjectDashboard": {
@@ -2022,5 +2061,8 @@
     "owner": "Project lead",
     "districtProject": "District project"
   },
-  "projectCreateNoMunicipalityUsers": "This administration has no users yet. A project can only be created once it has users."
+  "projectCreateNoMunicipalityUsers": "This administration has no users yet. A project can only be created once it has users.",
+  "Bitte geben Sie eine fünfstellige Postleitzahl an": "Please enter a five-digit postal code",
+  "Bitte geben Sie einen gültigen Breiten- und Längengrad in Deutschland an": "Please enter a valid latitude and longitude in Germany",
+  "Diesen Ort gibt es in dieser Verwaltung bereits": "This location already exists in this administration"
 }

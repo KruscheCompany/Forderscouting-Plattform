@@ -318,7 +318,13 @@
     "createState": "Gemeinde anlegen",
     "stateName": "Gemeinde",
     "statesOverview": "Gemeindeübersicht",
-    "selectLandkreise": "Landkreise auswählen"
+    "selectLandkreise": "Landkreise auswählen",
+    "postalCode": "Postleitzahl",
+    "position": "Position auf der Karte",
+    "positionSet": "Gesetzt",
+    "positionPickerHint": "Klicken Sie auf die Ortsmitte oder verschieben Sie die Markierung.",
+    "latitude": "Breitengrad",
+    "longitude": "Längengrad"
   },
   "federalStates": {
     "overview": "Bundesländer-Übersicht",
@@ -1138,7 +1144,13 @@
     "activeMindAttribution": "Die Datenschutzerklärung wurde mithilfe der activeMind AG erstellt, den Experten für",
     "externalDataProtectionOfficer": "externe Datenschutzbeauftragte",
     "activeMindLink": "https://www.activemind.de/datenschutz/datenschutzbeauftragter/",
-    "versionInfo": "(Version #2020-09-30)."
+    "versionInfo": "(Version #2020-09-30).",
+    "mapTitle": "Kartendienst basemap.de",
+    "mapDescription": "Im Region-Dashboard und in der Verwaltung der Orte zeigen wir Karten des amtlichen Dienstes basemap.de. Beim Anzeigen einer Karte lädt Ihr Browser die Kartenbilder direkt von den Servern des Bundesamts für Kartographie und Geodäsie (BKG). Dabei werden Ihre IP-Adresse, Datum und Uhrzeit, Angaben zu Browser und Betriebssystem sowie der angezeigte Kartenausschnitt übertragen. Inhalte Ihrer Projekte übermitteln wir nicht.",
+    "mapLegalBasis": "Die Verarbeitung erfolgt gemäß Art. 6 Abs. 1 lit. e DSGVO zur Wahrnehmung unserer öffentlichen Aufgaben. Die Karte dient der räumlichen Übersicht über die Projekte der Region.",
+    "mapRecipients": "Empfänger ist das Bundesamt für Kartographie und Geodäsie, Richard-Strauss-Allee 11, 60598 Frankfurt am Main. Es verarbeitet die Daten in eigener Verantwortung. Weitere Informationen:",
+    "mapStorageDuration": "Das BKG speichert die Zugriffsdaten nach eigenen Angaben bis zu drei Monate in Protokolldateien. Wir selbst speichern dazu keine Daten.",
+    "mapProvision": "Die Bereitstellung der Daten ist weder gesetzlich noch vertraglich vorgeschrieben. Ohne die Übertragung der IP-Adresse kann die Karte nicht angezeigt werden."
   },
   "warningMessage": "Durch die Änderungen an der Projektbeschreibung werden der KI-Fördermittelcheck aktualisiert und die offenen Fragen neu gestellt.",
   "warningMessageDetail": "Alle weiteren Daten im Projektcheckbleiben bestehen und können überschrieben werden.",
@@ -1491,7 +1503,34 @@
       "categories": "Fördermittel nach Kategorie",
       "statuses": "Projekte nach Bearbeitungsstatus",
       "years": "Projekte nach Fertigstellungsjahr",
-      "projects": "Projektliste"
+      "projects": "Projektliste",
+      "map": "Karte"
+    },
+    "map": {
+      "title": "Projekte auf der Karte",
+      "hint": "Eine Markierung steht in der Ortsmitte, nicht am genauen Standort. Ein Klick öffnet das Projekt.",
+      "empty": "Keines dieser Projekte hat einen Ort mit Position.",
+      "withoutPosition": "Ohne Position, nicht auf der Karte: {count}",
+      "tilesFailed": "Der Kartenhintergrund ist zurzeit nicht erreichbar. Die Projekte werden trotzdem angezeigt.",
+      "zoomIn": "Vergrößern",
+      "zoomOut": "Verkleinern",
+      "settings": {
+        "title": "Ansicht",
+        "background": "Hintergrund",
+        "backgroundOptions": {
+          "grey": "Grau",
+          "color": "Farbig"
+        },
+        "colorBy": "Farbe der Markierungen",
+        "colorByOptions": {
+          "category": "Nach Kategorie",
+          "status": "Nach Status"
+        },
+        "borders": "Verwaltungsgrenzen",
+        "reset": "Standard wiederherstellen"
+      },
+      "fullscreen": "Vollbild",
+      "exitFullscreen": "Vollbild beenden"
     }
   },
   "ProjectDashboard": {
@@ -2022,5 +2061,8 @@
     "owner": "Projektverantwortliche*r",
     "districtProject": "Landkreis-Projekt"
   },
-  "projectCreateNoMunicipalityUsers": "Diese Verwaltung hat noch keine Benutzer*innen. Ein Projekt kann erst angelegt werden, wenn es dort Benutzer*innen gibt."
+  "projectCreateNoMunicipalityUsers": "Diese Verwaltung hat noch keine Benutzer*innen. Ein Projekt kann erst angelegt werden, wenn es dort Benutzer*innen gibt.",
+  "Bitte geben Sie eine fünfstellige Postleitzahl an": "Bitte geben Sie eine fünfstellige Postleitzahl an",
+  "Bitte geben Sie einen gültigen Breiten- und Längengrad in Deutschland an": "Bitte geben Sie einen gültigen Breiten- und Längengrad in Deutschland an",
+  "Diesen Ort gibt es in dieser Verwaltung bereits": "Diesen Ort gibt es in dieser Verwaltung bereits"
 }
