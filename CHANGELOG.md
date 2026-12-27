@@ -1,5 +1,17 @@
 # Änderungsprotokoll / Changelog
 
+## 6.40.0 — 2026-12-27
+
+### de
+- Neu: Sprache, Dunkelmodus, das Abmelden ohne Bestätigung und die Filter der Datenübersicht werden in Ihrem Konto gespeichert und gelten auf jedem Gerät.
+- Neu: In den Einstellungen legen Sie fest, ob vor dem Abmelden nachgefragt wird.
+- Behoben: Die Filter der Datenübersicht sind für andere Personen am selben Computer nicht mehr sichtbar.
+
+### en
+- New: language, dark mode, logging out without confirmation and the filters of the data overview are saved in your account and apply on every device.
+- New: choose in the settings whether you are asked before logging out.
+- Fixed: the filters of the data overview are no longer visible to other people on the same computer.
+
 ## 6.39.0 — 2026-12-27
 
 ### de

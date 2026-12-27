@@ -238,6 +238,7 @@
 </template>
 
 <script>
+import { preferencesOf } from "src/utils/preferences";
 import { dateFormatter } from "src/boot/dateFormatter";
 import DeleteDialog from "components/data/DeleteDialog.vue";
 import RequestAccessDialog from "components/data/RequestAccessDialog.vue";
@@ -592,6 +593,22 @@ export default {
       }
     },
 
+    currentView() {
+      return { ...this.filter, rowsPerPage: this.$refs.table.computedPagination.rowsPerPage };
+    },
+    restoreView({ name, rowsPerPage, ...filters }) {
+      this.search = name || "";
+      Object.keys(this.filter).forEach((key) => {
+        if (key in filters) this[key] = filters[key];
+      });
+      if (Number.isInteger(rowsPerPage)) this.$refs.table.setPagination({ page: 1, rowsPerPage });
+    },
+    saveView() {
+      const view = this.currentView();
+      if (JSON.stringify(view) === this.savedView) return;
+      this.savedView = JSON.stringify(view);
+      this.$store.dispatch("userCenter/savePreferences", { dataOverview: view });
+    },
     async clearFilters() {
       this.search = "";
       this.type = null;
@@ -805,44 +822,19 @@ export default {
   mounted() {
     this.getData();
 
-    const rowsPerPageResetDone = localStorage.getItem("rowsPerPage20ResetDone") !== null;
-    if (!rowsPerPageResetDone) {
-      localStorage.setItem("rowsPerPage20ResetDone", "true");
-    }
-
-    if (localStorage.getItem("filters") !== null) {
-      const savedFilters = JSON.parse(localStorage.getItem("filters"));
-
-      this.search = savedFilters.name;
-      this.type = savedFilters.type;
-      this.category = savedFilters.category;
-      this.tagsKeywords = savedFilters.tagsKeywords;
-      this.projectCoordinator = savedFilters.projectCoordinator;
-      this.publishDateStart = savedFilters.publishDateStart;
-      this.publishDateEnd = savedFilters.publishDateEnd;
-      this.endDateStart = savedFilters.endDateStart;
-      this.endDateEnd = savedFilters.endDateEnd;
-      this.createdAtStart = savedFilters.createdAtStart;
-      this.createdAtEnd = savedFilters.createdAtEnd;
-      setTimeout(() => {
-        this.$refs.table.setPagination({
-          page: savedFilters.page || 1,
-          rowsPerPage: rowsPerPageResetDone
-            ? savedFilters.rowsPerPage != null
-              ? savedFilters.rowsPerPage
-              : 10
-            : 20,
-        });
-      }, 100);
-    }
+    const saved = preferencesOf(this.$store.state.userCenter.user?.userDetails).dataOverview;
+    if (saved) this.restoreView(saved);
+    this.savedView = JSON.stringify(this.currentView());
+  },
+  watch: {
+    filter() {
+      clearTimeout(this.saveTimer);
+      this.saveTimer = setTimeout(this.saveView, 1500);
+    },
   },
   beforeDestroy() {
-    const filters = {
-      ...this.filter,
-      page: this.$refs.table.computedPagination.page,
-      rowsPerPage: this.$refs.table.computedPagination.rowsPerPage,
-    };
-    localStorage.setItem("filters", JSON.stringify(filters));
+    clearTimeout(this.saveTimer);
+    this.saveView();
   },
 };
 </script>

@@ -108,7 +108,8 @@
     "forgotPassword": "Passwort vergessen",
     "request": "Anfrage",
     "selectUserGroup": "Benutzergruppe auswählen",
-    "changeOwner": "Besitzer*in ändern"
+    "changeOwner": "Besitzer*in ändern",
+    "confirmLogout": "Vor dem Abmelden nachfragen"
   },
   "myData": {
     "projectIdeas": "Projektchecks",
@@ -824,7 +825,7 @@
   "essential": "Essentielle Cookies",
   "userPrefrence": "Benutzereinstellungen",
   "essenitialDesc": "Diese Cookies sind für das ordnungsgemäße Funktionieren unserer Webseite erforderlich und können in unseren Systemen nicht abgeschaltet werden. Sie werden in der Regel nur als Reaktion auf von Ihnen durchgeführte Aktionen gesetzt, wie das Einstellen Ihrer Datenschutzeinstellungen, das Einloggen oder das Ausfüllen von Formularen oder wenn sie unerlässlich sind, um eine von Ihnen angeforderte Dienstleistung zu erbringen. Sie können nicht gegen diese Cookies widersprechen. Sie können Ihren Browser so einstellen, dass er diese Cookies blockiert oder Sie darauf hinweist. Wenn Sie dies tun, werden einige Teile der Webseite nicht funktionieren. Diese Cookies speichern keine persönlich identifizierbaren Informationen.",
-  "userPrefrenceDesc": "Diese Cookies werden verwendet, um Ihre Präferenzen und Einstellungen für unsere Webseite zu speichern. Sie sind für das Funktionieren der Webseite nicht wesentlich und Sie können sie jederzeit abwählen. Dazu gehören Ihre Spracheinstellung, der dunkle Modus und das Abmelden ohne Bestätigung.",
+  "userPrefrenceDesc": "Diese Cookies werden verwendet, um Ihre Präferenzen und Einstellungen für unsere Webseite in diesem Browser zu speichern. Sie sind für das Funktionieren der Webseite nicht wesentlich und Sie können sie jederzeit abwählen. Dazu gehören die Filter im Projekt-Dashboard, die Anzahl der Einträge in Tabellen und ausgeblendete Hinweise.",
   "acceptMyPrefrences": "Meine Auswahl bestätigen",
   "bookmark": "Merken",
   "print": "Drucken",
@@ -1086,7 +1087,7 @@
     "cookieStorageDuration": "Speicherdauer und eingesetzte Cookies:",
     "cookieUsageDescription": "Soweit Sie uns durch Ihre Browsereinstellungen oder Zustimmung die Verwendung von Cookies erlauben, können folgende Cookies auf unseren Webseiten zum Einsatz kommen:",
     "cookieDetails": "Zustimmung des Benutzers: Cookies-Zustimmungspräferenzen und einen Cookie-Schlüssel. Die Frist beträgt ein Jahr.",
-    "localStorageDetails": "Spracheinstellungen, Dunkelmodus und andere technische Einstellungen sind im Local Storage gespeichert, Speicherdauer ist nicht befristet.",
+    "localStorageDetails": "Filter im Projekt-Dashboard, Tabelleneinstellungen und ausgeblendete Hinweise sind im Local Storage gespeichert, Speicherdauer ist nicht befristet. Sprache, Dunkelmodus, das Abmelden ohne Bestätigung und die Filter der Datenübersicht speichern wir in Ihrem Benutzerkonto, bis Sie sie ändern oder das Konto gelöscht wird.",
     "sessionStorageDetails": "Technische Daten sind im Session Storage gespeichert, Speicherdauer beträgt aktive Benutzer Session Zeit.",
     "technicalCookies": "Technisch notwendige Cookies",
     "technicalCookiesDescription": "Wir setzen Cookies ein, um unsere Webseite nutzerfreundlicher zu gestalten. Einige Elemente unserer Internetseite erfordern es, dass der aufrufende Browser auch nach einem Seitenwechsel identifiziert werden kann.",

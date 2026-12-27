@@ -62,6 +62,22 @@
       </div>
       <q-separator inset class="bg-blue opacity-10" />
       <div class="row items-center">
+        <div class="col-md-4 col-12">
+          <p class="font-16 no-margin">
+            {{ $t("generalData.confirmLogout") }}
+          </p>
+        </div>
+        <div class="col-md-8 col-12">
+          <q-toggle
+            :value="confirmLogout"
+            color="primary"
+            :aria-label="$t('generalData.confirmLogout')"
+            @input="$store.dispatch('userCenter/savePreferences', { confirmLogout: $event })"
+          />
+        </div>
+      </div>
+      <q-separator inset class="bg-blue opacity-10" />
+      <div class="row items-center">
         <div class="col-12">
           <q-btn
             @click="deleteData = true"
@@ -93,6 +109,7 @@
 import TransferDialog from "components/user/settings/TransferDialog.vue";
 import resetPwdDialog from "./resetPasswordDialog.vue";
 import deleteDataDialog from "./deleteDataDialog.vue";
+import { preferencesOf } from "src/utils/preferences";
 export default {
   name: "generalDataTab",
   components: {
@@ -109,6 +126,9 @@ export default {
     };
   },
   computed: {
+    confirmLogout() {
+      return preferencesOf(this.$store.state.userCenter.user?.userDetails).confirmLogout;
+    },
     user() {
       return (
         !!this.$store.state.userCenter.user &&
