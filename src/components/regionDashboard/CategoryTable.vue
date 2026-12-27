@@ -52,8 +52,6 @@ export default {
 
 <style lang="sass" scoped>
 .category-table
-  color: #1b2a78
-
   ::v-deep table
     table-layout: auto
 
@@ -64,9 +62,8 @@ export default {
     background: #fff
     height: 40px
     padding: 0 12px
-    font-size: 13px
-    font-weight: 600
-    color: #6b74a0
+    font-size: 14px
+    color: #000
 
     i
       display: inline-block

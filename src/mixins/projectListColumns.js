@@ -2,6 +2,8 @@ import { dateFormatter } from "src/boot/dateFormatter";
 import projectStatusLabels from "src/mixins/projectStatusLabels";
 import { formatAmount, regionOf } from "src/utils/regionDashboard";
 
+const WIDTHS = { municipality: "14%", updatedAt: "14%", status: "19%", amount: "12%" };
+
 // The columns of the Region-Dashboard's project list, shared by the table and its printout.
 export default {
   mixins: [projectStatusLabels],
@@ -19,13 +21,30 @@ export default {
         sortable: true,
         ...options,
       });
+      const ellipsis = "overflow: hidden; white-space: nowrap; text-overflow: ellipsis;";
+      const width = (value) => ({ style: `width: ${value}; ${ellipsis}`, headerStyle: `width: ${value}` });
       return [
-        column("title", { label: this.$t("ProjectDashboard.title") }),
-        ...(this.showsRegion ? [column("municipality", { field: regionOf })] : []),
-        column("updatedAt", { label: this.$t("Speicherdatum"), format: dateFormatter }),
-        column("status", { field: ({ status }) => this.getStatusText(status) }),
-        column("requestedFunding", { label: this.$t("regionDashboard.requested"), align: "right", format: amount }),
-        column("grantedFunding", { label: this.$t("regionDashboard.granted"), align: "right", format: amount }),
+        column("title", { label: this.$t("ProjectDashboard.title"), style: ellipsis }),
+        ...(this.showsRegion ? [column("municipality", { field: regionOf, ...width(WIDTHS.municipality) })] : []),
+        column("updatedAt", {
+          label: this.$t("Speicherdatum"),
+          align: "center",
+          format: dateFormatter,
+          ...width(WIDTHS.updatedAt),
+        }),
+        column("status", { field: ({ status }) => this.getStatusText(status), ...width(WIDTHS.status) }),
+        column("requestedFunding", {
+          label: this.$t("regionDashboard.requested"),
+          align: "right",
+          format: amount,
+          ...width(WIDTHS.amount),
+        }),
+        column("grantedFunding", {
+          label: this.$t("regionDashboard.granted"),
+          align: "right",
+          format: amount,
+          ...width(WIDTHS.amount),
+        }),
       ];
     },
   },

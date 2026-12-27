@@ -11,6 +11,7 @@ const DEFAULTS = {
   confirmLogout: true,
   dataOverview: null,
   projectDashboard: null,
+  regionDashboard: null,
   rowsPerPage: {},
   translationSearch: "",
   dismissedRibbonId: null,

@@ -15,7 +15,8 @@
       <div class="grid">
         <KeyFigures v-if="shows('figures')" :class="{ 'grid-figures': shows('categories') }" :banners="overview.banners"
           :region-name="regionName" />
-        <CategoryBars v-if="shows('categories')" :class="{ 'grid-bars': shows('figures') }"
+        <CategoryBars v-if="shows('categories')" v-model="chartFilters" :expanded.sync="chartFiltersExpanded"
+          :class="{ 'grid-bars': shows('figures') }"
           :filter-options="overview.filterOptions" :clickable="Boolean(projects)" @select="openDrillDown" />
         <StatusRing v-if="shows('statuses')" :class="{ 'grid-half': shows('years') }" :statuses="overview.statuses"
           :clickable="Boolean(projects)" @select="openDrillDown" />
@@ -23,12 +24,13 @@
           :data="overview.completionYears" />
         <template v-if="!isGuest && (shows('projects') || shows('map'))">
           <template v-if="projects">
-            <ProjectList v-if="shows('projects')" :projects="filteredProjects">
-              <ProjectFilters slot="filters" v-model="listFilters" :filter-options="overview.filterOptions" />
-            </ProjectList>
+            <ProjectList v-if="shows('projects')" :projects="filteredProjects" :filters.sync="listFilters"
+              :filters-expanded.sync="listFiltersExpanded"
+              :filter-options="overview.filterOptions" />
             <ProjectMap v-if="shows('map')" :projects="filteredProjects" :categories="overview.filterOptions.categories"
               :selected-categories="listFilters.category">
               <ProjectFilters v-if="!shows('projects')" slot="filters" v-model="listFilters"
+                :expanded.sync="listFiltersExpanded"
                 :filter-options="overview.filterOptions" />
             </ProjectMap>
           </template>
@@ -55,10 +57,22 @@ import ProjectFilters from "components/regionDashboard/ProjectFilters.vue";
 import ProjectMap from "components/regionDashboard/ProjectMap.vue";
 import ProjectList from "components/regionDashboard/ProjectList.vue";
 import ProjectsDialog from "components/regionDashboard/ProjectsDialog.vue";
-import { DASHBOARD_BLOCKS, drillDownProjects, filterProjects, visibleBlocks } from "src/utils/regionDashboard";
+import savedFilters from "src/mixins/savedFilters";
+import { preferencesOf } from "src/utils/preferences";
+import {
+  DASHBOARD_BLOCKS,
+  drillDownProjects,
+  filterProjects,
+  restoreFilters,
+  visibleBlocks,
+} from "src/utils/regionDashboard";
+
+const CHART_FILTERS = ["category", "municipality", "status", "startYear", "completionYear"];
+const LIST_FILTERS = ["status", "municipality", "category"];
 
 export default {
   name: "RegionDashboard",
+  mixins: [savedFilters("regionDashboard")],
   components: {
     KeyFigures,
     CategoryBars,
@@ -71,17 +85,25 @@ export default {
     ProjectsDialog,
   },
   data() {
+    const saved = preferencesOf(this.$store.state.userCenter.user?.userDetails).regionDashboard;
     return {
       overview: null,
       loading: false,
       projects: null,
       projectsFailed: false,
-      listFilters: { status: [], municipality: [], category: [] },
+      chartFilters: restoreFilters(saved?.chartFilters, CHART_FILTERS),
+      chartFiltersExpanded: saved?.chartFiltersExpanded === true,
+      listFilters: restoreFilters(saved?.listFilters, LIST_FILTERS),
+      listFiltersExpanded: saved?.listFiltersExpanded === true,
       dialogOpen: false,
       drillDown: {},
     };
   },
   computed: {
+    filtersToSave() {
+      const { chartFilters, chartFiltersExpanded, listFilters, listFiltersExpanded } = this;
+      return { chartFilters, chartFiltersExpanded, listFilters, listFiltersExpanded };
+    },
     isGuest() {
       return this.$store.getters["userCenter/isGuest"];
     },
