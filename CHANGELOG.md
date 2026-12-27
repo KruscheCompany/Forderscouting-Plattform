@@ -1,5 +1,21 @@
 # Änderungsprotokoll / Changelog
 
+## 6.43.0 — 2026-12-27
+
+### de
+- Neu: Gäste können ihrer Verwaltung unter „Ideen“ Projektideen senden, mit Bildern, Dokumenten und Links.
+- Neu: Die Leitung der Verwaltung kann Ideen annehmen, ablehnen oder einen Termin vorschlagen. Beide Seiten können sich danach weiter schreiben.
+- Neu: Die Leitung der Verwaltung legt unter „Ideen“ fest, ob Gäste Ideen senden dürfen. Am Anfang ist das ausgeschaltet.
+- Neu: Bei neuen Ideen, Antworten und Nachrichten erhalten Sie einen Hinweis und eine E-Mail. Die Leitung kann beides in den Einstellungen ausschalten.
+- Geändert: Wenn Sie einen Link öffnen und sich erst anmelden müssen, kommen Sie danach direkt auf die gewünschte Seite.
+
+### en
+- New: guests can send project ideas to their municipality under "Ideas", with images, documents and links.
+- New: the leader of the municipality can accept or reject ideas or suggest a meeting. Both sides can keep writing to each other afterwards.
+- New: the leader of the municipality decides under "Ideas" whether guests may send ideas. This is switched off at first.
+- New: you get a notification and an email about new ideas, answers and messages. The leader can switch both off in the settings.
+- Changed: if you open a link and have to log in first, you are taken straight to that page afterwards.
+
 ## 6.42.0 — 2026-12-27
 
 ### de

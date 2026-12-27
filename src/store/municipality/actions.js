@@ -73,7 +73,7 @@ export async function createMunicipality(context, payload) {
   const {
     title, location, landkreise,
     financeContactEmail, financeContactFirstName, financeContactLastName,
-    personnelContactEmail, personnelContactFirstName, personnelContactLastName
+    personnelContactEmail, personnelContactFirstName, personnelContactLastName, guestIdeasEnabled
   } = payload;
   if (!!title && !!location) {
     try {
@@ -87,7 +87,8 @@ export async function createMunicipality(context, payload) {
           financeContactLastName: financeContactLastName || null,
           personnelContactEmail: personnelContactEmail || null,
           personnelContactFirstName: personnelContactFirstName || null,
-          personnelContactLastName: personnelContactLastName || null
+          personnelContactLastName: personnelContactLastName || null,
+          guestIdeasEnabled
         }
       });
       context.commit("addMunicipality", res.data.data);
@@ -142,7 +143,7 @@ export async function editMunicipality(context, payload) {
   const {
     id, title, location, landkreise,
     financeContactEmail, financeContactFirstName, financeContactLastName,
-    personnelContactEmail, personnelContactFirstName, personnelContactLastName
+    personnelContactEmail, personnelContactFirstName, personnelContactLastName, guestIdeasEnabled
   } = payload;
   if (!!id && !!title && !!location) {
     try {
@@ -157,6 +158,7 @@ export async function editMunicipality(context, payload) {
           personnelContactEmail: personnelContactEmail || null,
           personnelContactFirstName: personnelContactFirstName || null,
           personnelContactLastName: personnelContactLastName || null,
+          guestIdeasEnabled,
           updatedAt: new Date().toISOString()
         }
       });

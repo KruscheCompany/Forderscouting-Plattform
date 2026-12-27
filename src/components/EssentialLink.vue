@@ -2,11 +2,7 @@
   <div>
     <q-list>
       <q-item v-for="link in dashboardRoutes" :key="link.path" clickable v-ripple class="q-px-lg"
-        :class="{ activeMenu: nextRoute === link.path }" v-show="(isAdmin === false &&
-          link.meta.requireAdmin === false &&
-          link.meta.showInNavigation === true) ||
-          (isAdmin === true && link.meta.showInNavigation === true)
-          " @click="prevent(link)" role="navigation">
+        :class="{ activeMenu: nextRoute === link.path }" v-show="isShown(link)" @click="prevent(link)" role="navigation">
         <q-item-section avatar>
           <img class="icon-blue" alt="" :src="link.icon" />
         </q-item-section>
@@ -14,6 +10,11 @@
           <div>
             {{ $t(link.meta.title) }}
           </div>
+        </q-item-section>
+        <q-item-section v-if="link.path === '/ideas' && ideaSummary.count > 0" side>
+          <span role="img" :aria-label="$t('ideas.waiting', { count: ideaSummary.count })">
+            <q-badge rounded color="red">{{ ideaSummary.count }}</q-badge>
+          </span>
         </q-item-section>
       </q-item>
       <q-item v-if="$q.screen.lt.md" clickable @click="$store.dispatch('userCenter/logout')" v-ripple class="q-px-lg">
@@ -28,6 +29,8 @@
   </div>
 </template>
 <script>
+import { showInMenu } from "src/router/access";
+
 export default {
   name: "links",
   props: {
@@ -47,11 +50,18 @@ export default {
         route => route.path === "/dashboard"
       ).children;
     },
-    isAdmin() {
-      return this.$store.getters["userCenter/isAdmin"];
+    ideaSummary() {
+      return this.$store.getters["idea/summary"];
     },
   },
+  created() {
+    this.$store.dispatch("idea/fetchSummary");
+  },
   methods: {
+    isShown(link) {
+      const roleType = this.$store.state.userCenter.user?.user?.role?.type;
+      return showInMenu(link, { roleType, ideaSummary: this.ideaSummary });
+    },
     prevent(link) {
       if (this.miniState || this.$router.currentRoute.path == link.path) return;
 

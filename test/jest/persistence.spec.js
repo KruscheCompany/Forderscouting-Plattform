@@ -27,6 +27,7 @@ const fakeStorage = ({ quota = Infinity } = {}) => {
 };
 
 const fullState = () => ({
+  idea: { summary: { count: 1 }, lists: { open: { data: [{ id: 20 }] } }, openId: 20, current: { id: 20 }, lastEvent: null },
   userCenter: {
     user: { jwt: "token", userDetails: { id: 1 } },
     users: [{ id: 1 }],

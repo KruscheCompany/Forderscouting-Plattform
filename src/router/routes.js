@@ -1,3 +1,5 @@
+import { IDEA_ROLES } from "./roles";
+
 // This does not update when you switch the language
 // import { i18n } from "src/boot/i18n";
 // const { t } = i18n;
@@ -97,6 +99,62 @@ const routes = [
         },
         icon: "/icons/RegionDashboard.svg",
         component: () => import("pages/dashboard/RegionDashboard.vue")
+      },
+      {
+        path: "/ideas",
+        name: "Ideas",
+        meta: {
+          title: "ideas.title",
+          titleDE: "Ideen",
+          showInNavigation: true,
+          roles: IDEA_ROLES,
+          requireAuth: true,
+          requireAdmin: false
+        },
+        icon: "/icons/Ideas.svg",
+        component: () => import("pages/dashboard/Ideas.vue")
+      },
+      {
+        path: "/ideas/new",
+        name: "NewIdea",
+        meta: {
+          title: "ideas.newIdea",
+          titleDE: "Neue Idee",
+          backLink: "/ideas",
+          roles: ["guest"],
+          requireAuth: true,
+          requireAdmin: false
+        },
+        icon: "/icons/Ideas.svg",
+        component: () => import("pages/dashboard/IdeaForm.vue")
+      },
+      {
+        path: "/ideas/:id/edit",
+        name: "EditIdea",
+        meta: {
+          title: "ideas.editIdea",
+          titleDE: "Idee bearbeiten",
+          backLink: "/ideas",
+          roles: ["guest"],
+          requireAuth: true,
+          requireAdmin: false
+        },
+        icon: "/icons/Ideas.svg",
+        component: () => import("pages/dashboard/IdeaForm.vue")
+      },
+      {
+        path: "/ideas/:id",
+        name: "Idea",
+        meta: {
+          title: "ideas.idea",
+          titleDE: "Idee",
+          backLink: "/ideas",
+          roles: IDEA_ROLES,
+          requireAuth: true,
+          requireAdmin: false
+        },
+        icon: "/icons/Ideas.svg",
+        component: () => import("pages/dashboard/IdeaView.vue")
       },
       {
         path: "/overview",

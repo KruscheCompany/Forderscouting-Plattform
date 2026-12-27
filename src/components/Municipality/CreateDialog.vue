@@ -112,6 +112,7 @@
                 :placeholder="$t('administrativeAreas.personnelContactLastName')" />
             </div>
           </div>
+          <q-toggle v-model="form.guestIdeasEnabled" color="primary" :label="$t('ideas.switchLabel')" />
           <div class="row q-col-gutter-sm q-mt-md">
             <div class="col">
               <q-btn :label="$t('category&Keyword.cancel')" outline v-close-popup size="16px" color="primary" no-caps
@@ -149,7 +150,8 @@ export default {
         financeContactLastName: "",
         personnelContactEmail: "",
         personnelContactFirstName: "",
-        personnelContactLastName: ""
+        personnelContactLastName: "",
+        guestIdeasEnabled: false
       },
       municipality: {},
       isLoading: false
@@ -170,7 +172,8 @@ export default {
             financeContactLastName: this.form.financeContactLastName,
             personnelContactEmail: this.form.personnelContactEmail,
             personnelContactFirstName: this.form.personnelContactFirstName,
-            personnelContactLastName: this.form.personnelContactLastName
+            personnelContactLastName: this.form.personnelContactLastName,
+            guestIdeasEnabled: this.form.guestIdeasEnabled
           }
         );
         this.isLoading = false;
@@ -193,7 +196,8 @@ export default {
           this.form.financeContactLastName !== this.municipality.financeContactLastName ||
           this.form.personnelContactEmail !== this.municipality.personnelContactEmail ||
           this.form.personnelContactFirstName !== this.municipality.personnelContactFirstName ||
-          this.form.personnelContactLastName !== this.municipality.personnelContactLastName
+          this.form.personnelContactLastName !== this.municipality.personnelContactLastName ||
+          this.form.guestIdeasEnabled !== Boolean(this.municipality.guestIdeasEnabled)
         ) {
           this.isLoading = true;
           const res = await this.$store.dispatch(
@@ -208,7 +212,11 @@ export default {
               financeContactLastName: this.form.financeContactLastName,
               personnelContactEmail: this.form.personnelContactEmail,
               personnelContactFirstName: this.form.personnelContactFirstName,
-              personnelContactLastName: this.form.personnelContactLastName
+              personnelContactLastName: this.form.personnelContactLastName,
+              // Left out when unchanged: the leader may have switched it since this list was loaded.
+              ...(this.form.guestIdeasEnabled !== Boolean(this.municipality.guestIdeasEnabled) && {
+                guestIdeasEnabled: this.form.guestIdeasEnabled
+              })
             }
           );
           this.isLoading = false;
@@ -240,6 +248,7 @@ export default {
           this.form.personnelContactEmail = municipality.personnelContactEmail || "";
           this.form.personnelContactFirstName = municipality.personnelContactFirstName || "";
           this.form.personnelContactLastName = municipality.personnelContactLastName || "";
+          this.form.guestIdeasEnabled = Boolean(municipality.guestIdeasEnabled);
           if (municipality.landkreise) {
             if (Array.isArray(municipality.landkreise)) {
               this.form.landkreise = municipality.landkreise.map(lk => lk.id || lk);
@@ -271,6 +280,7 @@ export default {
         this.form.personnelContactEmail = "";
         this.form.personnelContactFirstName = "";
         this.form.personnelContactLastName = "";
+        this.form.guestIdeasEnabled = false;
         this.$emit("update", val);
       }
     },
