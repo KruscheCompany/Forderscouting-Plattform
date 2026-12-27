@@ -11,7 +11,7 @@
           <p>
             {{ $t("wantToLogout") }}
           </p>
-          <q-checkbox v-if="cookiePrefrence" class="" v-model="showAgain" :label="$t('dontShowAgain')" />
+          <q-checkbox v-model="showAgain" :label="$t('dontShowAgain')" />
         </div>
       </q-card-section>
       <q-card-section class="q-pt-none text-center">
@@ -27,7 +27,6 @@
 </template>
 
 <script>
-import Cookies from "js-cookie";
 export default {
   name: "logoutDialog",
   props: {
@@ -40,10 +39,8 @@ export default {
     };
   },
   methods: {
-    logout() {
-      if (this.showAgain && this.cookiePrefrence) {
-        localStorage.setItem("showLogoutDialog", false);
-      }
+    async logout() {
+      if (this.showAgain) await this.$store.dispatch("userCenter/savePreferences", { confirmLogout: false });
       this.$store.dispatch("userCenter/logout");
     }
   },
@@ -55,11 +52,6 @@ export default {
       set: function(val) {
         this.$emit("update", val);
       }
-    },
-    cookiePrefrence(){
-      if (!Cookies.get("consent")) return false;
-      const cookie = JSON.parse(Cookies.get("consent"));
-      return cookie.prefrences;
     }
   }
 };
