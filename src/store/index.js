@@ -16,6 +16,7 @@ import fundingSource from "./fundingSource";
 import landkreis from "./landkreis";
 import location from "./location";
 import notifications from "./notifications";
+import idea from "./idea";
 
 Vue.use(Vuex);
 /*
@@ -43,7 +44,8 @@ export default function(/* { ssrContext } */) {
       fundingSource,
       landkreis,
       location,
-      notifications
+      notifications,
+      idea
     },
     plugins: [
       createPersistedState({

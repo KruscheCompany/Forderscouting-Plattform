@@ -93,6 +93,20 @@
             aria-label="toggle" />
         </div>
       </div>
+      <template v-if="isLeader">
+        <q-separator inset class="bg-blue opacity-10 q-mt-xs" />
+        <div class="row items-center q-mt-xs q-pl-md">
+          <div class="col-10">
+            <p id="guest-idea-app" class="font-16 no-margin">
+              {{ $t("notifications.guestIdea") }}
+            </p>
+          </div>
+          <div class="col-2 text-right">
+            <q-toggle size="lg" color="primary" class="customToggle" v-model="form.notifications.app.guestIdea"
+              aria-labelledby="guest-idea-app" />
+          </div>
+        </div>
+      </template>
       <q-separator inset class="bg-blue opacity-10 q-mt-xs" />
 
       <h2 class="text-left font-16 text-weight-bold q-mb-none q-mt-md text-grey">
@@ -184,6 +198,20 @@
             aria-label="toggle" />
         </div>
       </div>
+      <template v-if="isLeader">
+        <q-separator inset class="bg-blue opacity-10 q-mt-xs" />
+        <div class="row items-center q-mt-xs q-pl-md">
+          <div class="col-10">
+            <p id="guest-idea-email" class="font-16 no-margin">
+              {{ $t("notifications.guestIdea") }}
+            </p>
+          </div>
+          <div class="col-2 text-right">
+            <q-toggle size="lg" color="primary" class="customToggle" v-model="form.notifications.email.guestIdea"
+              aria-labelledby="guest-idea-email" />
+          </div>
+        </div>
+      </template>
       <q-separator inset class="bg-blue opacity-10 q-mt-xs" />
       <div class="row justify-center">
         <q-btn @click="saveNotificationsData" :loading="isLoading" size="16px" color="primary" no-caps
@@ -248,12 +276,20 @@ export default {
           )
         )
       };
+      // Profiles from before this setting existed have no value, which counts as on.
+      ["app", "email"].forEach((channel) => {
+        const settings = this.form.notifications[channel];
+        if (settings) this.$set(settings, "guestIdea", settings.guestIdea !== false);
+      });
     }
   },
   mounted() {
     this.setData();
   },
   computed: {
+    isLeader() {
+      return this.$store.getters["userCenter/isLeader"];
+    },
     userDetails() {
       return (
         this.$store.state.userCenter.user &&

@@ -2,6 +2,7 @@ import Vue from "vue";
 import { boot } from "quasar/wrappers";
 import io from "socket.io-client";
 import { i18n } from "boot/i18n";
+import { notificationPath } from "src/utils/notificationPath";
 
 let socket = null;
 
@@ -20,7 +21,7 @@ function showBrowserNotification(payload, router) {
     const notification = new Notification(title, options);
     notification.onclick = () => {
       window.focus();
-      router.push({ path: "/user/notifications" }).catch(() => {});
+      router.push({ path: notificationPath(payload) }).catch(() => {});
       notification.close();
     };
   } catch (error) {

@@ -1,6 +1,7 @@
 import { api } from "boot/axios";
 import { i18n } from "boot/i18n";
 import { errorMessage } from "src/utils/errorMessage";
+import { notificationPath } from "src/utils/notificationPath";
 
 const TOAST_AUTO_DISMISS_MS = 6000;
 const TOAST_EXIT_MS = 300;
@@ -31,26 +32,30 @@ const TOAST_KIND_BY_NOTIFICATION_TYPE = {
   fundingExpirey: "warn",
   tagPendingApproval: "info",
   tagReviewDecision: "info",
-  fundingSuggestions: "info"
+  fundingSuggestions: "info",
+  guestIdea: "info"
 };
 
 export async function onLiveNotification(context, payload) {
-  context.dispatch("fetchNotificationsCount");
-
   const type = payload && payload.type;
+  // Ideas have their own badge in the menu and are not part of the bell.
+  if (type === "guestIdea") context.dispatch("idea/onLiveEvent", payload, { root: true });
+  else context.dispatch("fetchNotificationsCount");
+
   const key = `notificationsUser.push.${type}`;
   if (!type || !i18n.te(key)) return;
 
   context.dispatch("pushToast", {
     kind: TOAST_KIND_BY_NOTIFICATION_TYPE[type] || "info",
     title: i18n.t("notificationsUser.push.title"),
-    message: i18n.t(key)
+    message: i18n.t(key),
+    path: notificationPath(payload)
   });
 }
 
-export function pushToast(context, { kind, title, message }) {
+export function pushToast(context, { kind, title, message, path }) {
   const id = Date.now() + Math.random();
-  context.commit("addToast", { id, kind, title, message, exiting: false, timerArmed: false });
+  context.commit("addToast", { id, kind, title, message, path, exiting: false, timerArmed: false });
   if (context.state.pageVisible) {
     context.dispatch("armToastTimer", id);
   }
