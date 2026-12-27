@@ -1,6 +1,6 @@
 <template>
   <vue-html2pdf ref="pdf" :show-layout="false" :float-layout="true" :enable-download="false" :preview-modal="true"
-    :manual-pagination="true" pdf-content-width="1060px" :html-to-pdf-options="options" @hasDownloaded="$q.loading.hide()">
+    :manual-pagination="true" pdf-content-width="1060px" :html-to-pdf-options="options">
     <section slot="pdf-content" class="print">
       <h1>{{ title }}</h1>
       <p v-for="line in lines" :key="line">{{ line }}</p>
@@ -54,9 +54,19 @@ export default {
       const value = typeof field === "function" ? field(project) : project[field];
       return format ? format(value) : value;
     },
-    print() {
+    // generatePdf() would hide a failure; with manual pagination it does nothing else.
+    async print() {
       this.$q.loading.show();
-      this.$refs.pdf.generatePdf();
+      try {
+        await this.$refs.pdf.downloadPdf();
+      } catch (error) {
+        this.$store.dispatch("notifications/pushToast", {
+          kind: "negative",
+          title: this.$t("regionDashboard.printFailed"),
+        });
+      } finally {
+        this.$q.loading.hide();
+      }
     },
   },
 };

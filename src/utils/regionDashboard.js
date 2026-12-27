@@ -10,7 +10,7 @@ export const STATUS_GROUPS = [
   { key: "stoppedOrRejected", statuses: ["stoppedOrPostponed", "rejectionNotice"] },
 ];
 
-export const DASHBOARD_BLOCKS = ["figures", "categories", "statuses", "years", "projects"];
+export const DASHBOARD_BLOCKS = ["figures", "categories", "statuses", "years", "projects", "map"];
 
 export const DISTRICT_LEVEL = "districtLevel";
 

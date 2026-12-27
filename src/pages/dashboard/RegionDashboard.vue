@@ -21,8 +21,17 @@
           :clickable="Boolean(projects)" @select="openDrillDown" />
         <CompletionYears v-if="shows('years')" :class="{ 'grid-half': shows('statuses') }"
           :data="overview.completionYears" />
-        <template v-if="!isGuest && shows('projects')">
-          <ProjectList v-if="projects" :projects="projects" :filter-options="overview.filterOptions" />
+        <template v-if="!isGuest && (shows('projects') || shows('map'))">
+          <template v-if="projects">
+            <ProjectList v-if="shows('projects')" :projects="filteredProjects">
+              <ProjectFilters slot="filters" v-model="listFilters" :filter-options="overview.filterOptions" />
+            </ProjectList>
+            <ProjectMap v-if="shows('map')" :projects="filteredProjects" :categories="overview.filterOptions.categories"
+              :selected-categories="listFilters.category">
+              <ProjectFilters v-if="!shows('projects')" slot="filters" v-model="listFilters"
+                :filter-options="overview.filterOptions" />
+            </ProjectMap>
+          </template>
           <div v-else-if="projectsFailed" class="state">
             <p>{{ $t("regionDashboard.listLoadError") }}</p>
             <q-btn no-caps unelevated color="primary" class="radius-6" :label="$t('regionDashboard.retry')"
@@ -42,9 +51,11 @@ import CategoryBars from "components/regionDashboard/CategoryBars.vue";
 import StatusRing from "components/regionDashboard/StatusRing.vue";
 import CompletionYears from "components/regionDashboard/CompletionYears.vue";
 import PresentationMenu from "components/regionDashboard/PresentationMenu.vue";
+import ProjectFilters from "components/regionDashboard/ProjectFilters.vue";
+import ProjectMap from "components/regionDashboard/ProjectMap.vue";
 import ProjectList from "components/regionDashboard/ProjectList.vue";
 import ProjectsDialog from "components/regionDashboard/ProjectsDialog.vue";
-import { DASHBOARD_BLOCKS, drillDownProjects, visibleBlocks } from "src/utils/regionDashboard";
+import { DASHBOARD_BLOCKS, drillDownProjects, filterProjects, visibleBlocks } from "src/utils/regionDashboard";
 
 export default {
   name: "RegionDashboard",
@@ -54,7 +65,9 @@ export default {
     StatusRing,
     CompletionYears,
     PresentationMenu,
+    ProjectFilters,
     ProjectList,
+    ProjectMap,
     ProjectsDialog,
   },
   data() {
@@ -63,6 +76,7 @@ export default {
       loading: false,
       projects: null,
       projectsFailed: false,
+      listFilters: { status: [], municipality: [], category: [] },
       dialogOpen: false,
       drillDown: {},
     };
@@ -77,6 +91,9 @@ export default {
     visible() {
       if (!this.canPresent) return DASHBOARD_BLOCKS;
       return visibleBlocks(this.$store.state.userCenter.user?.userDetails?.hiddenDashboardBlocks);
+    },
+    filteredProjects() {
+      return filterProjects(this.projects, this.listFilters);
     },
     drillDownList() {
       return this.projects && this.drillDown.title ? drillDownProjects(this.projects, this.drillDown) : [];
@@ -94,7 +111,7 @@ export default {
       return this.visible.includes(block);
     },
     hideBlocks(blocks) {
-      this.$store.dispatch("userCenter/setHiddenDashboardBlocks", blocks);
+      this.$store.dispatch("userCenter/saveDisplaySetting", { key: "hiddenDashboardBlocks", value: blocks });
     },
     openDrillDown(selection) {
       this.drillDown = selection;
