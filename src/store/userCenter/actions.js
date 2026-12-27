@@ -1,3 +1,4 @@
+import { pathAfterLogin } from "src/router/afterLogin";
 import { api } from "boot/axios";
 import { i18n } from "boot/i18n";
 import { errorMessage } from "src/utils/errorMessage";
@@ -41,7 +42,7 @@ export async function login(context, payload) {
       // }
 
       context.commit("changeLoadingMessages", "");
-      this.$router.push({ path: "/dashboard" });
+      this.$router.push(pathAfterLogin(this.$router.currentRoute.query));
       return true;
     } catch (error) {
       console.log("error :>> ", error.response);
@@ -428,6 +429,7 @@ export async function logout(context) {
   context.commit("funding/setAllFundings", [], { root: true });
   context.commit("funding/setSpecificFunding", null, { root: true });
   context.commit("funding/setFundingsWithArchived", [], { root: true });
+  context.commit("idea/reset", null, { root: true });
   sessionStorage.clear();
 }
 

@@ -63,7 +63,7 @@ export default {
         return;
       }
       if (ROUTABLE_KINDS.includes(toast.kind)) {
-        this.$router.push({ path: "/user/notifications" }).catch(() => {});
+        this.$router.push({ path: toast.path || "/user/notifications" }).catch(() => {});
       }
     }
   }

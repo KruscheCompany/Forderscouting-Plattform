@@ -1,6 +1,8 @@
 import Vue from "vue";
 import VueRouter from "vue-router";
 import routes from "./routes";
+import { mayOpen } from "./access";
+import { loginRoute } from "./afterLogin";
 // import { Loading, QSpinnerGears } from "quasar";
 
 Vue.use(VueRouter);
@@ -45,10 +47,14 @@ export default function({ store } /* { ssrContext } */) {
       !store.getters["userCenter/isSignedIn"]
     ) {
       console.error("You need to be signed in");
-      next({ name: "Login" });
+      next(loginRoute(to));
     } else if (
       to.matched.some(record => record.meta.requireAdmin) &&
       !store.getters["userCenter/isAdmin"]
+    ) {
+      next({ path: "/dashboard" });
+    } else if (
+      to.matched.some(record => !mayOpen(record.meta, store.state.userCenter.user?.user?.role?.type))
     ) {
       next({ path: "/dashboard" });
     } else {

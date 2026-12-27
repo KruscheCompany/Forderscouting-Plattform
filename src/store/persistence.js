@@ -8,7 +8,8 @@ export const TRANSIENT_PATHS = {
     "archivedProjects",
     "prioritizedProjects"
   ],
-  userCenter: ["dataOverview", "watchlists"]
+  userCenter: ["dataOverview", "watchlists"],
+  idea: ["summary", "lists", "openId", "current", "lastEvent"]
 };
 
 export function reducePersistedState(state, transientPaths = TRANSIENT_PATHS) {

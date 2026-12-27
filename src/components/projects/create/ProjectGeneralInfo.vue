@@ -5,12 +5,12 @@
       <div class="row items-baseline">
         <div class="col-12 col-md-3 col-lg-2 col-xl-2">
           <p class="font-16 no-margin">
-            {{ $t("newProjectIdeaForm.projectName") }}
+            {{ $t("newProjectIdeaForm.projectName") }}<template v-if="isIdea"> *</template>
           </p>
         </div>
         <div class="col-12 col-md-9 col-lg-10 col-xl-10">
           <q-input outlined dense class="no-shadow input-radius-6" :placeholder="$t('projectIdeaPlaceholder.title')"
-            v-model="localForm.title" :rules="[(val) => !!val || $t('Required')]" />
+            v-model="localForm.title" :maxlength="isIdea ? 200 : undefined" :rules="[(val) => !!val || $t('Required')]" />
         </div>
       </div>
       <div class="row items-center">
@@ -62,14 +62,14 @@
         </div>
         <div class="col-12 col-md-9 col-lg-10 col-xl-10">
           <div class="row q-col-gutter-x-md" :class="$q.screen.gt.sm ? 'q-col-gutter-y-lg' : 'q-col-gutter-y-md'">
-            <div class="col-12 col-md-6">
+            <div v-if="!isIdea" class="col-12 col-md-6">
               <q-input outlined dense class="no-shadow input-radius-6 disabledClass"
                 :placeholder="$t('projectIdeaPlaceholder.streetNr')" :value="!!project
                   ? localForm.info.streetNo
                   : !!userDetails && userDetails.streetNo
                   " disable />
             </div>
-            <div class="col-12 col-md-6">
+            <div v-if="!isIdea" class="col-12 col-md-6">
               <q-input outlined dense class="no-shadow input-radius-6 disabledClass"
                 :placeholder="$t('projectIdeaPlaceholder.postalCity/place')" :value="!!project
                   ? localForm.info.postalCode
@@ -86,7 +86,7 @@
                 :placeholder="$t('projectIdeaPlaceholder.email')"
                 :value="!!project ? localForm.info.email : !!user && user.email" disable />
             </div>
-            <div class="col-12">
+            <div v-if="!isIdea" class="col-12">
               <LocationSelect :currentLocation="localForm.location"
                 :parentMunicipalityId="ownMunicipalityId"
                 :rules="[(val) => !!(val && val.id) || $t('Required')]"
@@ -95,7 +95,7 @@
           </div>
         </div>
       </div>
-      <div class="row items-center">
+      <div v-if="!isIdea" class="row items-center">
         <div class="col-12 col-md-3 col-lg-2 col-xl-2" style="height: -webkit-fill-available;">
           <p class="font-16 no-margin">
             {{ $t("newProjectIdeaForm.inviteEditors") }}
@@ -105,7 +105,7 @@
           <UserSelect :editing="editingEditors" @update:user="updateEditors" />
         </div>
       </div>
-      <div class="row items-baseline">
+      <div v-if="!isIdea" class="row items-baseline">
         <div class="col-12 col-md-3 col-lg-2 col-xl-2">
           <p class="font-16 no-margin">
             {{ $t("newProjectIdeaForm.visibility") }}
@@ -143,6 +143,7 @@
           </p>
         </div>
       </div>
+      <slot />
     </q-form>
   </q-expansion-item>
 </template>
@@ -164,6 +165,11 @@ export default {
     OwnerSelect,
   },
   props: {
+    // "idea": the short version for project ideas of guests.
+    variant: {
+      type: String,
+      default: "project"
+    },
     currentTab: {
       type: String,
       default: null,
@@ -201,7 +207,12 @@ export default {
     };
   },
   computed: {
+    isIdea() {
+      return this.variant === "idea";
+    },
     project() {
+      // The store may still hold a project opened earlier.
+      if (this.isIdea) return null;
       return this.$store.getters["project/getProject"];
     },
     isDistrictLevelProject() {
@@ -233,6 +244,7 @@ export default {
       ];
     },
     levelTitle() {
+      if (this.isIdea) return this.userDetails?.assignedLocation?.title || "";
       if (this.project) return this.project.municipality?.title || this.project.landkreis?.title || "";
       return this.userDetails?.municipality?.title || "";
     },
