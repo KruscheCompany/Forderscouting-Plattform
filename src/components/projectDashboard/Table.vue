@@ -81,6 +81,7 @@
 </template>
 
 <script>
+import savedRowsPerPage from "src/mixins/savedRowsPerPage";
 import { dateFormatter } from "src/boot/dateFormatter";
 import RequestAccessDialog from "components/data/RequestAccessDialog.vue";
 import FinancialPlanRow from "components/projectDashboard/FinancialPlanRow.vue";
@@ -91,7 +92,7 @@ import financialPlanExpand from "src/mixins/financialPlanExpand";
 import { leadsProject } from "components/projectDashboard/leadsProject";
 import { APPLICATION_TABLE_COLUMN_WIDTHS as COLUMN_WIDTHS } from "src/constants/applicationTableColumns";
 export default {
-  mixins: [projectStatusLabels, applicationFilterOptions, financialPlanExpand],
+  mixins: [savedRowsPerPage("projectDashboard"), projectStatusLabels, applicationFilterOptions, financialPlanExpand],
   name: "projectDashboardTable",
   components: {
     RequestAccessDialog,
@@ -365,37 +366,6 @@ export default {
   mounted() {
     this.getProjects();
     this.updateDashboardStats();
-
-    // Apply saved pagination settings
-    this.$nextTick(() => {
-      if (localStorage.getItem("pagination") && this.$refs.table) {
-        try {
-          const savedPagination = JSON.parse(localStorage.getItem("pagination"));
-          this.$refs.table.setPagination({
-            page: savedPagination.projectDashboardPage || 1,
-            rowsPerPage: savedPagination.projectDashboardRowsPerPage || 10,
-          });
-        } catch (error) {
-          console.error("Error applying saved pagination:", error);
-        }
-      }
-    });
-  },
-  beforeDestroy() {
-    // Save pagination settings
-    if (this.$refs.table) {
-      try {
-        const pagination = JSON.parse(localStorage.getItem("pagination") || "{}");
-        const localPagination = {
-          projectDashboardPage: this.$refs.table.computedPagination.page,
-          projectDashboardRowsPerPage: this.$refs.table.computedPagination.rowsPerPage,
-        };
-        const paginationToSave = { ...pagination, ...localPagination };
-        localStorage.setItem("pagination", JSON.stringify(paginationToSave));
-      } catch (error) {
-        console.error("Error saving pagination:", error);
-      }
-    }
   },
   watch: {
     search: {

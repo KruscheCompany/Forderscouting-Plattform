@@ -46,7 +46,7 @@ import archivedProjectsTable from "components/projectDashboard/ArchivedTable.vue
 import priorityTable from "components/projectDashboard/PriorityTable.vue";
 import ApplicationTableFilters from "components/projectDashboard/ApplicationTableFilters.vue";
 import { ownListTarget } from "components/projectDashboard/ownListTarget";
-import { loadSavedFilters, saveFilters } from "components/projectDashboard/savedFilters";
+import { preferencesOf } from "src/utils/preferences";
 import { parseAmount } from "src/utils/financialPlan";
 import { amountParts } from "src/utils/regionDashboard";
 import applicationFilterOptions from "src/mixins/applicationFilterOptions";
@@ -81,9 +81,6 @@ export default {
     },
     isDistrictRole() {
       return this.$store.getters["userCenter/isDistrictRole"];
-    },
-    userId() {
-      return this.$store.state.userCenter.user?.user?.id;
     },
     userDetails() {
       return (this.$store.state.userCenter.user && this.$store.state.userCenter.user.userDetails) || {};
@@ -227,8 +224,14 @@ export default {
       if (this.levelFilters.municipality) params.municipalityId = this.levelFilters.municipality;
       await this.$store.dispatch("municipality/getLocationsByMunicipality", params);
     },
-    saveFilters(filters) {
-      saveFilters(this.userId, filters);
+    saveFilters() {
+      clearTimeout(this.saveTimer);
+      this.saveTimer = null;
+      this.$store.dispatch("userCenter/savePreferences", { projectDashboard: this.filtersToSave });
+    },
+    saveFiltersSoon() {
+      clearTimeout(this.saveTimer);
+      this.saveTimer = setTimeout(this.saveFilters, 1000);
     },
     dropUnofferedSelection() {
       // Until the municipalities are loaded, a restored selection would look unoffered.
@@ -275,7 +278,7 @@ export default {
   },
   created() {
     try {
-      const savedFilters = loadSavedFilters(this.userId);
+      const savedFilters = preferencesOf(this.userDetails).projectDashboard || {};
 
       if (savedFilters.search) this.search = savedFilters.search;
       if (savedFilters.selectedCategories) this.selectedCategories = savedFilters.selectedCategories;
@@ -313,8 +316,11 @@ export default {
     },
     adminLandkreis: "dropUnofferedSelection",
     municipalityOptions: "dropUnofferedSelection",
-    // On every change, not on destroy: a page reload never destroys the component.
-    filtersToSave: "saveFilters",
+    // Not only on destroy: a page reload never destroys the component.
+    filtersToSave: "saveFiltersSoon",
+  },
+  beforeDestroy() {
+    if (this.saveTimer) this.saveFilters();
   },
 };
 </script>

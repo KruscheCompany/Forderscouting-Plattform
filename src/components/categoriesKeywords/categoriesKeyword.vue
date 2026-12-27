@@ -115,9 +115,11 @@
 </template>
 
 <script>
+import savedRowsPerPage from "src/mixins/savedRowsPerPage";
 import CreateDialog from "components/categoriesKeywords/CreateDialog.vue";
 import DeleteDialog from "components/categoriesKeywords/DeleteDialog.vue";
 export default {
+  mixins: [savedRowsPerPage("categoriesKeyword")],
   name: "categoriesKeyword",
   components: {
     CreateDialog,
@@ -226,23 +228,6 @@ export default {
   },
   mounted() {
     this.getData(this.tab);
-    if (localStorage.getItem("pagination")) {
-      const savedPagination = JSON.parse(localStorage.getItem("pagination"));
-
-      this.$refs.table.setPagination({
-        page: savedPagination.categoriesKeywordPage || 1,
-        rowsPerPage: savedPagination.categoriesKeywordRowsPerPage || 10,
-      });
-    }
-  },
-  beforeDestroy() {
-    const pagination = JSON.parse(localStorage.getItem("pagination"));
-    const localPagination = {
-      categoriesKeywordPage: this.$refs.table.computedPagination.page,
-      categoriesKeywordRowsPerPage: this.$refs.table.computedPagination.rowsPerPage,
-    };
-    const filters = { ...pagination, ...localPagination };
-    localStorage.setItem("pagination", JSON.stringify(filters));
   },
 };
 </script>

@@ -75,9 +75,11 @@
 </template>
 
 <script>
+import savedRowsPerPage from "src/mixins/savedRowsPerPage";
 import CreateDialog from "components/Landkreise/CreateDialog.vue";
 import DeleteDialog from "components/Landkreise/DeleteDialog.vue";
 export default {
+  mixins: [savedRowsPerPage("landkreise")],
   name: "Landkreise",
   components: {
     CreateDialog,
@@ -140,23 +142,6 @@ export default {
   },
   mounted() {
     this.getData();
-    if (localStorage.getItem("pagination")) {
-      const savedPagination = JSON.parse(localStorage.getItem("pagination"));
-
-      this.$refs.table.setPagination({
-        page: savedPagination.landkreisePage || 1,
-        rowsPerPage: savedPagination.landkreiseRowsPerPage || 10,
-      });
-    }
-  },
-  beforeDestroy() {
-    const pagination = JSON.parse(localStorage.getItem("pagination"));
-    const localPagination = {
-      landkreisePage: this.$refs.table.computedPagination.page,
-      landkreiseRowsPerPage: this.$refs.table.computedPagination.rowsPerPage,
-    };
-    const filters = { ...pagination, ...localPagination };
-    localStorage.setItem("pagination", JSON.stringify(filters));
   },
 };
 </script>
