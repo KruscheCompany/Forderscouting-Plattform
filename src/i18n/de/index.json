@@ -1531,7 +1531,8 @@
       },
       "fullscreen": "Vollbild",
       "exitFullscreen": "Vollbild beenden"
-    }
+    },
+    "printFailed": "Das PDF konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
   },
   "ProjectDashboard": {
     "activeProjects": "Aktive Projektchecks",

@@ -38,7 +38,7 @@ import MapSettings from "components/regionDashboard/MapSettings.vue";
 import RequestAccessDialog from "components/data/RequestAccessDialog.vue";
 import openProject from "src/mixins/openProject";
 import projectStatusLabels from "src/mixins/projectStatusLabels";
-import { createMap, pinIcon, DEFAULT_VIEW } from "src/utils/leafletMap";
+import { createMap, nameMarker, pinIcon, DEFAULT_VIEW } from "src/utils/leafletMap";
 import { mapSettings } from "src/utils/mapSettings";
 import { categoryColors, categoryGroup, clusterGradient, legendEntries, mapPins } from "src/utils/projectMap";
 
@@ -130,9 +130,14 @@ export default {
       this.cluster.clearLayers();
       this.cluster.addLayers(
         this.pins.map((pin) =>
-          L.marker(pin.position, { icon: pinIcon(pin.group.color), color: pin.group.color, title: "", alt: pin.title })
+          nameMarker(L.marker(pin.position, { icon: pinIcon(pin.group.color), color: pin.group.color }), pin.title)
             .bindTooltip(this.tooltip(pin), { direction: "top", className: "map-tooltip" })
             .on("click", () => this.openProject(pin.id))
+            .on("keydown", ({ originalEvent }) => {
+              if (![" ", "Enter"].includes(originalEvent.key)) return;
+              originalEvent.preventDefault();
+              this.openProject(pin.id);
+            })
         )
       );
       this.showAllPins();

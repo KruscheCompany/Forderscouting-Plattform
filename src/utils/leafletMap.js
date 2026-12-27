@@ -66,12 +66,12 @@ const bordersAttribution = () =>
  * A map on the official basemap.de tiles.
  *
  * @param {HTMLElement} element
- * @param {{ onTilesFailed?: (failed: boolean) => void, zoomLabels?: { in: string, out: string } }} [options]
+ * @param {{ onTilesFailed?: (failed: boolean) => void, zoomLabels: { in: string, out: string } }} options
  * @returns {{ map: L.Map, applySettings: (settings: object) => void, destroy: () => void }}
  */
-export function createMap(element, { onTilesFailed = () => {}, zoomLabels } = {}) {
+export function createMap(element, { onTilesFailed = () => {}, zoomLabels }) {
   const map = L.map(element, { zoomControl: false, scrollWheelZoom: false, minZoom: 5, maxZoom: 18 });
-  L.control.zoom({ zoomInTitle: zoomLabels?.in, zoomOutTitle: zoomLabels?.out }).addTo(map);
+  L.control.zoom({ zoomInTitle: zoomLabels.in, zoomOutTitle: zoomLabels.out }).addTo(map);
   map.attributionControl.setPrefix(false);
   map.setView(DEFAULT_VIEW.center, DEFAULT_VIEW.zoom);
 
@@ -118,6 +118,10 @@ export function createMap(element, { onTilesFailed = () => {}, zoomLabels } = {}
     },
   };
 }
+
+// Leaflet names only <img> markers. Clustering adds and removes them, each time with a new element.
+export const nameMarker = (marker, name) =>
+  marker.on("add", () => marker.getElement().setAttribute("aria-label", name));
 
 // Drawn inline: the bundler breaks the paths of Leaflet's own marker images.
 export function pinIcon(color) {

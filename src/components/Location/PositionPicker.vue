@@ -37,8 +37,10 @@ export default {
   mounted() {
     // Not in data(): Vue must not make Leaflet's objects reactive.
     this.picked = false;
-    this.leaflet = createMap(this.$refs.map);
-    this.marker = L.marker([0, 0], { icon: pinIcon("#0050ff"), draggable: true });
+    this.leaflet = createMap(this.$refs.map, {
+      zoomLabels: { in: this.$t("regionDashboard.map.zoomIn"), out: this.$t("regionDashboard.map.zoomOut") },
+    });
+    this.marker = L.marker([0, 0], { icon: pinIcon("#0050ff"), draggable: true, keyboard: false });
     this.marker.on("dragend", () => this.pick(this.marker.getLatLng()));
     this.leaflet.map.on("click", ({ latlng }) => this.pick(latlng));
     this.showPosition();
