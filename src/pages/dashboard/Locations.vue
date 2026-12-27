@@ -137,6 +137,7 @@
 <script>
 import CreateDialog from "components/Location/CreateDialog.vue";
 import DeleteDialog from "components/Location/DeleteDialog.vue";
+import { hasPosition } from "src/utils/projectMap";
 export default {
   name: "Locations",
   components: {
@@ -149,7 +150,7 @@ export default {
       deleteDialog: false,
       locationEntryId: null,
       filter: "",
-      visibleColumns: ["title", "municipality"],
+      visibleColumns: ["title", "municipality", "postalCode", "position"],
     };
   },
   methods: {
@@ -171,7 +172,9 @@ export default {
         return {
           id: location.id,
           title: location.title,
-          municipality: location.municipality.title,
+          municipality: location.municipality?.title || "",
+          postalCode: location.postalCode || "",
+          position: hasPosition({ location }) ? this.$t("administrativeAreas.positionSet") : "–",
         };
       });
     },
@@ -198,6 +201,20 @@ export default {
           name: "municipality",
           label: this.$t("administrativeAreas.administrationName"),
           field: (row) => row.municipality,
+          sortable: true,
+          align: "left",
+        },
+        {
+          name: "postalCode",
+          label: this.$t("administrativeAreas.postalCode"),
+          field: (row) => row.postalCode,
+          sortable: true,
+          align: "left",
+        },
+        {
+          name: "position",
+          label: this.$t("administrativeAreas.position"),
+          field: (row) => row.position,
           sortable: true,
           align: "left",
         },

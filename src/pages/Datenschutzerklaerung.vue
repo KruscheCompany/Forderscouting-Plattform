@@ -288,6 +288,22 @@
             >.
           </p>
           <p></p>
+          <h2>{{ $t("privacyPolicy.mapTitle") }}</h2>
+          <h3>{{ $t("privacyPolicy.typeAndPurpose") }}</h3>
+          <p>{{ $t("privacyPolicy.mapDescription") }}</p>
+          <h3>{{ $t("privacyPolicy.legalBasisInterest") }}</h3>
+          <p>{{ $t("privacyPolicy.mapLegalBasis") }}</p>
+          <h3>{{ $t("privacyPolicy.recipients") }}</h3>
+          <p>
+            {{ $t("privacyPolicy.mapRecipients") }}
+            <a href="https://bkg.bund.de/datenschutz" rel="noopener nofollow" target="_blank"
+              >https://bkg.bund.de/datenschutz</a
+            >
+          </p>
+          <h3>{{ $t("privacyPolicy.storageDuration") }}</h3>
+          <p>{{ $t("privacyPolicy.mapStorageDuration") }}</p>
+          <h3>{{ $t("privacyPolicy.provisionRequired") }}</h3>
+          <p>{{ $t("privacyPolicy.mapProvision") }}</p>
           <h2>{{ $t("privacyPolicy.sslEncryptionTitle") }}</h2>
           <p>
             {{ $t("privacyPolicy.sslEncryptionDescription") }}

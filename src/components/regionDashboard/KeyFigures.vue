@@ -74,7 +74,7 @@
 </template>
 
 <script>
-import { amountParts, durationParts, formatPercent, investmentSegments } from "src/utils/regionDashboard";
+import { amountParts, durationParts, formatShare, investmentSegments } from "src/utils/regionDashboard";
 
 export default {
   name: "KeyFigures",
@@ -90,7 +90,7 @@ export default {
       return new Date().toLocaleDateString(this.locale === "de" ? "de-DE" : "en-GB");
     },
     grantedShare() {
-      return formatPercent((this.banners.grantedFunding / this.banners.requestedFunding) * 100, this.locale);
+      return formatShare((this.banners.grantedFunding / this.banners.requestedFunding) * 100, this.locale);
     },
     segments() {
       return investmentSegments(this.banners);
@@ -105,7 +105,7 @@ export default {
     },
     successRate() {
       const { percent } = this.banners.successRate;
-      return percent === null ? "–" : formatPercent(percent, this.locale);
+      return percent === null ? "–" : formatShare(percent, this.locale);
     },
     duration() {
       return durationParts(this.banners.approvalTime.averageDays, this.locale);

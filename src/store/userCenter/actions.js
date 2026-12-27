@@ -207,19 +207,37 @@ export async function updatePersonalData(context, payload) {
   }
 }
 
-export async function setHiddenDashboardBlocks(context, blocks) {
-  const { id, hiddenDashboardBlocks: previous } = context.state.user.userDetails;
-  context.commit("updatePersonalData", { hiddenDashboardBlocks: blocks });
-  try {
-    await api.put(`/api/user-details/${id}`, { data: { hiddenDashboardBlocks: blocks } });
-  } catch (error) {
-    context.commit("updatePersonalData", { hiddenDashboardBlocks: previous });
-    context.dispatch(
-      "notifications/pushToast",
-      { kind: "negative", title: i18n.t(errorMessage(error)) },
-      { root: true }
-    );
-  }
+// Running saves per user and setting: the value the server has and the latest choice.
+const displaySaves = {};
+
+// Saves one display setting on the user's own profile. Shown at once. Quick
+// changes are sent one after the other, so the last one wins on the server
+// too; if that one fails, the last saved value comes back.
+export async function saveDisplaySetting(context, { key, value }) {
+  const { id, [key]: current } = context.state.user.userDetails;
+  const name = `${id}/${key}`;
+  const saves = displaySaves[name] || { saved: current, queue: Promise.resolve() };
+  displaySaves[name] = saves;
+  saves.latest = value;
+  context.commit("updatePersonalData", { [key]: value });
+
+  saves.queue = saves.queue.then(async () => {
+    try {
+      await api.put(`/api/user-details/${id}`, { data: { [key]: value } });
+      saves.saved = value;
+    } catch (error) {
+      if (saves.latest === value && context.state.user?.userDetails?.id === id) {
+        context.commit("updatePersonalData", { [key]: saves.saved });
+      }
+      context.dispatch(
+        "notifications/pushToast",
+        { kind: "negative", title: i18n.t(errorMessage(error)) },
+        { root: true }
+      );
+    }
+    if (saves.latest === value) delete displaySaves[name];
+  });
+  await saves.queue;
 }
 
 export async function updateUser(context, payload) {

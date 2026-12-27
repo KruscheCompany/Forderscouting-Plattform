@@ -109,13 +109,16 @@ export async function createMunicipality(context, payload) {
 }
 
 export async function createLocationEntry(context, payload) {
-  const { title, municipality } = payload;
+  const { title, municipality, latitude, longitude, postalCode } = payload;
   if (!!title && !!municipality) {
     try {
       const res = await api.post("/api/locations", {
         data: {
           title,
-          municipality: municipality.id
+          municipality: municipality.id,
+          latitude,
+          longitude,
+          postalCode
         }
       });
       context.dispatch(
@@ -177,13 +180,16 @@ export async function editMunicipality(context, payload) {
 }
 
 export async function editLocationEntry(context, payload) {
-  const { id, title, municipality } = payload;
+  const { id, title, municipality, latitude, longitude, postalCode } = payload;
   if (!!id && !!title && !!municipality) {
     try {
       const res = await api.put(`/api/locations/${id}`, {
         data: {
           title,
           municipality,
+          latitude,
+          longitude,
+          postalCode,
           updatedAt: new Date().toISOString()
         }
       });

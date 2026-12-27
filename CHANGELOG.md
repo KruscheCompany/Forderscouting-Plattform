@@ -1,5 +1,25 @@
 # Änderungsprotokoll / Changelog
 
+## 6.39.0 — 2026-12-27
+
+### de
+- Neu: Das Region-Dashboard zeigt die Projekte der Projektliste auf einer Karte, farbig nach Kategorie. Filtern Sie die Liste, ändert sich auch die Karte. Ein Klick auf eine Markierung öffnet das Projekt.
+- Neu: Die Karte passen Sie über „Ansicht“ an: grauer oder farbiger Hintergrund, Farben nach Kategorie oder Status und Verwaltungsgrenzen. Ihre Auswahl bleibt für Ihr Konto gespeichert. Für Präsentationen gibt es ein Vollbild.
+- Neu: Administrator*innen legen für jeden Ort eine Position auf der Karte und eine Postleitzahl fest.
+- Geändert: Gleichnamige Orte sind möglich, wenn sie zu verschiedenen Verwaltungen gehören.
+- Neu: Die Datenschutzerklärung beschreibt den Kartendienst basemap.de.
+- Geändert: Eine duplizierte Projektidee beginnt wieder „In Bearbeitung“ und zählt in den Kennzahlen nicht mehr als bewilligt. Den Ort behält sie nur innerhalb derselben Verwaltung.
+- Behoben: Kleine Anteile im Region-Dashboard werden nicht mehr auf 0 % oder 100 % gerundet.
+
+### en
+- New: the region dashboard shows the projects of the project list on a map, coloured by category. When you filter the list, the map changes too. Click a marker to open the project.
+- New: adjust the map under "View": grey or coloured background, colours by category or status, and administrative borders. Your choice is saved for your account. There is a full screen mode for presentations.
+- New: administrators can set a position on the map and a postal code for each location.
+- Changed: locations may share a name if they belong to different administrations.
+- New: the privacy policy describes the map service basemap.de.
+- Changed: a duplicated project idea starts "In progress" again and no longer counts as granted in the key figures. It keeps its location only within the same administration.
+- Fixed: small shares in the region dashboard are no longer rounded to 0% or 100%.
+
 ## 6.38.0 — 2026-12-27
 
 ### de
