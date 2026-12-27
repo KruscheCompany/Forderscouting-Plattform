@@ -18,10 +18,7 @@
         <div class="volume-note">{{ requestedShare }} {{ $t("Statistics.marketing.funding.requestedNote") }}</div>
       </div>
       <div class="volume-card volume-card--secured">
-        <div class="row items-center q-gutter-xs">
-          <div class="volume-label">{{ $t("Statistics.marketing.funding.secured") }}</div>
-          <div class="status-pill">{{ $t("Statistics.marketing.funnel.grantNotice") }}</div>
-        </div>
+        <div class="volume-label">{{ $t("Statistics.marketing.funding.secured") }}</div>
         <div class="volume-value">{{ formatEurMillions(funding.securedFunding) }}</div>
         <div class="secured-bar-track">
           <div class="secured-bar-fill" :style="{ width: securedShare + '%' }"></div>
@@ -140,14 +137,6 @@ export default {
 
   &--light
     color: rgba(255, 255, 255, .72)
-
-.status-pill
-  font-size: 11px
-  font-weight: 700
-  background: #f2ec4a
-  color: #1b2a78
-  border-radius: 5px
-  padding: 2px 6px
 
 .secured-bar-track
   height: 8px

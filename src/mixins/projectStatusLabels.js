@@ -1,6 +1,7 @@
-// Shared status/step-label + badge-color logic for project tables
-// (PriorityTable.vue, Table.vue) so the two stop drifting from each other.
+// The one source for status names and colours: tables, filters and charts all read from here.
+// `color` is a Quasar palette name, used as a badge colour and as `bg-*` / `text-*` class.
 export const PROJECT_STATUS_META = {
+  inProgress: { label: "In Bearbeitung", color: "yellow", icon: "help_outline" },
   sentToFunding: { label: "projectComponents.submissionSigning.sentToFunding", description: "projectComponents.submissionSigning.sentToFundingBody", color: "blue", icon: "mdi-send-clock" },
   grantNotice: { label: "Zuwendungsbescheid", description: "projectComponents.submissionSigning.grantNoticeDescription", color: "green", icon: "check" },
   rejectionNotice: { label: "Ablehnungsbescheid", description: "projectComponents.submissionSigning.rejectionNoticeDescription", color: "red", icon: "clear" },
@@ -70,12 +71,10 @@ export default {
       }
     },
     getStatusText(status) {
-      const meta = PROJECT_STATUS_META[status];
-      return meta ? this.$t(meta.label) : this.$t("In Bearbeitung");
+      return this.$t((PROJECT_STATUS_META[status] || PROJECT_STATUS_META.inProgress).label);
     },
     getStatusColor(status) {
-      const meta = PROJECT_STATUS_META[status];
-      return meta ? meta.color : "yellow";
+      return (PROJECT_STATUS_META[status] || PROJECT_STATUS_META.inProgress).color;
     },
     getDisplayStatus(project) {
       return project.projectStatus || project.status || null;
@@ -84,8 +83,7 @@ export default {
       return this.getStatusText(this.getDisplayStatus(project));
     },
     getStatusIcon(status) {
-      const meta = PROJECT_STATUS_META[status];
-      return meta ? meta.icon : "help_outline";
+      return (PROJECT_STATUS_META[status] || PROJECT_STATUS_META.inProgress).icon;
     },
   },
 };

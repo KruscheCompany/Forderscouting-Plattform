@@ -86,6 +86,19 @@ const routes = [
         component: () => import("pages/dashboard/ProjectDashboard.vue")
       },
       {
+        path: "/region/dashboard",
+        name: "RegionDashboard",
+        meta: {
+          title: "regionDashboard.title",
+          titleDE: "Region-Dashboard",
+          showInNavigation: true,
+          requireAuth: true,
+          requireAdmin: false
+        },
+        icon: "/icons/RegionDashboard.svg",
+        component: () => import("pages/dashboard/RegionDashboard.vue")
+      },
+      {
         path: "/overview",
         name: "DataOverview",
         meta: {

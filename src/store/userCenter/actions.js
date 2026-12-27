@@ -207,6 +207,21 @@ export async function updatePersonalData(context, payload) {
   }
 }
 
+export async function setHiddenDashboardBlocks(context, blocks) {
+  const { id, hiddenDashboardBlocks: previous } = context.state.user.userDetails;
+  context.commit("updatePersonalData", { hiddenDashboardBlocks: blocks });
+  try {
+    await api.put(`/api/user-details/${id}`, { data: { hiddenDashboardBlocks: blocks } });
+  } catch (error) {
+    context.commit("updatePersonalData", { hiddenDashboardBlocks: previous });
+    context.dispatch(
+      "notifications/pushToast",
+      { kind: "negative", title: i18n.t(errorMessage(error)) },
+      { root: true }
+    );
+  }
+}
+
 export async function updateUser(context, payload) {
   const data = payload;
   if (!!data.id && !!data.data) {
