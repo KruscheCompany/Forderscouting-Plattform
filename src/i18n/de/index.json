@@ -1479,7 +1479,20 @@
     "planned": "geplant",
     "plannedHint": "Gepunktet: Fertigstellung nach {year}, geplante Beträge",
     "withoutYearHint": "Ohne Fertigstellungsjahr, nicht im Diagramm: {count}",
-    "noCompletionYears": "Noch keine bewilligten Projekte mit Fertigstellungsjahr."
+    "noCompletionYears": "Noch keine bewilligten Projekte mit Fertigstellungsjahr.",
+    "projectList": "Projektliste",
+    "prioritized": "Priorisiert",
+    "print": "Als PDF drucken",
+    "listLoadError": "Die Projektliste konnte nicht geladen werden.",
+    "presentationView": "Präsentationsansicht",
+    "allHidden": "Alle Bereiche sind ausgeblendet. Über die Präsentationsansicht blenden Sie sie wieder ein.",
+    "blocks": {
+      "figures": "Kennzahlen",
+      "categories": "Fördermittel nach Kategorie",
+      "statuses": "Projekte nach Bearbeitungsstatus",
+      "years": "Projekte nach Fertigstellungsjahr",
+      "projects": "Projektliste"
+    }
   },
   "ProjectDashboard": {
     "activeProjects": "Aktive Projektchecks",

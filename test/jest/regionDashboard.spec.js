@@ -1,11 +1,16 @@
 import {
+  DASHBOARD_BLOCKS,
   amountParts,
+  drillDownProjects,
   durationParts,
+  filterProjects,
   formatShare,
   investmentSegments,
   lineChart,
+  regionOf,
   ringSegments,
   visibleBars,
+  visibleBlocks,
 } from "src/utils/regionDashboard";
 import { isFundingTitle, parseAmount } from "src/utils/financialPlan";
 
@@ -142,4 +147,78 @@ test("the funding row is recognised in both languages the form saves", () => {
 
 test("parseAmount reads the German number format", () => {
   expect(["178.278.000,50", "2.000", "0,00", "", undefined].map(parseAmount)).toEqual([178278000.5, 2000, 0, 0, 0]);
+});
+
+describe("project list", () => {
+  const CLIMATE = { id: 1, title: "Klimaschutz" };
+  const CULTURE = { id: 2, title: "Kultur" };
+  const VILLAGE = { id: 10, title: "Musterdorf" };
+  const DISTRICT = { id: 3, title: "Musterkreis" };
+  const row = (overrides) => ({
+    status: "inProgress",
+    categories: [CLIMATE],
+    municipality: VILLAGE,
+    landkreis: null,
+    startYear: 2025,
+    completionYear: 2027,
+    ...overrides,
+  });
+  const PROJECTS = [
+    row({ id: 1 }),
+    row({ id: 2, status: "grantNotice", categories: [CLIMATE, CULTURE] }),
+    row({ id: 3, status: "completed", municipality: { id: 11, title: "Seeheim" }, startYear: 2024 }),
+    row({ id: 4, status: "stoppedOrPostponed", municipality: null, landkreis: DISTRICT }),
+    row({ id: 5, status: "rejectionNotice", categories: [], completionYear: null }),
+  ];
+  const ids = (projects) => projects.map(({ id }) => id);
+
+  test("without filters every project stays, in the given order", () => {
+    expect(ids(filterProjects(PROJECTS, {}))).toEqual([1, 2, 3, 4, 5]);
+    expect(ids(filterProjects(PROJECTS, { status: [], category: [] }))).toEqual([1, 2, 3, 4, 5]);
+  });
+
+  test("values of one filter widen, different filters narrow", () => {
+    expect(ids(filterProjects(PROJECTS, { status: ["inProgress", "completed"] }))).toEqual([1, 3]);
+    expect(ids(filterProjects(PROJECTS, { status: ["inProgress", "completed"], municipality: ["11"] }))).toEqual([3]);
+    expect(ids(filterProjects(PROJECTS, { category: ["2"] }))).toEqual([2]);
+    expect(ids(filterProjects(PROJECTS, { startYear: ["2024"], completionYear: ["2027"] }))).toEqual([3]);
+  });
+
+  test("the district level only matches projects without a municipality", () => {
+    expect(ids(filterProjects(PROJECTS, { municipality: ["districtLevel"] }))).toEqual([4]);
+    expect(ids(filterProjects(PROJECTS, { municipality: ["districtLevel", "11"] }))).toEqual([3, 4]);
+  });
+
+  test("a status drill-down lists exactly that status", () => {
+    expect(ids(drillDownProjects(PROJECTS, { status: "grantNotice" }))).toEqual([2]);
+  });
+
+  test("the two bars of a category give different lists", () => {
+    expect(ids(drillDownProjects(PROJECTS, { categoryId: 1, granted: false }))).toEqual([1, 2, 3, 4]);
+    expect(ids(drillDownProjects(PROJECTS, { categoryId: 1, granted: true }))).toEqual([2, 3]);
+  });
+
+  test("a bar respects the chart's other filters but not its category filter", () => {
+    const filters = { category: ["1", "2"], municipality: ["10"] };
+    expect(ids(drillDownProjects(PROJECTS, { categoryId: 1, granted: false, filters }))).toEqual([1, 2]);
+  });
+
+  test("the bar without a category lists projects without one", () => {
+    expect(ids(drillDownProjects(PROJECTS, { categoryId: null, granted: false }))).toEqual([5]);
+  });
+
+  test("a district project is shown with its Landkreis", () => {
+    expect(PROJECTS.slice(2, 4).map(regionOf)).toEqual(["Seeheim", "Musterkreis"]);
+  });
+});
+
+describe("presentation view", () => {
+  test("shows everything until something is hidden", () => {
+    expect(visibleBlocks(undefined)).toEqual(DASHBOARD_BLOCKS);
+    expect(visibleBlocks(null)).toEqual(DASHBOARD_BLOCKS);
+  });
+
+  test("leaves out hidden blocks and ignores unknown ones", () => {
+    expect(visibleBlocks(["projects", "gone"])).toEqual(["figures", "categories", "statuses", "years"]);
+  });
 });

@@ -15,8 +15,16 @@
           <span :style="{ width: bar.requestedPercent + '%', background: colors.requested }"></span>
           <span :style="{ width: bar.grantedPercent + '%', background: colors.granted }"></span>
         </td>
-        <td class="text-right amount" :class="{ 'amount--none': !bar.requestedFunding }">{{ format(bar.requestedFunding) }}</td>
-        <td class="text-right amount" :class="{ 'amount--none': !bar.grantedFunding }">{{ format(bar.grantedFunding) }}</td>
+        <td class="text-right amount" :class="{ 'amount--none': !bar.requestedFunding }">
+          <button v-if="clickable && bar.requestedFunding" type="button" class="amount-link"
+            @click="$emit('select', { bar, granted: false })">{{ format(bar.requestedFunding) }}</button>
+          <template v-else>{{ format(bar.requestedFunding) }}</template>
+        </td>
+        <td class="text-right amount" :class="{ 'amount--none': !bar.grantedFunding }">
+          <button v-if="clickable && bar.grantedFunding" type="button" class="amount-link"
+            @click="$emit('select', { bar, granted: true })">{{ format(bar.grantedFunding) }}</button>
+          <template v-else>{{ format(bar.grantedFunding) }}</template>
+        </td>
       </tr>
     </tbody>
   </q-markup-table>
@@ -29,6 +37,7 @@ export default {
   name: "CategoryTable",
   props: {
     bars: { type: Array, required: true },
+    clickable: { type: Boolean, default: false },
   },
   data() {
     return { colors: COLORS };
@@ -84,6 +93,20 @@ export default {
   .amount
     font-weight: 600
     white-space: nowrap
+
+  .amount-link
+    padding: 4px 0
+    border: 0
+    background: transparent
+    color: inherit
+    font: inherit
+    text-decoration: underline
+    text-decoration-color: #c3cdee
+    text-underline-offset: 3px
+    cursor: pointer
+
+    &:hover, &:focus-visible
+      text-decoration-color: currentColor
 
   .amount--none
     font-weight: 400

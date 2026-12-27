@@ -1420,7 +1420,20 @@
     "planned": "planned",
     "plannedHint": "Dotted: completion after {year}, planned amounts",
     "withoutYearHint": "Without a completion year, not in the chart: {count}",
-    "noCompletionYears": "No approved projects with a completion year yet."
+    "noCompletionYears": "No approved projects with a completion year yet.",
+    "projectList": "Project list",
+    "prioritized": "Prioritised",
+    "print": "Print as PDF",
+    "listLoadError": "The project list could not be loaded.",
+    "presentationView": "Presentation view",
+    "allHidden": "All sections are hidden. Use the presentation view to show them again.",
+    "blocks": {
+      "figures": "Key figures",
+      "categories": "Funding by category",
+      "statuses": "Projects by status",
+      "years": "Projects by completion year",
+      "projects": "Project list"
+    }
   },
   "ProjectDashboard": {
     "activeProjects": "Active Projects",

@@ -1,5 +1,17 @@
 # Änderungsprotokoll / Changelog
 
+## 6.38.0 — 2026-12-27
+
+### de
+- Neu: Das Region-Dashboard enthält eine Projektliste mit Speicherdatum, Status, beantragten und bewilligten Fördermitteln. Priorisierte Projekte stehen oben. Die Liste lässt sich nach Status und Kategorie filtern, für Landkreis-Rollen und Administrator*innen auch nach Verwaltung.
+- Neu: Ein Klick auf einen Status oder auf einen Balken im Region-Dashboard zeigt die Projekte dahinter. Diese Liste können Sie als PDF drucken.
+- Neu: Koordinator*innen und Administrator*innen blenden im Region-Dashboard einzelne Bereiche für eine Präsentation aus. Die Auswahl bleibt für Ihr Konto gespeichert.
+
+### en
+- New: the region dashboard has a project list with storage date, status, requested and granted funding. Prioritised projects come first. The list can be filtered by status and category, and by administration for district roles and administrators.
+- New: clicking a status or a bar in the region dashboard shows the projects behind it. You can print this list as a PDF.
+- New: coordinators and administrators can hide individual sections of the region dashboard for a presentation. The choice is saved for your account.
+
 ## 6.37.0 — 2026-12-23
 
 ### de

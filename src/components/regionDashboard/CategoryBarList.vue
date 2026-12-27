@@ -3,16 +3,18 @@
     <li v-for="bar in bars" :key="String(bar.id)" class="bar-row">
       <span class="bar-name">{{ bar.id === null ? $t("regionDashboard.noCategory") : bar.title }}</span>
       <span class="bar-pair">
-        <span class="bar-line">
+        <component :is="canOpen(bar, false) ? 'button' : 'span'" class="bar-line" :type="canOpen(bar, false) && 'button'"
+          @click="open(bar, false)">
           <span class="sr-only">{{ $t("regionDashboard.requested") }}</span>
           <i :style="barStyle(bar.requestedPercent, colors.requested)"></i>
           <b>{{ format(bar.requestedFunding) }}</b>
-        </span>
-        <span class="bar-line">
+        </component>
+        <component :is="canOpen(bar, true) ? 'button' : 'span'" class="bar-line" :type="canOpen(bar, true) && 'button'"
+          @click="open(bar, true)">
           <span class="sr-only">{{ $t("regionDashboard.granted") }}</span>
           <i :style="barStyle(bar.grantedPercent, colors.granted)"></i>
           <b>{{ format(bar.grantedFunding) }}</b>
-        </span>
+        </component>
       </span>
     </li>
   </ul>
@@ -25,11 +27,18 @@ export default {
   name: "CategoryBarList",
   props: {
     bars: { type: Array, required: true },
+    clickable: { type: Boolean, default: false },
   },
   data() {
     return { colors: COLORS };
   },
   methods: {
+    canOpen(bar, granted) {
+      return this.clickable && (granted ? bar.grantedFunding > 0 : bar.projects > 0);
+    },
+    open(bar, granted) {
+      if (this.canOpen(bar, granted)) this.$emit("select", { bar, granted });
+    },
     format(value) {
       return formatAmount(value, this.$i18n.locale);
     },
@@ -87,6 +96,19 @@ export default {
   b
     font-size: 13.5px
     white-space: nowrap
+
+button.bar-line
+  width: 100%
+  padding: 0
+  border: 0
+  border-radius: 0 7px 7px 0
+  background: transparent
+  color: inherit
+  text-align: left
+  cursor: pointer
+
+  &:hover, &:focus-visible
+    background: #eef1fa
 
 @media (max-width: 600px)
   .bar-row

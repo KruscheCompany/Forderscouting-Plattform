@@ -9,7 +9,7 @@
           <circle v-for="segment in segments" :key="segment.status" cx="100" cy="100" r="82" fill="none"
             :class="`text-${getStatusColor(segment.status)}`" stroke="currentColor" stroke-width="34" pathLength="100"
             :stroke-dasharray="`${dashLength(segment)} 100`" :stroke-dashoffset="-segment.start"
-            transform="rotate(-90 100 100)" />
+            transform="rotate(-90 100 100)" :style="clickable && { cursor: 'pointer' }" @click="select(segment.status)" />
           <circle v-for="radius in [65, 99]" :key="radius" cx="100" cy="100" :r="radius" fill="none"
             stroke="rgba(27, 42, 120, .2)" />
         </svg>
@@ -24,7 +24,13 @@
             <th colspan="3" scope="rowgroup">{{ $t(`regionDashboard.${group.key}`) }}</th>
           </tr>
           <tr v-for="item in group.items" :key="item.status">
-            <td><i :class="`bg-${getStatusColor(item.status)}`"></i>{{ getStatusText(item.status) }}</td>
+            <td>
+              <i :class="`bg-${getStatusColor(item.status)}`"></i>
+              <button v-if="clickable && item.count" type="button" class="status-link" @click="select(item.status)">
+                {{ getStatusText(item.status) }}
+              </button>
+              <template v-else>{{ getStatusText(item.status) }}</template>
+            </td>
             <td class="count">{{ item.count }}</td>
             <td class="share">{{ percent(item.percent) }}</td>
           </tr>
@@ -45,6 +51,7 @@ export default {
   mixins: [projectStatusLabels],
   props: {
     statuses: { type: Array, required: true },
+    clickable: { type: Boolean, default: false },
   },
   computed: {
     total() {
@@ -64,6 +71,9 @@ export default {
     },
   },
   methods: {
+    select(status) {
+      if (this.clickable) this.$emit("select", { status, title: this.getStatusText(status) });
+    },
     percent(value) {
       return formatShare(value, this.$i18n.locale);
     },
@@ -129,6 +139,21 @@ export default {
     border-radius: 4px
     box-shadow: inset 0 0 0 1px rgba(27, 42, 120, .2)
     vertical-align: -1px
+
+  .status-link
+    padding: 0
+    border: 0
+    background: transparent
+    color: inherit
+    font: inherit
+    text-align: left
+    text-decoration: underline
+    text-decoration-color: #c3cdee
+    text-underline-offset: 3px
+    cursor: pointer
+
+    &:hover, &:focus-visible
+      text-decoration-color: currentColor
 
   .count, .share
     text-align: right

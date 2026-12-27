@@ -7,12 +7,32 @@
       <p>{{ $t("regionDashboard.loadError") }}</p>
       <q-btn no-caps unelevated color="primary" class="radius-6" :label="$t('regionDashboard.retry')" @click="fetchOverview" />
     </div>
-    <div v-else class="grid">
-      <KeyFigures class="grid-figures" :banners="overview.banners" :region-name="regionName" />
-      <CategoryBars class="grid-bars" :filter-options="overview.filterOptions" />
-      <StatusRing class="grid-half" :statuses="overview.statuses" />
-      <CompletionYears class="grid-half" :data="overview.completionYears" />
-    </div>
+    <template v-else>
+      <div v-if="canPresent" class="toolbar">
+        <PresentationMenu :visible="visible" @hide="hideBlocks" />
+      </div>
+      <p v-if="!visible.length" class="state">{{ $t("regionDashboard.allHidden") }}</p>
+      <div class="grid">
+        <KeyFigures v-if="shows('figures')" :class="{ 'grid-figures': shows('categories') }" :banners="overview.banners"
+          :region-name="regionName" />
+        <CategoryBars v-if="shows('categories')" :class="{ 'grid-bars': shows('figures') }"
+          :filter-options="overview.filterOptions" :clickable="Boolean(projects)" @select="openDrillDown" />
+        <StatusRing v-if="shows('statuses')" :class="{ 'grid-half': shows('years') }" :statuses="overview.statuses"
+          :clickable="Boolean(projects)" @select="openDrillDown" />
+        <CompletionYears v-if="shows('years')" :class="{ 'grid-half': shows('statuses') }"
+          :data="overview.completionYears" />
+        <template v-if="!isGuest && shows('projects')">
+          <ProjectList v-if="projects" :projects="projects" :filter-options="overview.filterOptions" />
+          <div v-else-if="projectsFailed" class="state">
+            <p>{{ $t("regionDashboard.listLoadError") }}</p>
+            <q-btn no-caps unelevated color="primary" class="radius-6" :label="$t('regionDashboard.retry')"
+              @click="fetchProjects" />
+          </div>
+        </template>
+      </div>
+      <ProjectsDialog v-if="!isGuest" v-model="dialogOpen" :title="drillDown.title" :subtitles="drillDown.subtitles"
+        :projects="drillDownList" />
+    </template>
   </q-page>
 </template>
 
@@ -21,26 +41,74 @@ import KeyFigures from "components/regionDashboard/KeyFigures.vue";
 import CategoryBars from "components/regionDashboard/CategoryBars.vue";
 import StatusRing from "components/regionDashboard/StatusRing.vue";
 import CompletionYears from "components/regionDashboard/CompletionYears.vue";
+import PresentationMenu from "components/regionDashboard/PresentationMenu.vue";
+import ProjectList from "components/regionDashboard/ProjectList.vue";
+import ProjectsDialog from "components/regionDashboard/ProjectsDialog.vue";
+import { DASHBOARD_BLOCKS, drillDownProjects, visibleBlocks } from "src/utils/regionDashboard";
 
 export default {
   name: "RegionDashboard",
-  components: { KeyFigures, CategoryBars, StatusRing, CompletionYears },
+  components: {
+    KeyFigures,
+    CategoryBars,
+    StatusRing,
+    CompletionYears,
+    PresentationMenu,
+    ProjectList,
+    ProjectsDialog,
+  },
   data() {
     return {
       overview: null,
       loading: false,
+      projects: null,
+      projectsFailed: false,
+      dialogOpen: false,
+      drillDown: {},
     };
   },
   computed: {
+    isGuest() {
+      return this.$store.getters["userCenter/isGuest"];
+    },
+    canPresent() {
+      return ["isAdmin", "isLeader", "isDistrictLeader"].some((role) => this.$store.getters[`userCenter/${role}`]);
+    },
+    visible() {
+      if (!this.canPresent) return DASHBOARD_BLOCKS;
+      return visibleBlocks(this.$store.state.userCenter.user?.userDetails?.hiddenDashboardBlocks);
+    },
+    drillDownList() {
+      return this.projects && this.drillDown.title ? drillDownProjects(this.projects, this.drillDown) : [];
+    },
     regionName() {
       if (this.$store.getters["userCenter/isAdmin"]) return this.$t("regionDashboard.allRegions");
       const detail = this.$store.state.userCenter.user?.userDetails;
-      if (this.$store.getters["userCenter/isGuest"]) return detail?.assignedLocation?.title || "";
+      if (this.isGuest) return detail?.assignedLocation?.title || "";
       const region = this.$store.getters["userCenter/isDistrictRole"] ? detail?.landkreis : detail?.municipality;
       return region?.title || "";
     },
   },
   methods: {
+    shows(block) {
+      return this.visible.includes(block);
+    },
+    hideBlocks(blocks) {
+      this.$store.dispatch("userCenter/setHiddenDashboardBlocks", blocks);
+    },
+    openDrillDown(selection) {
+      this.drillDown = selection;
+      this.dialogOpen = true;
+    },
+    async fetchProjects() {
+      this.projectsFailed = false;
+      try {
+        const { data } = await this.$api.get("/api/project/region-dashboard/projects");
+        this.projects = data;
+      } catch (error) {
+        this.projectsFailed = true;
+      }
+    },
     async fetchOverview() {
       this.loading = true;
       try {
@@ -55,6 +123,7 @@ export default {
   },
   created() {
     this.fetchOverview();
+    if (!this.isGuest) this.fetchProjects();
   },
 };
 </script>
@@ -63,6 +132,11 @@ export default {
 .state
   padding: 80px 0
   text-align: center
+
+.toolbar
+  display: flex
+  justify-content: flex-end
+  margin-bottom: 12px
 
 .grid
   display: grid
