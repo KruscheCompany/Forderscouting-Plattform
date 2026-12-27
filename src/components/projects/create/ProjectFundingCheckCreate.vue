@@ -214,6 +214,7 @@
 </template>
 
 <script>
+import { preferencesOf } from 'src/utils/preferences';
 import { mapGetters } from 'vuex';
 import draggable from 'vuedraggable';
 import StartingConditionWarningDialog from 'src/components/dialogs/StartingConditionWarningDialog.vue';
@@ -266,9 +267,6 @@ export default {
       suggestionIndex: 0, // Position of the suggestion currently shown for review in pendingSuggestions
       suggestionUndo: null, // { type: 'accepted'|'ignored', text, undoable, insertedAt } - drives the inline undo bar
       showIgnoreDialog: false,
-      // localStorage write is a no-op without preference-cookie consent (see boot/localStorage-guard.js),
-      // so the hint simply reappears each visit for those users instead of tracking dismissal any other way
-      dragHintDismissed: localStorage.getItem('fundingCardDragHintSeen') === 'true',
       resetSteps: [
         { name: 'project', title: 'Project Description', icon: 'description', done: true },
         { name: 'fundingCheck', title: 'Funding Check', icon: 'monetization_on', done: true },
@@ -358,7 +356,7 @@ export default {
       return this.visibleCount < this.orderedMatches.length;
     },
     showDragHint() {
-      return !this.dragHintDismissed && this.visibleOrderedMatches.length > 1;
+      return !preferencesOf(this.userDetails).dragHintSeen && this.visibleOrderedMatches.length > 1;
     },
     // Computed property to get the originally selected funding indices
     originalSelectedFundingIndices() {
@@ -874,8 +872,7 @@ export default {
     },
 
     dismissDragHint() {
-      this.dragHintDismissed = true;
-      localStorage.setItem('fundingCardDragHintSeen', 'true');
+      this.$store.dispatch('userCenter/savePreferences', { dragHintSeen: true });
     },
 
     showMoreMatches() {

@@ -163,12 +163,14 @@
 </template>
 
 <script>
+import savedRowsPerPage from "src/mixins/savedRowsPerPage";
 import TransferDialog from "components/user/settings/TransferDialog.vue";
 import deleteDataDialog from "components/user/settings/deleteDataDialog.vue";
 import InviteUser from "components/user/management/InviteUser.vue";
 import Detail from "components/user/management/Detail.vue";
 import { dateFormatter } from "src/boot/dateFormatter";
 export default {
+  mixins: [savedRowsPerPage("roles")],
   name: "Roles",
   components: {
     InviteUser,
@@ -269,23 +271,6 @@ export default {
   },
   mounted() {
     this.getData();
-    if (localStorage.getItem("pagination")) {
-      const savedPagination = JSON.parse(localStorage.getItem("pagination"));
-
-      this.$refs.table.setPagination({
-          page: savedPagination.rolesPage || 1,
-          rowsPerPage: savedPagination.rolesRowsPerPage || 10,
-        });
-    }
-  },
-  beforeDestroy() {
-    const pagination = JSON.parse(localStorage.getItem("pagination"));
-    const localPagination = {
-      rolesPage: this.$refs.table.computedPagination.page,
-      rolesRowsPerPage: this.$refs.table.computedPagination.rowsPerPage,
-    };
-    const filters = { ...pagination, ...localPagination };
-    localStorage.setItem("pagination", JSON.stringify(filters));
   },
 };
 </script>

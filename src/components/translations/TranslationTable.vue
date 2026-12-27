@@ -35,7 +35,10 @@
 </template>
 
 <script>
+import savedRowsPerPage from "src/mixins/savedRowsPerPage";
+import { preferencesOf } from "src/utils/preferences";
 export default {
+  mixins: [savedRowsPerPage("translations")],
   name: "TranslationTable",
   data() {
     return {
@@ -92,6 +95,9 @@ export default {
   },
 
   methods: {
+    savedSearch() {
+      return preferencesOf(this.$store.state.userCenter.user?.userDetails).translationSearch;
+    },
     updateTranslation(key, locale, value) {
       this.$emit('update-translation', { key, locale, value });
     },
@@ -118,25 +124,13 @@ export default {
   },
 
   mounted() {
-    if (localStorage.getItem("pagination")) {
-      const savedPagination = JSON.parse(localStorage.getItem("pagination"));
-
-      this.$refs.table.setPagination({
-        page: savedPagination.translationsPage || 1,
-        rowsPerPage: savedPagination.translationsRowsPerPage || 15,
-      });
-      this.$emit('update-filter', savedPagination.translationsSearchTerm || '');
-    }
+    this.$emit("update-filter", this.savedSearch());
   },
   beforeDestroy() {
-    const pagination = JSON.parse(localStorage.getItem("pagination"));
-    const localPagination = {
-      translationsPage: this.$refs.table.computedPagination.page,
-      translationsRowsPerPage: this.$refs.table.computedPagination.rowsPerPage,
-      translationsSearchTerm: this.filter,
-    };
-    const filters = { ...pagination, ...localPagination };
-    localStorage.setItem("pagination", JSON.stringify(filters));
+    const translationSearch = this.filter || "";
+    if (translationSearch !== this.savedSearch()) {
+      this.$store.dispatch("userCenter/savePreferences", { translationSearch });
+    }
   },
 };
 </script>

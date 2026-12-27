@@ -166,12 +166,14 @@
 </template>
 
 <script>
+import savedRowsPerPage from "src/mixins/savedRowsPerPage";
 import { dateFormatter } from "src/boot/dateFormatter";
 import DeleteDialog from "components/data/DeleteDialog.vue";
 import RequestAccessDialog from "components/data/RequestAccessDialog.vue";
 import ProjectStatusBadge from "components/projectDashboard/ProjectStatusBadge.vue";
 
 export default {
+  mixins: [savedRowsPerPage("watchList")],
   name: "watchlists",
   components: {
     DeleteDialog,
@@ -606,23 +608,6 @@ export default {
   },
   mounted() {
     this.getData();
-    if (localStorage.getItem("pagination")) {
-      const savedPagination = JSON.parse(localStorage.getItem("pagination"));
-
-      this.$refs.table.setPagination({
-        page: savedPagination.watchListPage || 1,
-        rowsPerPage: savedPagination.watchListRowsPerPage || 10,
-      });
-    }
-  },
-  beforeDestroy() {
-    const pagination = JSON.parse(localStorage.getItem("pagination"));
-    const localPagination = {
-      watchListPage: this.$refs.table.computedPagination.page,
-      watchListRowsPerPage: this.$refs.table.computedPagination.rowsPerPage,
-    };
-    const filters = { ...pagination, ...localPagination };
-    localStorage.setItem("pagination", JSON.stringify(filters));
   },
 };
 </script>

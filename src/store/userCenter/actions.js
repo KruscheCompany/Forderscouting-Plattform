@@ -21,6 +21,7 @@ export async function login(context, payload) {
       context.commit("changeLoadingMessages", "Getting user details");
       await context.dispatch("getUserDetails");
       await context.dispatch("getUserInfo");
+      await context.dispatch("adoptBrowserPreferences");
       context.commit("changeLoadingMessages", "Getting Categories");
       await context.dispatch("category/getCategories", null, { root: true });
       context.commit("changeLoadingMessages", "Getting Tags");
@@ -258,14 +259,13 @@ export async function adoptBrowserPreferences(context) {
   if (preferences() === undefined) await context.dispatch("getUserDetails");
   if (preferences() === undefined) return;
 
-  if (!preferences()) {
-    const found = browserPreferences(localStorage);
-    if (Object.keys(found).length) {
-      await context.dispatch("savePreferences", found);
-      if (!preferences()) return;
-    }
+  const userId = context.state.user.user?.id;
+  const found = Object.entries(browserPreferences(localStorage, userId)).filter(([key]) => !(key in (preferences() || {})));
+  if (found.length) {
+    await context.dispatch("savePreferences", Object.fromEntries(found));
+    if (!found.every(([key]) => key in (preferences() || {}))) return;
   }
-  forgetBrowserPreferences(localStorage);
+  forgetBrowserPreferences(localStorage, userId);
 }
 
 export async function updateUser(context, payload) {

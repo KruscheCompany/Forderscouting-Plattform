@@ -18,17 +18,16 @@
 </template>
 
 <script>
+import { preferencesOf } from "src/utils/preferences";
 import RibbonBar from "./RibbonBar.vue";
-
-const DISMISSED_KEY = "dismissedSystemRibbonId";
 
 export default {
   name: "SystemRibbon",
   components: { RibbonBar },
-  data() {
-    return { dismissedId: localStorage.getItem(DISMISSED_KEY) };
-  },
   computed: {
+    dismissedId() {
+      return preferencesOf(this.$store.state.userCenter.user?.userDetails).dismissedRibbonId;
+    },
     ribbon() {
       return this.$store.getters["notifications/activeRibbon"];
     },
@@ -48,8 +47,7 @@ export default {
   },
   methods: {
     dismiss() {
-      localStorage.setItem(DISMISSED_KEY, String(this.ribbon.id));
-      this.dismissedId = String(this.ribbon.id);
+      this.$store.dispatch("userCenter/savePreferences", { dismissedRibbonId: String(this.ribbon.id) });
     }
   },
   mounted() {

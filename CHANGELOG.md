@@ -1,5 +1,15 @@
 # Änderungsprotokoll / Changelog
 
+## 6.41.0 — 2026-12-27
+
+### de
+- Neu: Die Filter im Projekt-Dashboard, die Anzahl der Einträge in Tabellen und ausgeblendete Hinweise werden in Ihrem Konto gespeichert und gelten auf jedem Gerät.
+- Geändert: Tabellen beginnen immer auf der ersten Seite.
+
+### en
+- New: the filters in the project dashboard, the number of entries in tables and dismissed hints are saved in your account and apply on every device.
+- Changed: tables always start on the first page.
+
 ## 6.40.0 — 2026-12-27
 
 ### de
