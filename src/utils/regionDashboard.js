@@ -154,6 +154,21 @@ export function filterProjects(projects, filters) {
   );
 }
 
+// `saved` comes from the user's preferences and may be missing or broken.
+export const restoreFilters = (saved, keys) =>
+  Object.fromEntries(keys.map((key) => [key, Array.isArray(saved?.[key]) ? saved[key] : []]));
+
+// Without the values that `filters` no longer offers, such as a deleted category.
+export const offeredFilters = (values, filters) =>
+  Object.fromEntries(
+    Object.entries(values).map(([key, selected]) => {
+      const options = filters.find((filter) => filter.key === key)?.options || [];
+      return [key, selected.filter((value) => options.some((option) => option.value === value))];
+    })
+  );
+
+export const countSelected = (filters) => Object.values(filters).flat().length;
+
 const APPROVED_STATUSES = STATUS_GROUPS.find(({ key }) => key === "approved").statuses;
 
 // The projects behind a clicked status ({ status }) or category bar ({ categoryId, granted, filters }).

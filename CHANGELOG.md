@@ -1,5 +1,21 @@
 # Änderungsprotokoll / Changelog
 
+## 6.42.0 — 2026-12-27
+
+### de
+- Neu: Die Filter im Region-Dashboard werden in Ihrem Konto gespeichert und gelten auf jedem Gerät.
+- Neu: Im Projekt-Dashboard und im Region-Dashboard zeigt eine Zahl an der Schaltfläche „Filter“, wie viele Filter aktiv sind. Mit „Filter zurücksetzen“ entfernen Sie alle auf einmal.
+- Geändert: Filter und Projekttabelle im Region-Dashboard sehen aus wie im Projekt-Dashboard.
+- Behoben: Im Diagramm „Fördermittel nach Kategorie“ stehen wenige Balken nicht mehr weit auseinander.
+- Behoben: Beim Öffnen und Schließen der Filter im Projekt-Dashboard erscheint kein weißer Rand mehr.
+
+### en
+- New: the filters in the Region-Dashboard are saved in your account and apply on every device.
+- New: in the project dashboard and the Region-Dashboard, a number on the "Filter" button shows how many filters are active. "Reset filters" removes them all at once.
+- Changed: the filters and the project table in the Region-Dashboard look the same as in the project dashboard.
+- Fixed: in the chart "Funding by category", a small number of bars is no longer spread far apart.
+- Fixed: no white border appears any more when opening and closing the filters in the project dashboard.
+
 ## 6.41.0 — 2026-12-27
 
 ### de

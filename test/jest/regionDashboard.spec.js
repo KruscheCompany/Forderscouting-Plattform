@@ -222,3 +222,22 @@ describe("presentation view", () => {
     expect(visibleBlocks(["projects", "gone"])).toEqual(["figures", "categories", "statuses", "years", "map"]);
   });
 });
+
+describe("saved filters", () => {
+  const { countSelected, offeredFilters, restoreFilters } = require("src/utils/regionDashboard");
+
+  test("missing or broken saved filters become empty lists, unknown keys are dropped", () => {
+    expect(restoreFilters(null, ["status", "category"])).toEqual({ status: [], category: [] });
+    expect(restoreFilters({ status: ["completed"], category: "3", old: ["x"] }, ["status", "category"])).toEqual({
+      status: ["completed"],
+      category: [],
+    });
+  });
+
+  test("values and filters that are no longer offered are dropped", () => {
+    const filters = [{ key: "category", options: [{ value: "1" }, { value: "2" }] }];
+    const values = { category: ["1", "9"], municipality: ["4"] };
+    expect(offeredFilters(values, filters)).toEqual({ category: ["1"], municipality: [] });
+    expect(countSelected(values)).toBe(3);
+  });
+});

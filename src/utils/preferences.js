@@ -8,6 +8,7 @@ const PREFERENCES = {
   confirmLogout: { fallback: true, isValid: isBoolean },
   dataOverview: { fallback: null, isValid: isObject },
   projectDashboard: { fallback: null, isValid: isObject },
+  regionDashboard: { fallback: null, isValid: isObject },
   rowsPerPage: { fallback: {}, isValid: isObject },
   translationSearch: { fallback: "", isValid: isString },
   dismissedRibbonId: { fallback: null, isValid: isString },

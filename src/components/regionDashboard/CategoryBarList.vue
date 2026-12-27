@@ -59,8 +59,7 @@ export default {
   list-style: none
   display: flex
   flex-direction: column
-  justify-content: space-between
-  gap: 8px
+  gap: 16px
 
 .bar-row
   display: grid
