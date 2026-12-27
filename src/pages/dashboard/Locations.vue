@@ -135,10 +135,12 @@
 </template>
 
 <script>
+import savedRowsPerPage from "src/mixins/savedRowsPerPage";
 import CreateDialog from "components/Location/CreateDialog.vue";
 import DeleteDialog from "components/Location/DeleteDialog.vue";
 import { hasPosition } from "src/utils/projectMap";
 export default {
+  mixins: [savedRowsPerPage("locationEntries")],
   name: "Locations",
   components: {
     CreateDialog,
@@ -223,23 +225,6 @@ export default {
   },
   mounted() {
     this.getData();
-    if (localStorage.getItem("pagination")) {
-      const savedPagination = JSON.parse(localStorage.getItem("pagination"));
-
-      this.$refs.table.setPagination({
-        page: savedPagination.locationEntriesPage || 1,
-        rowsPerPage: savedPagination.locationEntriesRowsPerPage || 10,
-      });
-    }
-  },
-  beforeDestroy() {
-    const pagination = JSON.parse(localStorage.getItem("pagination"));
-    const localPagination = {
-      locationEntriesPage: this.$refs.table.computedPagination.page,
-      locationEntriesRowsPerPage: this.$refs.table.computedPagination.rowsPerPage,
-    };
-    const filters = { ...pagination, ...localPagination };
-    localStorage.setItem("pagination", JSON.stringify(filters));
   },
 };
 </script>

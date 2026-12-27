@@ -211,12 +211,14 @@
 </template>
 
 <script>
+import savedRowsPerPage from "src/mixins/savedRowsPerPage";
 import DeleteDialog from "components/data/DeleteDialog.vue";
 import RequestAccessDialog from "components/data/RequestAccessDialog.vue";
 import { dateFormatter } from "src/boot/dateFormatter";
 import FundingSourceLogos from "components/funding/FundingSourceLogos.vue";
 
 export default {
+  mixins: [savedRowsPerPage("fundingInfo")],
   name: "fundingInfo",
   data() {
     return {
@@ -426,23 +428,6 @@ export default {
     // Always refresh: the list is persisted in sessionStorage and would
     // otherwise miss sources or logos changed since the tab was opened.
     this.$store.dispatch("fundingSource/getFundingSources");
-    if (localStorage.getItem("pagination")) {
-      const savedPagination = JSON.parse(localStorage.getItem("pagination"));
-
-      this.$refs.table.setPagination({
-        page: savedPagination.fundingInfoPage || 1,
-        rowsPerPage: savedPagination.fundingInfoRowsPerPage || 10,
-      });
-    }
-  },
-  beforeDestroy() {
-    const pagination = JSON.parse(localStorage.getItem("pagination"));
-    const localPagination = {
-      fundingInfoPage: this.$refs.table.computedPagination.page,
-      fundingInfoRowsPerPage: this.$refs.table.computedPagination.rowsPerPage,
-    };
-    const filters = { ...pagination, ...localPagination };
-    localStorage.setItem("pagination", JSON.stringify(filters));
   },
 };
 </script>

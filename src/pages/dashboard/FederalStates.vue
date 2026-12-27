@@ -75,9 +75,11 @@
 </template>
 
 <script>
+import savedRowsPerPage from "src/mixins/savedRowsPerPage";
 import CreateDialog from "components/FederalStates/CreateDialog.vue";
 import DeleteDialog from "components/FederalStates/DeleteDialog.vue";
 export default {
+  mixins: [savedRowsPerPage("federalStates")],
   name: "FederalStates",
   components: {
     CreateDialog,
@@ -151,23 +153,6 @@ export default {
   },
   mounted() {
     this.getData();
-    if (localStorage.getItem("pagination")) {
-      const savedPagination = JSON.parse(localStorage.getItem("pagination"));
-
-      this.$refs.table.setPagination({
-        page: savedPagination.federalStatesPage || 1,
-        rowsPerPage: savedPagination.federalStatesRowsPerPage || 10,
-      });
-    }
-  },
-  beforeDestroy() {
-    const pagination = JSON.parse(localStorage.getItem("pagination"));
-    const localPagination = {
-      federalStatesPage: this.$refs.table.computedPagination.page,
-      federalStatesRowsPerPage: this.$refs.table.computedPagination.rowsPerPage,
-    };
-    const filters = { ...pagination, ...localPagination };
-    localStorage.setItem("pagination", JSON.stringify(filters));
   },
 };
 </script>

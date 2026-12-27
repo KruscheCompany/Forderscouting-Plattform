@@ -202,11 +202,13 @@
 </template>
 
 <script>
+import savedRowsPerPage from "src/mixins/savedRowsPerPage";
 import { dateFormatter } from "src/boot/dateFormatter";
 import DeleteDialog from "components/data/DeleteDialog.vue";
 import RequestAccessDialog from "components/data/RequestAccessDialog.vue";
 import ProjectStatusBadge from "components/projectDashboard/ProjectStatusBadge.vue";
 export default {
+  mixins: [savedRowsPerPage("dataOverview")],
   name: "dataOverview",
   components: {
     DeleteDialog,
@@ -688,37 +690,6 @@ export default {
   mounted() {
     console.log("this.$router.currentRoute", this.$router.currentRoute);
     this.getData(this.tab);
-
-    // Apply saved pagination settings with proper error handling
-    this.$nextTick(() => {
-      if (localStorage.getItem("pagination") && this.$refs.table) {
-        try {
-          const savedPagination = JSON.parse(localStorage.getItem("pagination") || "{}");
-          this.$refs.table.setPagination({
-            page: savedPagination.dataOverviewPage || 1,
-            rowsPerPage: savedPagination.dataOverviewRowsPerPage || 10,
-          });
-        } catch (error) {
-          console.error("Error applying saved pagination:", error);
-        }
-      }
-    });
-  },
-  beforeDestroy() {
-    // Save pagination settings with proper error handling
-    if (this.$refs.table) {
-      try {
-        const pagination = JSON.parse(localStorage.getItem("pagination") || "{}");
-        const localPagination = {
-          dataOverviewPage: this.$refs.table.computedPagination.page,
-          dataOverviewRowsPerPage: this.$refs.table.computedPagination.rowsPerPage,
-        };
-        const filters = { ...pagination, ...localPagination };
-        localStorage.setItem("pagination", JSON.stringify(filters));
-      } catch (error) {
-        console.error("Error saving pagination:", error);
-      }
-    }
   },
 };
 </script>
