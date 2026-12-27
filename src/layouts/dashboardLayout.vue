@@ -158,7 +158,8 @@ import {
   disable as disableDarkMode,
   isEnabled as isDarkReaderEnabled,
 } from "darkreader";
-import Cookies from "js-cookie";
+import { errorMessage } from "src/utils/errorMessage";
+import { preferencesOf } from "src/utils/preferences";
 export default {
   name: "MainLayout",
   components: {
@@ -173,7 +174,6 @@ export default {
       logoutDialog: false,
       miniState: false,
       leftDrawerOpen: this.$q.screen.gt.sm,
-      themeIcon: "mdi-white-balance-sunny",
       isEnabled: false,
       isOpenDialog: false,
       changelogEntries: getChangelogEntries(),
@@ -194,61 +194,42 @@ export default {
         e.stopPropagation();
       }
     },
-    async switchLang() {
-      if (this.$i18n.locale === "en-us") {
-        if (this.cookiePrefrence) localStorage.setItem("lang", "de");
-        const messages = await fetchAllTranslations("de");
-        this.$i18n.setLocaleMessage("de", messages);
-        this.$i18n.locale = "de";
-      } else {
-        if (this.cookiePrefrence) localStorage.setItem("lang", "en");
-        const messages = await fetchAllTranslations("en");
-        this.$i18n.setLocaleMessage("en-us", messages);
-        this.$i18n.locale = "en-us";
-      }
+    switchLang() {
+      this.savePreferences({ language: this.preferences.language === "en" ? "de" : "en" });
     },
     toggleDarkMode() {
-      if (isDarkReaderEnabled()) {
-        if (this.cookiePrefrence) localStorage.setItem("darkmode", false);
-        disableDarkMode();
-        this.themeIcon = "mdi-white-balance-sunny";
-      } else {
-        if (this.cookiePrefrence) localStorage.setItem("darkmode", true);
-        enableDarkMode({
-          brightness: 100,
-          contrast: 90,
-          sepia: 10,
-        });
-        this.themeIcon = "mdi-weather-night";
-      }
+      this.savePreferences({ darkMode: !this.preferences.darkMode });
+    },
+    savePreferences(changes) {
+      this.$store.dispatch("userCenter/savePreferences", changes);
     },
     logout() {
-      console.log(localStorage.getItem("showLogoutDialog"));
-      localStorage.getItem("showLogoutDialog") == "false"
-        ? this.$store.dispatch("userCenter/logout")
-        : (this.logoutDialog = true);
+      if (this.preferences.confirmLogout) this.logoutDialog = true;
+      else this.$store.dispatch("userCenter/logout");
     },
-    checkLanguage() {
-      if (!!localStorage.getItem("lang")) {
-        if (localStorage.getItem("lang") === "de") {
-          if (this.cookiePrefrence) localStorage.setItem("lang", "de");
-          this.$i18n.locale = "de";
-        } else {
-          if (this.cookiePrefrence) localStorage.setItem("lang", "en");
-          this.$i18n.locale = "en-us";
+    async applyLanguage() {
+      const { language } = this.preferences;
+      const locale = language === "en" ? "en-us" : "de";
+      if (!this.$i18n.messages[locale]) {
+        try {
+          this.$i18n.setLocaleMessage(locale, await fetchAllTranslations(language));
+        } catch (error) {
+          this.$store.dispatch("notifications/pushToast", { kind: "negative", title: this.$t(errorMessage(error)) });
+          return;
         }
-      } else {
-        if (this.cookiePrefrence) localStorage.setItem("lang", "de");
-        this.$i18n.locale = "de";
       }
+      // Switched again while the texts were loading.
+      if (this.preferences.language === language) this.$i18n.locale = locale;
     },
-    checkDarkMode() {
-      if (!!localStorage.getItem("darkmode")) {
-        if (localStorage.getItem("darkmode") == "true") this.toggleDarkMode();
-      } else {
-        if (this.cookiePrefrence) localStorage.setItem("darkmode", false);
-      }
+    applyDarkMode() {
+      if (this.preferences.darkMode === isDarkReaderEnabled()) return;
+      if (this.preferences.darkMode) enableDarkMode({ brightness: 100, contrast: 90, sepia: 10 });
+      else disableDarkMode();
     },
+  },
+  watch: {
+    "preferences.language": "applyLanguage",
+    "preferences.darkMode": "applyDarkMode",
   },
   computed: {
     visibleChangelogEntries() {
@@ -263,10 +244,11 @@ export default {
         this.$store.state.userCenter.user.user.username
       );
     },
-    cookiePrefrence() {
-      if (!Cookies.get("consent")) return false;
-      const cookie = JSON.parse(Cookies.get("consent"));
-      return !!cookie.prefrences;
+    preferences() {
+      return preferencesOf(this.$store.state.userCenter.user?.userDetails);
+    },
+    themeIcon() {
+      return this.preferences.darkMode ? "mdi-weather-night" : "mdi-white-balance-sunny";
     },
     isGuest() {
       return this.$store.getters["userCenter/isGuest"];
@@ -280,8 +262,9 @@ export default {
     console.log("prod? ", process.env.PROD);
     console.log("router ", this.$router);
     console.log("router", this.$router.currentRoute);
-    this.checkLanguage();
-    this.checkDarkMode();
+    this.applyLanguage();
+    this.applyDarkMode();
+    this.$store.dispatch("userCenter/adoptBrowserPreferences");
     this.$store.dispatch("notifications/fetchNotificationsCount");
   },
 };

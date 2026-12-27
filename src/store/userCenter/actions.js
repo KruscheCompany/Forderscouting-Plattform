@@ -1,6 +1,7 @@
 import { api } from "boot/axios";
 import { i18n } from "boot/i18n";
 import { errorMessage } from "src/utils/errorMessage";
+import { browserPreferences, forgetBrowserPreferences } from "src/utils/preferences";
 import Cookies from "js-cookie";
 
 const COOKIE_OPTS = {
@@ -238,6 +239,33 @@ export async function saveDisplaySetting(context, { key, value }) {
     if (saves.latest === value) delete displaySaves[name];
   });
   await saves.queue;
+}
+
+export function savePreferences(context, changes) {
+  const details = context.state.user?.userDetails;
+  // A page that saves while it closes may do so after the logout.
+  if (!details?.id) return;
+  return context.dispatch("saveDisplaySetting", {
+    key: "preferences",
+    value: { ...details.preferences, ...changes },
+  });
+}
+
+// Moves the settings that earlier versions kept in the browser to the user's profile, once.
+export async function adoptBrowserPreferences(context) {
+  const preferences = () => context.state.user?.userDetails?.preferences;
+  // A session from before this version does not know the field yet.
+  if (preferences() === undefined) await context.dispatch("getUserDetails");
+  if (preferences() === undefined) return;
+
+  if (!preferences()) {
+    const found = browserPreferences(localStorage);
+    if (Object.keys(found).length) {
+      await context.dispatch("savePreferences", found);
+      if (!preferences()) return;
+    }
+  }
+  forgetBrowserPreferences(localStorage);
 }
 
 export async function updateUser(context, payload) {
