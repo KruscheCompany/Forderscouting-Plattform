@@ -19,7 +19,7 @@
       :selected-application-steps.sync="selectedApplicationSteps"
       :selected-status.sync="selectedStatus" :selected-locations.sync="selectedLocations"
       :selected-investive.sync="selectedInvestive" :selected-categories.sync="selectedCategories"
-      :tags-keywords.sync="tagsKeywords" class="bg-white radius-20 shadow-1 q-pa-md q-mt-lg q-mb-lg" />
+      :tags-keywords.sync="tagsKeywords" class="bg-white radius-20 shadow-1 overflow-hidden q-mt-lg q-mb-lg" />
 
     <priorityTable ref="priorityTable" @removed="onPriorityRemoved" :targets="listTargets" :search="search"
       :filters-expanded="filtersExpanded"
@@ -50,9 +50,10 @@ import { preferencesOf } from "src/utils/preferences";
 import { parseAmount } from "src/utils/financialPlan";
 import { amountParts } from "src/utils/regionDashboard";
 import applicationFilterOptions from "src/mixins/applicationFilterOptions";
+import savedFilters from "src/mixins/savedFilters";
 export default {
   name: "projectDashboard",
-  mixins: [applicationFilterOptions],
+  mixins: [applicationFilterOptions, savedFilters("projectDashboard")],
   data() {
     return {
       statsData: {},
@@ -224,15 +225,6 @@ export default {
       if (this.levelFilters.municipality) params.municipalityId = this.levelFilters.municipality;
       await this.$store.dispatch("municipality/getLocationsByMunicipality", params);
     },
-    saveFilters() {
-      clearTimeout(this.saveTimer);
-      this.saveTimer = null;
-      this.$store.dispatch("userCenter/savePreferences", { projectDashboard: this.filtersToSave });
-    },
-    saveFiltersSoon() {
-      clearTimeout(this.saveTimer);
-      this.saveTimer = setTimeout(this.saveFilters, 1000);
-    },
     dropUnofferedSelection() {
       // Until the municipalities are loaded, a restored selection would look unoffered.
       if (!this.isAdmin || !(this.municipalityOptions || []).length) return;
@@ -316,11 +308,6 @@ export default {
     },
     adminLandkreis: "dropUnofferedSelection",
     municipalityOptions: "dropUnofferedSelection",
-    // Not only on destroy: a page reload never destroys the component.
-    filtersToSave: "saveFiltersSoon",
-  },
-  beforeDestroy() {
-    if (this.saveTimer) this.saveFilters();
   },
 };
 </script>

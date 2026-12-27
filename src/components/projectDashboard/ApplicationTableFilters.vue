@@ -1,6 +1,6 @@
 <template>
   <div class="col-12">
-    <q-expansion-item header-class="no-padding items-center" expand-icon-class="hidden"
+    <q-expansion-item header-class="q-pa-md items-center" expand-icon-class="hidden"
       :value="expanded" @input="$emit('update:expanded', $event)" expand-icon-toggle>
       <template v-slot:header>
         <div class="col-8 col-md-4">
@@ -13,15 +13,12 @@
         </div>
         <q-space />
         <div class="col-md-4 text-right">
-          <q-btn no-caps @click="$emit('update:expanded', !expanded)" icon="filter_alt" color="primary" class="radius-6"
-            :flat="!expanded" :unelevated="expanded" label="Filter">
-          </q-btn>
+          <FilterButton :expanded="expanded" :active-count="activeCount" @update:expanded="$emit('update:expanded', $event)" />
         </div>
       </template>
 
-      <q-separator class="q-mb-md" />
       <div class="row q-px-md q-py-md q-col-gutter-x-lg bg-yellow-2"
-        style="margin-left: -16px; margin-right: -16px; margin-bottom: -16px; border-radius: 0 0 20px 20px;">
+        style="margin-left: 0">
 
         <div class="col-6" :class="topColumnClass" v-if="showLandkreisFilter">
           <p class="text-black q-mb-xs font-16">
@@ -121,14 +118,34 @@
           </q-select>
         </div>
 
+        <div v-if="activeCount" class="col-12 text-right">
+          <q-btn flat no-caps icon="restart_alt" color="primary" class="radius-6"
+            :label="$t('regionDashboard.resetFilters')" @click="reset" />
+        </div>
       </div>
     </q-expansion-item>
   </div>
 </template>
 
 <script>
+import FilterButton from "components/filters/FilterButton.vue";
+
+// The filters in the panel with their empty value; the search field is not one of them.
+const EMPTY_FILTERS = {
+  selectedLandkreis: null,
+  selectedLevels: [],
+  selectedApplicationSteps: null,
+  selectedStatus: null,
+  selectedLocations: null,
+  selectedInvestive: null,
+  selectedCategories: null,
+  tagsKeywords: null,
+};
+const isActive = (value) => (Array.isArray(value) ? value.length > 0 : Boolean(value));
+
 export default {
   name: "ApplicationTableFilters",
+  components: { FilterButton },
   props: {
     expanded: { type: Boolean, default: false },
     search: { type: String, default: "" },
@@ -155,8 +172,19 @@ export default {
     tagsKeywords: { type: Array, default: null },
   },
   computed: {
+    activeFilters() {
+      return Object.keys(EMPTY_FILTERS).filter((key) => isActive(this[key]));
+    },
+    activeCount() {
+      return this.activeFilters.length;
+    },
     topColumnClass() {
       return this.showLandkreisFilter && this.showLevelFilter ? "col-md-3" : "col-md-4";
+    },
+  },
+  methods: {
+    reset() {
+      this.activeFilters.forEach((key) => this.$emit(`update:${key}`, EMPTY_FILTERS[key]));
     },
   },
 };

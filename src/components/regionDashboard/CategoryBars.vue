@@ -7,17 +7,18 @@
         <span><i :style="{ background: colors.granted }"></i>{{ $t("regionDashboard.granted") }}</span>
       </div>
     </div>
-    <h2 class="card-title">
-      <template v-if="topRequested">
-        {{ $t("regionDashboard.mostRequested", { category: nameOf(topRequested) }) }}
-        <template v-if="topGranted">
-          <br />{{ $t("regionDashboard.mostGranted", { category: nameOf(topGranted) }) }}
+    <RegionFilters :filters="filters" :values="value" :expanded="expanded" @input="$emit('input', $event)"
+      @update:expanded="$emit('update:expanded', $event)">
+      <h2 class="card-title">
+        <template v-if="topRequested">
+          {{ $t("regionDashboard.mostRequested", { category: nameOf(topRequested) }) }}
+          <template v-if="topGranted">
+            <br />{{ $t("regionDashboard.mostGranted", { category: nameOf(topGranted) }) }}
+          </template>
         </template>
-      </template>
-      <template v-else>{{ $t("regionDashboard.fundingByCategory") }}</template>
-    </h2>
-
-    <RegionFilters :filters="filters" :values="values" @input="setFilters" />
+        <template v-else>{{ $t("regionDashboard.fundingByCategory") }}</template>
+      </h2>
+    </RegionFilters>
 
     <p v-if="!bars.length && !loading" class="card-empty">{{ $t("regionDashboard.noMatches") }}</p>
     <CategoryBarList v-else class="card-bars" :class="{ 'card-bars--loading': loading }"
@@ -55,21 +56,21 @@ import regionFilterOptions from "src/mixins/regionFilterOptions";
 import CategoryBarList from "components/regionDashboard/CategoryBarList.vue";
 import CategoryTable from "components/regionDashboard/CategoryTable.vue";
 import RegionFilters from "components/regionDashboard/RegionFilters.vue";
-import { BAR_LIMIT, COLORS, DISTRICT_LEVEL, visibleBars } from "src/utils/regionDashboard";
-
-const emptyFilters = () => ({ category: [], municipality: [], status: [], startYear: [], completionYear: [] });
+import { BAR_LIMIT, COLORS, DISTRICT_LEVEL, countSelected, offeredFilters, visibleBars } from "src/utils/regionDashboard";
 
 export default {
   name: "CategoryBars",
   components: { CategoryBarList, CategoryTable, RegionFilters },
   mixins: [regionFilterOptions],
   props: {
+    // { category, municipality, status, startYear, completionYear }, each a list of selected values
+    value: { type: Object, required: true },
+    expanded: { type: Boolean, default: false },
     clickable: { type: Boolean, default: false },
   },
   data() {
     return {
       bars: [],
-      values: emptyFilters(),
       loading: false,
       dialogOpen: false,
       lastRequest: 0,
@@ -84,12 +85,12 @@ export default {
     },
     activeFilters() {
       return this.filters
-        .filter(({ key }) => this.values[key].length)
+        .filter(({ key }) => this.value[key].length)
         .map(({ key, label, options }) => ({
           key,
           label,
           selected: options
-            .filter(({ value }) => this.values[key].includes(value))
+            .filter(({ value }) => this.value[key].includes(value))
             .map((option) => option.label)
             .join(", "),
         }));
@@ -115,16 +116,12 @@ export default {
     nameOf(bar) {
       return bar.id === null ? this.$t("regionDashboard.noCategory") : bar.title;
     },
-    setFilters(values) {
-      this.values = values;
-      this.fetchBars();
-    },
     select({ bar, granted }) {
       this.dialogOpen = false;
       this.$emit("select", {
         categoryId: bar.id,
         granted,
-        filters: this.values,
+        filters: this.value,
         title: `${this.nameOf(bar)}: ${this.$t(granted ? "regionDashboard.granted" : "regionDashboard.requested")}`,
         subtitles: this.activeFilters
           .filter(({ key }) => key !== "category")
@@ -133,7 +130,7 @@ export default {
     },
     async fetchBars() {
       const request = ++this.lastRequest;
-      const { municipality, ...rest } = this.values;
+      const { municipality, ...rest } = this.value;
       const municipalities = municipality.filter((value) => value !== DISTRICT_LEVEL);
       const params = Object.fromEntries(
         Object.entries({ ...rest, municipality: municipalities })
@@ -158,8 +155,13 @@ export default {
       }
     },
   },
+  watch: {
+    value: "fetchBars",
+  },
   created() {
-    this.fetchBars();
+    const offered = offeredFilters(this.value, this.filters);
+    if (countSelected(offered) === countSelected(this.value)) this.fetchBars();
+    else this.$emit("input", offered);
   },
 };
 </script>
