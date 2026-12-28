@@ -102,36 +102,29 @@
       </q-toolbar>
     </q-header>
 
-    <q-drawer v-model="leftDrawerOpen" show-if-above bordered class="leftDrawer text-white" content-class="light-blue"
-      :mini="!leftDrawerOpen || miniState" @click.capture="drawerClick">
-      <div class="q-px-lg q-pt-sm" v-if="!miniState">
-        <p class="font-20">
-          <small class="q-mr-xs">{{ $t("Hello") }},</small><br />
-          <span class="text-weight-bold">{{ user || "" }}</span>
-        </p>
-      </div>
-      <div v-if="miniState" class="q-px-md q-pt-md q-mb-lg" :class="miniState == true ? '' : 'invisible'">
-        <!-- <p class="font-26">A<br /></p> -->
-        <q-img width="40px" src="amtlogo.png"></q-img>
+    <q-drawer v-model="leftDrawerOpen" show-if-above :width="300" :mini="mini" :mini-width="80"
+      :content-class="['side-menu', { 'side-menu--mini': mini }]">
+      <div class="side-menu__header">
+        <div v-if="!mini" class="side-menu__user">
+          {{ $t("Hello") }},
+          <strong>{{ user || "" }}</strong>
+        </div>
+        <q-btn round unelevated color="yellow" text-color="primary" class="side-menu__toggle" :icon="menuToggle.icon"
+          :aria-label="$t(menuToggle.label)" :title="$t(menuToggle.label)" @click="toggleMenu" />
       </div>
 
-      <q-list>
-        <EssentialLink :miniState="miniState" />
-      </q-list>
-      <div class="q-mini-drawer-hide absolute" style="top: 90px; right: -17px">
-        <q-btn dense round unelevated color="yellow" text-color="dark" icon="chevron_left" @click="miniState = true"
-          :aria-label="$t('toggleMenu')" />
-      </div>
-      <div v-if="!miniState" class="absolute-bottom">
-        <router-link style="text-decoration: none" :to="{ path: '/impressum' }" target="_blank">
-          <p class="q-ml-md cursor-pointer text-black">{{ $t("imprint") }}</p>
-        </router-link>
-        <router-link style="text-decoration: none" :to="{ path: '/datenschutzerklaerung' }" target="_blank">
-          <p class="q-ml-md cursor-pointer text-black">{{ $t("dataProtectionDeclaration") }}</p>
-        </router-link>
-        <p @click="showCookieBox" class="q-ml-md cursor-pointer text-black">
-          {{ $t("Change Cookie settings") }}
-        </p>
+      <EssentialLink class="side-menu__links" :mini="mini" />
+
+      <div class="side-menu__legal">
+        <q-btn v-if="mini" flat class="menu-flyout-button" icon="info" color="primary" :aria-label="$t('menu.legal')"
+          :title="$t('menu.legal')" aria-haspopup="true" :aria-expanded="String(legalOpen)">
+          <q-menu v-model="legalOpen" anchor="bottom right" self="bottom left" :offset="[12, 0]"
+            content-class="menu-flyout">
+            <div class="menu-flyout__title">{{ $t("menu.legal") }}</div>
+            <LegalLinks />
+          </q-menu>
+        </q-btn>
+        <LegalLinks v-else />
       </div>
     </q-drawer>
 
@@ -147,6 +140,7 @@
 
 <script>
 import EssentialLink from "components/EssentialLink.vue";
+import LegalLinks from "components/LegalLinks.vue";
 import logoutDialog from "components/user/authentication/logout.vue";
 import NotificationToastStack from "components/notifications/NotificationToastStack.vue";
 import SystemRibbon from "components/notifications/SystemRibbon.vue";
@@ -164,6 +158,7 @@ export default {
   name: "MainLayout",
   components: {
     EssentialLink,
+    LegalLinks,
     logoutDialog,
     NotificationToastStack,
     SystemRibbon,
@@ -172,7 +167,7 @@ export default {
   data() {
     return {
       logoutDialog: false,
-      miniState: false,
+      legalOpen: false,
       leftDrawerOpen: this.$q.screen.gt.sm,
       isEnabled: false,
       isOpenDialog: false,
@@ -185,14 +180,9 @@ export default {
     changelogBullets(entry) {
       return this.$i18n.locale === "en-us" ? entry.en : entry.de;
     },
-    showCookieBox() {
-      this.$store.commit("userCenter/changeShowCookieBox", true);
-    },
-    drawerClick(e) {
-      if (this.miniState) {
-        this.miniState = false;
-        e.stopPropagation();
-      }
+    toggleMenu() {
+      if (this.$q.screen.lt.md) this.leftDrawerOpen = false;
+      else this.savePreferences({ menu: { ...this.preferences.menu, collapsed: !this.mini } });
     },
     switchLang() {
       this.savePreferences({ language: this.preferences.language === "en" ? "de" : "en" });
@@ -246,6 +236,15 @@ export default {
     },
     preferences() {
       return preferencesOf(this.$store.state.userCenter.user?.userDetails);
+    },
+    mini() {
+      return this.$q.screen.gt.sm && this.preferences.menu.collapsed === true;
+    },
+    menuToggle() {
+      if (this.$q.screen.lt.md) return { icon: "close", label: "menu.close" };
+      return this.mini
+        ? { icon: "chevron_right", label: "menu.expand" }
+        : { icon: "chevron_left", label: "menu.collapse" };
     },
     themeIcon() {
       return this.preferences.darkMode ? "mdi-weather-night" : "mdi-white-balance-sunny";

@@ -166,7 +166,7 @@ const routes = [
           requireAuth: true,
           requireAdmin: false
         },
-        icon: "/icons/Documents.svg",
+        icon: "/icons/Checks.svg",
         component: () => import("pages/dashboard/DataOverview.vue")
       },
       {

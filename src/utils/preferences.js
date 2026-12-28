@@ -13,6 +13,7 @@ const PREFERENCES = {
   translationSearch: { fallback: "", isValid: isString },
   dismissedRibbonId: { fallback: null, isValid: isString },
   dragHintSeen: { fallback: false, isValid: isBoolean },
+  menu: { fallback: {}, isValid: isObject },
 };
 
 // Fills in defaults and drops anything the app does not know.
