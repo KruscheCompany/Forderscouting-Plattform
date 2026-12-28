@@ -16,6 +16,7 @@ const DEFAULTS = {
   translationSearch: "",
   dismissedRibbonId: null,
   dragHintSeen: false,
+  menu: {},
 };
 
 describe("preferencesOf", () => {

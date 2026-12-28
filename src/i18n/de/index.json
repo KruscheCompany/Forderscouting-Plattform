@@ -2212,5 +2212,14 @@
     "leaveFormHint": "Ihre Angaben sind noch nicht gesendet und gehen verloren.",
     "leave": "Seite verlassen",
     "keepWriting": "Weiter schreiben"
+  },
+  "menu": {
+    "main": "Hauptmenü",
+    "collapse": "Menü einklappen",
+    "expand": "Menü ausklappen",
+    "close": "Menü schließen",
+    "regions": "Regionen und Orte",
+    "administration": "Administration",
+    "legal": "Rechtliches"
   }
 }

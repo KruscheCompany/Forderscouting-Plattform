@@ -1,5 +1,19 @@
 # Änderungsprotokoll / Changelog
 
+## 6.44.0 — 2026-12-28
+
+### de
+- Geändert: Das Menü ist übersichtlicher. Die geöffnete Seite ist deutlich hervorgehoben, und Impressum, Datenschutz und Cookie-Einstellungen stehen immer unten.
+- Geändert: Für Administrator*innen sind die Seiten zur Verwaltung in zwei Gruppen zusammengefasst: „Regionen und Orte“ und „Administration“.
+- Neu: Im eingeklappten Menü öffnet ein Klick auf ein Symbol direkt die Seite.
+- Neu: Ob das Menü eingeklappt ist und welche Gruppen offen sind, wird in Ihrem Konto gespeichert und gilt auf jedem Gerät.
+
+### en
+- Changed: the menu is clearer. The page you are on stands out, and imprint, privacy policy and cookie settings are always at the bottom.
+- Changed: for administrators, the management pages are now in two groups: "Regions & places" and "Administration".
+- New: in the collapsed menu, clicking an icon opens the page directly.
+- New: whether the menu is collapsed and which groups are open is saved in your account and applies on every device.
+
 ## 6.43.0 — 2026-12-27
 
 ### de
