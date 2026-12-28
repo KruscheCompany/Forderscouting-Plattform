@@ -2212,5 +2212,14 @@
     "leaveFormHint": "Your entries have not been sent yet and will be lost.",
     "leave": "Leave page",
     "keepWriting": "Keep writing"
+  },
+  "menu": {
+    "main": "Main menu",
+    "collapse": "Collapse menu",
+    "expand": "Expand menu",
+    "close": "Close menu",
+    "regions": "Regions & places",
+    "administration": "Administration",
+    "legal": "Legal"
   }
 }
