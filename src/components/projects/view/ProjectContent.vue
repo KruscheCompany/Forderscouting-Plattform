@@ -65,12 +65,13 @@ import ProjectFundingCheck from "./ProjectFundingCheck.vue";
 import ProjectQAndA from "./ProjectQAndA.vue";
 import ProjectAptitude from "./ProjectAptitude.vue";
 import ProjectDecision from "./ProjectDecision.vue";
+import documentPreview from "src/mixins/documentPreview";
 
 export default {
   name: "projectContent",
+  mixins: [documentPreview],
   data() {
     return {
-      previewDocumentData: null,
       showPreviewDocumentDialog: false,
     };
   },
@@ -112,8 +113,7 @@ export default {
     },
 
     async handleOpenDocumentPreviewModal(file) {
-      this.showPreviewDocumentDialog = true;
-      this.previewDocumentData = `https://pdf.foerderscouting-plattform.de/generic/web/viewer_readonly.html?file=${process.env.VUE_APP_MAIN_URL}/api/file/${file.id}?token=${this.$store.state.userCenter.user.jwt}`;
+      this.showPreviewDocumentDialog = await this.loadDocumentPreview(file);
     },
     async getNewData(id) {
       if (!!id) {
