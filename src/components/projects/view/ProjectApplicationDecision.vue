@@ -72,8 +72,11 @@
 </template>
 
 <script>
+import documentPreview from "src/mixins/documentPreview";
+
 export default {
   name: "ProjectApplicationDecisionView",
+  mixins: [documentPreview],
   emits: ['open-document-preview'],
   props: {
     project: {
@@ -89,8 +92,7 @@ export default {
   data() {
     return {
       expanded: this.currentTab === "submissionSigning" || this.currentTab === "applicationDecision",
-      showPreviewDocumentDialog: false,
-      previewDocumentData: null
+      showPreviewDocumentDialog: false
     };
   },
   computed: {
@@ -123,8 +125,7 @@ export default {
     },
     async handleOpenDocumentPreview(file) {
       // Show document preview directly in this component
-      this.showPreviewDocumentDialog = true;
-      this.previewDocumentData = `https://pdf.foerderscouting-plattform.de/generic/web/viewer_readonly.html?file=${process.env.VUE_APP_MAIN_URL}/api/file/${file.id}?token=${this.$store.state.userCenter.user.jwt}`;
+      this.showPreviewDocumentDialog = await this.loadDocumentPreview(file);
     }
   }
 };
