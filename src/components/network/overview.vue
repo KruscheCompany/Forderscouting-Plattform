@@ -155,20 +155,17 @@ export default {
         },
         {
           name: "Förderscout",
-          img:
-            "https://imgs.search.brave.com/MTI0GmdD7i4R2FX8bPx0nqjwC6vH1mdGOjFL9116T5Y/rs:fit:1200:798:1/g:ce/aHR0cHM6Ly9zbS5h/c2ttZW4uY29tL3Qv/YXNrbWVuX2luL2Fy/dGljbGUvZi9mYWNl/Ym9vay1wL2ZhY2Vi/b29rLXByb2ZpbGUt/cGljdHVyZS1hZmZl/Y3RzLWNoYW5jZXMt/b2YtZ2V0dGluX2Zy/M24uMTIwMC5qcGc",
+          img: "",
           title: "Admin"
         },
         {
           name: "Talan Herwitz",
-          img:
-            "https://imgs.search.brave.com/fZcJcVpvpq6LE03UmiiNY8KrMgDAXsgTesyBNAwBOUE/rs:fit:1200:1200:1/g:ce/aHR0cHM6Ly93cml0/ZXN0eWxlc29ubGlu/ZS5jb20vd3AtY29u/dGVudC91cGxvYWRz/LzIwMTYvMDgvRm9s/bG93LVRoZXNlLVN0/ZXBzLWZvci1hLUZs/YXdsZXNzLVByb2Zl/c3Npb25hbC1Qcm9m/aWxlLVBpY3R1cmUu/anBn",
+          img: "",
           title: "Admin"
         },
         {
           name: "Stadt ABC",
-          img:
-            "https://imgs.search.brave.com/fDp0hsTsmFdZl8vlDpOeUXONfJKCvDcbcMhJYEqDEWk/rs:fit:399:600:1/g:ce/aHR0cDovLzEuYnAu/YmxvZ3Nwb3QuY29t/Ly0tMWVCb1VqcnR1/SS9UZ0MxTmdUNEg2/SS9BQUFBQUFBQUIw/WS8xNjBlZkNQUkRk/cy9zMTYwMC9DdXN0/b21pemUrWW91citG/YWNlYm9vaytQcm9m/aWxlK3dpdGgrQmVh/dXRpZnVsK0dpcmxz/KyUyNTI4NCUyNTI5/LmpwZw",
+          img: "",
           title: "Project Coordinator"
         },
         {
@@ -178,20 +175,17 @@ export default {
         },
         {
           name: "Förderscoutdas",
-          img:
-            "https://imgs.search.brave.com/MTI0GmdD7i4R2FX8bPx0nqjwC6vH1mdGOjFL9116T5Y/rs:fit:1200:798:1/g:ce/aHR0cHM6Ly9zbS5h/c2ttZW4uY29tL3Qv/YXNrbWVuX2luL2Fy/dGljbGUvZi9mYWNl/Ym9vay1wL2ZhY2Vi/b29rLXByb2ZpbGUt/cGljdHVyZS1hZmZl/Y3RzLWNoYW5jZXMt/b2YtZ2V0dGluX2Zy/M24uMTIwMC5qcGc",
+          img: "",
           title: "Adminf"
         },
         {
           name: "Talan Herwitzasdads",
-          img:
-            "https://imgs.search.brave.com/fZcJcVpvpq6LE03UmiiNY8KrMgDAXsgTesyBNAwBOUE/rs:fit:1200:1200:1/g:ce/aHR0cHM6Ly93cml0/ZXN0eWxlc29ubGlu/ZS5jb20vd3AtY29u/dGVudC91cGxvYWRz/LzIwMTYvMDgvRm9s/bG93LVRoZXNlLVN0/ZXBzLWZvci1hLUZs/YXdsZXNzLVByb2Zl/c3Npb25hbC1Qcm9m/aWxlLVBpY3R1cmUu/anBn",
+          img: "",
           title: "Admind"
         },
         {
           name: "Stadt ABCasdasd",
-          img:
-            "https://imgs.search.brave.com/fDp0hsTsmFdZl8vlDpOeUXONfJKCvDcbcMhJYEqDEWk/rs:fit:399:600:1/g:ce/aHR0cDovLzEuYnAu/YmxvZ3Nwb3QuY29t/Ly0tMWVCb1VqcnR1/SS9UZ0MxTmdUNEg2/SS9BQUFBQUFBQUIw/WS8xNjBlZkNQUkRk/cy9zMTYwMC9DdXN0/b21pemUrWW91citG/YWNlYm9vaytQcm9m/aWxlK3dpdGgrQmVh/dXRpZnVsK0dpcmxz/KyUyNTI4NCUyNTI5/LmpwZw",
+          img: "",
           title: "Project Coordinatord"
         }
       ]
