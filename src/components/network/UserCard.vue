@@ -5,7 +5,7 @@
         <q-img
           class="radius-10"
           spinner-color="primary"
-          src="https://imgs.search.brave.com/fDp0hsTsmFdZl8vlDpOeUXONfJKCvDcbcMhJYEqDEWk/rs:fit:399:600:1/g:ce/aHR0cDovLzEuYnAu/YmxvZ3Nwb3QuY29t/Ly0tMWVCb1VqcnR1/SS9UZ0MxTmdUNEg2/SS9BQUFBQUFBQUIw/WS8xNjBlZkNQUkRk/cy9zMTYwMC9DdXN0/b21pemUrWW91citG/YWNlYm9vaytQcm9m/aWxlK3dpdGgrQmVh/dXRpZnVsK0dpcmxz/KyUyNTI4NCUyNTI5/LmpwZw"
+          src="/icons/networkPlaceholder.svg"
           style="height: 100px; max-width: 100px"
         />
       </div>

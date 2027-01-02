@@ -846,10 +846,11 @@ import VueHtml2pdf from "vue-html2pdf";
 import FundingPrintTemplate from "./FundingPrintTemplate.vue";
 import FundingSourceLogos from "src/components/funding/FundingSourceLogos.vue";
 import htmlSanitizer from "src/mixins/htmlSanitizer.js";
+import documentPreview from "src/mixins/documentPreview";
 
 export default {
   name: "FundingViewContent",
-  mixins: [htmlSanitizer],
+  mixins: [htmlSanitizer, documentPreview],
   data() {
     return {
       slide: 1,
@@ -864,8 +865,7 @@ export default {
       pdfIsLoading: false,
       commentIsLoading: false,
       commentDialog: false,
-      openDocumentPreviewModal: false,
-      previewDocumentData: null
+      openDocumentPreviewModal: false
     };
   },
   components: {
@@ -909,8 +909,7 @@ export default {
       this.$q.loading.hide();
     },
     async handleOpenDocumentPreviewModal(file) {
-      this.openDocumentPreviewModal = true;
-      this.previewDocumentData = `https://pdf.foerderscouting-plattform.de/generic/web/viewer_readonly.html?file=${process.env.VUE_APP_MAIN_URL}/api/file/${file.id}?token=${this.$store.state.userCenter.user.jwt}`;
+      this.openDocumentPreviewModal = await this.loadDocumentPreview(file);
     },
     async handleRequest(val, id) {
       const res = await this.$store.dispatch("userCenter/manageRequest", {
